@@ -1,0 +1,80 @@
+{
+  "title": "Alfa Laval brand book",
+  "status": "stand-in",
+  "note": "Round Two stand-in. Built from the public Alfa Laval site and the seeded Brand Agent checks. Not an official Brand Hub handoff.",
+  "colorTolerance": 80,
+  "palette": [
+    { "name": "Navy", "hex": "#0B1128" },
+    { "name": "Blue", "hex": "#0068FF" },
+    { "name": "Blue pressed", "hex": "#004AB5" },
+    { "name": "Blue link", "hex": "#005FE8" },
+    { "name": "Ink", "hex": "#3C3C3C" },
+    { "name": "Body gray", "hex": "#545869" },
+    { "name": "Warm white", "hex": "#F5F3F2" },
+    { "name": "Page gray", "hex": "#EEEEEC" },
+    { "name": "White", "hex": "#FFFFFF" }
+  ],
+  "logo": {
+    "colors": ["#0B1128", "#FFFFFF"],
+    "ground": "#0B1128",
+    "brandBlue": "#0068FF",
+    "lockups": {
+      "pass": ["official-wordmark"],
+      "fail": ["stretched", "recolored", "old-wordmark", "missing"]
+    },
+    "summary": "The Brand Hub logo is the ALFA LAVAL mark in navy on a light ground, or white on a navy field. Do not stretch, recolor, or use an old mark. A missing logo fails only on Alfa Laval’s own pages. Resellers’ own marks are fine."
+  },
+  "voice": {
+    "summary": "Alfa Laval is a leading global provider of first-rate products in the areas of heat transfer, separation and fluid handling. They write in a concrete way about efficiency, reliability, uptime, hygiene, energy, and yield.",
+    "hypeWords": [
+      "amazing",
+      "game-changer",
+      "cheapest",
+      "unbelievable",
+      "best ever",
+      "guaranteed miracle"
+    ]
+  },
+  "claims": {
+    "summary": "Numbers such as 10 times, 90%, or 60 bar, and the phrases below, pass only when the matching product entry in the Brand Hub already says them.",
+    "phrases": [
+      "food-grade",
+      "food grade",
+      "fda approved",
+      "certified organic",
+      "guaranteed miracle"
+    ]
+  },
+  "sections": [
+    {
+      "id": "colour",
+      "title": "Colour",
+      "do": "Use the palette colours on Alfa Laval’s own pages. Navy and brand blue carry the mark.",
+      "dont": "Do not invent fills outside the palette on Alfa Laval pages. Reseller site colours are not judged."
+    },
+    {
+      "id": "logo",
+      "title": "Logo",
+      "do": "Keep the wordmark’s proportions. Navy ink or white on a navy ground.",
+      "dont": "Do not stretch, recolor, or swap in an old lockup. A wrong blue field behind white letters fails even when the letters match."
+    },
+    {
+      "id": "voice",
+      "title": "Voice",
+      "do": "Write about efficiency, reliability, uptime, hygiene, energy, and yield in concrete terms.",
+      "dont": "Do not use hype words such as amazing, game-changer, or cheapest unless the product entry already uses them."
+    },
+    {
+      "id": "claims",
+      "title": "Claims",
+      "do": "Repeat only performance and certification claims that already appear on the matched product page.",
+      "dont": "Do not invent percentages, multiples, bar ratings, or food-grade style claims the hub entry does not hold."
+    },
+    {
+      "id": "products",
+      "title": "Product pages",
+      "do": "Name a product the Brand Hub catalogue holds. The Agent compares the page to that entry’s words.",
+      "dont": "Product copy lives in the catalogue (375 public product pages), not in this brand book."
+    }
+  ]
+}

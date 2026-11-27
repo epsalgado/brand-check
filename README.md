@@ -12,10 +12,11 @@ Layer rules live in `rules/backend-architecture.mdc` and `rules/frontend-archite
 
 | Step | File | What it does |
 | --- | --- | --- |
-| Brand Hub | `src/Backend/Services/BrandHubService.js` | The correct Alfa Laval version. Today this is a stand-in: the public product catalogue. When their hub connects, only this service changes. |
-| Rules | `src/Backend/Domain/BrandRules.js` | Colors, logo colors, hype words, claim phrases. These rules are the hub stand-in. |
+| Brand Hub | `src/Backend/Services/BrandHubService.js` | The correct Alfa Laval version. Today this is a stand-in: pretend brand book + public product catalogue. When their hub connects, only this service changes. |
+| Brand book | `data/brand-book.json` + `BrandBookRepository.js` | Pretend guidelines: palette, logo, voice, claim phrases. The Brand Agent and the Brand Hub panel both read this. Not an official handoff. |
 | Catalogue | `src/Backend/Domain/CatalogueMatching.js` + `ProductCatalogueRepository.js` | Loads `data/products.json` (375 product pages) and finds which product names appear in a text. |
-| Collect | `src/Backend/Repositories/PageRepository.js` | Loads `data/sources.json`. Each record is one found page: speaker, channel, country, site, text, colors, logo facts. |
+| Collect | `src/Backend/Repositories/PageRepository.js` | Loads `data/sources.json`, plus `data/reddit-live.json` when present. Each record is one found page: speaker, channel, country, site, text, colors, logo facts. |
+| Reddit | `npm run collect:reddit` → `scripts/collect-reddit.mjs` | One-shot collect for `"Alfa Laval"`. Tries public Reddit search.json, then Pullpush archive if blocked. Writes `data/reddit-live.json`. No API keys. |
 | Brand Agent | `src/Backend/Services/BrandAgentService.js` | Judges one page. Returns On brand, Review, or Mismatch, plus one reason per flag. Today the local check is the stand-in. |
 | Check | `src/Backend/Services/PageAnalysisService.js` | The stand-in judgment: claims, logo, color, language. |
 | Score | `src/Backend/Services/ScoringService.js` | On brand in total, and per country. The score is how many pages passed. Review does not pass. |
@@ -26,7 +27,7 @@ Layer rules live in `rules/backend-architecture.mdc` and `rules/frontend-archite
 
 The design system is the look of the screen only (`src/app/dashboard.css`). It is not one of the checks.
 
-`src/app/page.js` is the shell. Styles are the Alfa Laval visual system from the public site: navy `#0B1128`, blue `#0068FF`, warm gray `#F5F3F2`, Roboto.
+`src/app/page.js` is the shell. Styles are the Alfa Laval visual system from the public site: navy `#0B1128`, blue `#0068FF`, warm gray `#F5F3F2`, Roboto. The Brand Hub card opens the pretend brand book from `data/brand-book.json`.
 
 ## A collected page
 
@@ -53,7 +54,7 @@ A collected row stays marked **New** until Kim clicks it. The mark is shaded, bo
 
 `speaker` is the source group on the screen, under **On brand by source**. It is not a person talking. Use only `alfa-laval`, `distributor`, `partner`, `website`, or `social`. A partner is a company that works with Alfa Laval and is not their own site and not a distributor. Partners are still checked. Do not mark one on brand because of the relationship.
 
-Add a page by appending to `data/sources.json`. Set `speaker`. The analyzer and the dashboard do not need a code change. A social row with `origin` `live` waits until Kim names an approved feed. The LinkedIn rows already in the file are `seeded` examples.
+Add a page by appending to `data/sources.json`. Set `speaker`. The analyzer and the dashboard do not need a code change. For Round Two, Reddit search is the approved social feed: run `npm run collect:reddit` to write `data/reddit-live.json`, then Scan. The LinkedIn rows in `sources.json` stay as `seeded` examples. Social posts are judged for language, and for claims only when a Brand Hub product is named; logo and colour are not checked on social.
 
 `url` is what Kim clicks. A real `https` address becomes a link on the row and in the open case. `example.com` is a written sample and is not linked.
 
@@ -88,12 +89,12 @@ The screen already has a slot for each approval:
 
 | Approval | Where it plugs in | What the screen says today |
 | --- | --- | --- |
-| Brand Hub is the correct version | `src/Backend/Services/BrandHubService.js` | Stand-in. The public catalogue fills it. |
+| Brand Hub is the correct version | `data/brand-book.json` + `BrandHubService.js` | Stand-in. Pretend brand book for guidelines; public catalogue for product pages. Open the Brand Hub card to read the book. |
 | Brand Agent returns On brand, Review, or Mismatch, with one reason per flag | `src/Backend/Services/BrandAgentService.js` | Stand-in. The four checks fill the same answer. The case numbers the flags. |
 | Design system is only the look | `src/app/dashboard.css` | Already the look. It is not a check. |
 | Score is the share that passed, in total and per country | `src/Backend/Services/ScoringService.js` | Passed of total on the blue tile, and the same split on each country chip. Review does not pass. |
 | On brand by source | `speaker` on each row in `data/sources.json` | Alfa Laval site, Distributors, Partners, Other websites, Social. The strip shows passed of total for each. |
-| Social only from an approved feed | a new row with `channel` and `speaker` set to `social`, `origin` `live` | The two LinkedIn rows are seeded examples. The card says “Examples only.” |
+| Social only from an approved feed | `npm run collect:reddit` → `data/reddit-live.json` | Reddit search is the Round Two approved feed. Live rows show on the Social card. LinkedIn rows stay seeded examples. |
 | Genie answers from the tables | `askGenie()` in `GenieQueryService.js` | Stand-in. It answers this run, plus sample logo and template downloads in `data/downloads.json`. Clicks are not invented. |
 
 ## After you pull this into Databricks
@@ -112,11 +113,12 @@ Call the model with `ai_query` from a SQL warehouse that supports AI Functions, 
 
 | Load this | Into | Why |
 | --- | --- | --- |
-| `data/products.json` | `brand_monitor.hub_products` | The Brand Hub stand-in. 375 product pages copied from alfalaval.com on 18 Nov 2026. The real hub, when Gautam connects it, replaces `BrandHubService` only. |
+| `data/brand-book.json` | guidelines table or volume | Pretend brand book (palette, logo, voice, claims). Demo stand-in until the real hub connects. |
+| `data/products.json` | `brand_monitor.hub_products` | Product pages stand-in. 375 pages copied from alfalaval.com on 18 Nov 2026. The real hub, when Gautam connects it, replaces `BrandHubService` only. |
 | `data/sources.json` | `brand_monitor.pages` | The found pages. `speaker`, `origin`, `country`, `text`, and `logo` stay as they are. |
 | `public/assets/alfa-laval-logo.svg` and `public/assets/found/` | a Unity Catalog Volume | The Brand Hub logo, the Element plaque, and the written stretched-logo example. The vision step reads these files. |
 
-`origin` `live` was copied on 18 Nov 2026. `origin` `seeded` was written so the miss is obvious. Keep that column. Social rows stay seeded until Kim names an approved feed.
+`origin` `live` was copied on 18 Nov 2026, or pulled by `collect:reddit`. `origin` `seeded` was written so the miss is obvious. Keep that column.
 
 ### 2. Three model calls, then one findings table
 
@@ -144,16 +146,17 @@ The bell stores people and schedules in this browser under `brand-check-alerts`.
 
 ### 4. What can wait for Kim
 
-The public catalogue can load before the real Brand Hub exists. The seeded pages can be judged before a social feed exists. Real email and webhook addresses wait until Kim types them into the bell. Do not scrape LinkedIn, Instagram, Facebook, or X until he names an approved feed.
+The public catalogue can load before the real Brand Hub exists. The seeded pages can be judged before a social feed exists. Real email and webhook addresses wait until Kim types them into the bell. Reddit search is the Round Two approved social feed (`collect:reddit`). Do not scrape LinkedIn, Instagram, Facebook, or X until he names another feed.
 
 ## Run it
 
 ```bash
 npm install
+npm run collect:reddit   # optional: live Reddit posts → data/reddit-live.json
 npm run dev
 ```
 
-Open http://127.0.0.1:3000.
+Open http://127.0.0.1:3000. Collect needs no Reddit app keys. If `search.json` is blocked, the script falls back to the Pullpush archive of Reddit posts. If both fail, Scan still runs on `sources.json` alone.
 
 ```bash
 npm test          # Backend unit + architecture boundary tests

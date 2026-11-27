@@ -6,7 +6,7 @@
 import { analyzePage } from "@/Backend/Services/PageAnalysisService";
 
 export function judgePage(page, hub) {
-  const report = analyzePage(page, hub.catalogue);
+  const report = analyzePage(page, hub.catalogue, hub.book);
   return {
     ...report,
     judgment: {

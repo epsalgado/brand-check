@@ -5,13 +5,7 @@
 
 export function toScanResponse({ hub, reports, score }) {
   return {
-    hub: {
-      id: hub.id,
-      status: hub.status,
-      label: hub.label,
-      note: hub.note,
-      catalogueCount: hub.catalogue.length
-    },
+    hub: toHubResponse(hub),
     reports,
     score
   };
@@ -39,7 +33,8 @@ export function toHubResponse(hub) {
     status: hub.status,
     label: hub.label,
     note: hub.note,
-    catalogueCount: hub.catalogue.length
+    catalogueCount: hub.catalogue.length,
+    book: hub.book
   };
 }
 

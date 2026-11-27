@@ -7,6 +7,7 @@ import { getScan } from "@/Frontend/Api/scanApi";
 import { renderDashboard, bindDashboard, setScanning } from "@/Frontend/Features/Dashboard/dashboard";
 import { mountAlerts, refreshAlerts } from "@/Frontend/Features/Alerts/alerts";
 import { mountGenie, refreshGenie } from "@/Frontend/Features/Genie/genie";
+import { mountBrandBook, refreshBrandBook } from "@/Frontend/Features/BrandBook/brandBook";
 
 export async function startMonitor() {
   const { hub, reports, score } = await getScan();
@@ -16,6 +17,7 @@ export async function startMonitor() {
   bindDashboard(reports, context, () => runScan(reports, context));
   mountAlerts(reports);
   mountGenie(reports);
+  mountBrandBook(hub);
 
   const note = document.getElementById("run-note");
   if (note) {
@@ -33,6 +35,7 @@ async function runScan(previousReports, previousContext) {
     renderDashboard(reports, context);
     refreshAlerts(reports);
     refreshGenie(reports);
+    refreshBrandBook(hub);
     const note = document.getElementById("run-note");
     if (note) {
       note.textContent =

@@ -131,13 +131,17 @@ function renderLinks(reports, hub) {
       ? "From the approved feed."
       : "Examples only. Not a live scrape.";
   document.getElementById("links").innerHTML = `
-    ${linkCard("Brand Hub", "Stand-in", hub.note)}
+    ${linkCard("Brand Hub", "Stand-in", hub.note, "brand-book-open")}
     ${linkCard("Brand Agent", "Stand-in", "Returns On brand, Review, or Mismatch, with the reason.")}
     ${linkCard("Social feed", socialState, socialNote)}`;
 }
 
-function linkCard(title, state, note) {
-  return `<article><p>${escapeHtml(title)}</p><strong>${escapeHtml(state)}</strong><span>${escapeHtml(note)}</span></article>`;
+function linkCard(title, state, note, openId) {
+  const body = `<p>${escapeHtml(title)}</p><strong>${escapeHtml(state)}</strong><span>${escapeHtml(note)}</span>`;
+  if (openId) {
+    return `<button type="button" class="link-card" id="${escapeHtml(openId)}" aria-haspopup="dialog" aria-controls="brand-book-dialog">${body}</button>`;
+  }
+  return `<article class="link-card">${body}</article>`;
 }
 
 function kpi(label, value, note, accent) {

@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { analyzePage } from "@/Backend/Services/PageAnalysisService";
+import book from "../../../data/brand-book.json";
 
 const catalogue = [
   {
@@ -17,7 +18,7 @@ describe("PageAnalysisService", () => {
       text: "We offer the Compabloc heat exchanger at 60 bar.",
       colors: ["#E87722"],
       logo: { present: false }
-    }, catalogue);
+    }, catalogue, book);
     expect(report.verdict).toBe("on-brand");
     expect(report.products[0].name).toBe("Compabloc");
   });
@@ -28,7 +29,7 @@ describe("PageAnalysisService", () => {
       text: "Compabloc is a game-changer at 60 bar.",
       colors: [],
       logo: { present: false }
-    }, catalogue);
+    }, catalogue, book);
     expect(report.verdict).toBe("review");
     expect(report.flags.every((f) => f.severity === "low")).toBe(true);
   });
@@ -45,7 +46,7 @@ describe("PageAnalysisService", () => {
         color: "#FFFFFF",
         ground: "#11387F"
       }
-    }, catalogue);
+    }, catalogue, book);
     expect(report.verdict).toBe("mismatch");
     expect(report.checks.find((c) => c.id === "logo").flags.length).toBeGreaterThan(0);
   });
@@ -56,7 +57,56 @@ describe("PageAnalysisService", () => {
       text: "Compabloc at 60 bar.",
       colors: ["#FF00FF"],
       logo: { present: false }
-    }, catalogue);
+    }, catalogue, book);
+    expect(report.checks.find((c) => c.id === "color").flags).toEqual([]);
+  });
+
+  it("treats social with no product as on-brand (language only)", () => {
+    const report = analyzePage({
+      speaker: "social",
+      channel: "social",
+      text: "Anyone here work with Alfa Laval equipment in dairy plants?",
+      colors: [],
+      logo: { present: false, lockup: "missing" }
+    }, catalogue, book);
+    expect(report.verdict).toBe("on-brand");
+    expect(report.checks.find((c) => c.id === "claims").flags).toEqual([]);
+    expect(report.checks.find((c) => c.id === "logo").flags).toEqual([]);
+  });
+
+  it("flags social hype as review without requiring a product", () => {
+    const report = analyzePage({
+      speaker: "social",
+      channel: "social",
+      text: "Alfa Laval is a game-changer for our plant.",
+      colors: [],
+      logo: { present: false, lockup: "missing" }
+    }, catalogue, book);
+    expect(report.verdict).toBe("review");
+    expect(report.flags.every((f) => f.severity === "low")).toBe(true);
+  });
+
+  it("flags social product claims that are not in the hub", () => {
+    const report = analyzePage({
+      speaker: "social",
+      channel: "social",
+      text: "The Compabloc is food-grade certified for any dairy plant.",
+      colors: [],
+      logo: { present: false, lockup: "missing" }
+    }, catalogue, book);
+    expect(report.verdict).toBe("mismatch");
+    expect(report.checks.find((c) => c.id === "claims").flags.length).toBeGreaterThan(0);
+  });
+
+  it("does not flag missing logo on social", () => {
+    const report = analyzePage({
+      speaker: "social",
+      channel: "social",
+      text: "Compabloc at 60 bar.",
+      colors: [],
+      logo: { present: false, lockup: "missing" }
+    }, catalogue, book);
+    expect(report.checks.find((c) => c.id === "logo").flags).toEqual([]);
     expect(report.checks.find((c) => c.id === "color").flags).toEqual([]);
   });
 });

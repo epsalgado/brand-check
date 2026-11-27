@@ -2,33 +2,29 @@
  * Stand-in Brand Agent checks. When the real agent returns a verdict and
  * reasons, BrandAgentService stops calling analyzePage(). Leave this until
  * that answer matches these checks.
+ *
+ * Rules come from the Brand Hub brand book (data/brand-book.json), not BrandRules.
  */
 
-import {
-  PALETTE,
-  COLOR_TOLERANCE,
-  LOGO_COLORS,
-  HYPE_WORDS,
-  CLAIM_PHRASES
-} from "@/Backend/Domain/BrandRules";
 import { findMentions, normalize } from "@/Backend/Domain/CatalogueMatching";
 
 /**
  * @param {object} page
  * @param {Array} catalogue
+ * @param {object} book Brand book from BrandHubService
  * @returns {object} report { page, products, checks, flags, verdict }
  */
-export function analyzePage(page, catalogue) {
+export function analyzePage(page, catalogue, book) {
   const products = findMentions(page.text, catalogue);
   const authentic = products.map((product) => normalize(
     `${product.words || ""} ${product.blurb || ""} ${product.headline || ""}`
   )).join(" \n ");
 
   const checks = [
-    checkClaims(page, products, authentic),
-    checkLogo(page),
-    checkColors(page),
-    checkLanguage(page, authentic)
+    checkClaims(page, products, authentic, book),
+    checkLogo(page, book),
+    checkColors(page, book),
+    checkLanguage(page, authentic, book)
   ];
 
   const flags = checks.flatMap((check) => check.flags);
@@ -47,16 +43,24 @@ function verdictFor(flags) {
   return "on-brand";
 }
 
-function checkClaims(page, products, authentic) {
+function checkClaims(page, products, authentic, book) {
   const flags = [];
   if (!products.length) {
+    if (isSocial(page)) {
+      return {
+        id: "claims",
+        label: "Claims",
+        flags,
+        pass: "Brand Agent: no product from the Brand Hub was named. On social, only language is checked until a product is named."
+      };
+    }
     flags.push({
       severity: "high",
       detail: "Brand Agent: this page does not name a product the Brand Hub holds."
     });
   }
 
-  for (const claim of claimsIn(page.text)) {
+  for (const claim of claimsIn(page.text, book)) {
     if (!authentic.includes(normalize(claim))) {
       const name = products[0] ? products[0].name : "the catalogue";
       flags.push({
@@ -69,22 +73,35 @@ function checkClaims(page, products, authentic) {
   return { id: "claims", label: "Claims", flags };
 }
 
-function claimsIn(text) {
+function claimsIn(text, book) {
   const found = [];
   const numbers = text.matchAll(/\b\d+(?:[.,]\d+)?(?:\s*[-–]\s*\d+(?:[.,]\d+)?)?\s*(?:%|percent|times|bar)\b/gi);
   for (const match of numbers) found.push(match[0].replace(/\s+/g, " ").trim());
 
   const lower = text.toLowerCase();
-  for (const phrase of CLAIM_PHRASES) {
+  for (const phrase of book.claims?.phrases || []) {
     if (lower.includes(phrase)) found.push(phrase);
   }
   return [...new Set(found)];
 }
 
-function checkLogo(page) {
+function checkLogo(page, book) {
+  if (isSocial(page)) {
+    return {
+      id: "logo",
+      label: "Logo",
+      flags: [],
+      pass: "Brand Agent: social text is not checked for logo. Logo facts are not collected from Reddit."
+    };
+  }
+
   const logo = page.logo || {};
   const flags = [];
   const wordmarkShown = Boolean(logo.present) && logo.lockup !== "missing";
+  const tolerance = book.colorTolerance;
+  const logoColors = book.logo?.colors || [];
+  const groundColor = book.logo?.ground || "#0B1128";
+  const brandBlue = book.logo?.brandBlue || "#0068FF";
   let pass = "Matches";
 
   if (!wordmarkShown) {
@@ -107,16 +124,19 @@ function checkLogo(page) {
       });
     }
     if (logo.lockup === "recolored") {
-      flags.push({ severity: "high", detail: "Brand Agent: this logo has been recolored. The Brand Hub logo is navy #0B1128, or white on a dark ground." });
-    } else if (logo.color && !nearPalette(logo.color, LOGO_COLORS, COLOR_TOLERANCE)) {
-      flags.push({ severity: "high", detail: `Brand Agent: this logo color ${logo.color} is not the Brand Hub navy or white.` });
-    }
-    if (logo.ground && !nearPalette(logo.ground, ["#0B1128"], COLOR_TOLERANCE)) {
-      const ground = String(logo.ground).toUpperCase();
-      const away = Math.round(distance(hexToRgb(ground), hexToRgb("#0B1128")));
       flags.push({
         severity: "high",
-        detail: `Brand Agent: the letters match the logo in the Brand Hub, and the letters are white. The blue behind them is ${ground}. The Brand Hub logo is navy #0B1128. Two blues count as the same within a distance of ${COLOR_TOLERANCE}. This blue is ${away} away from navy, and it is not the brand blue #0068FF.`
+        detail: `Brand Agent: this logo has been recolored. The Brand Hub logo is navy ${groundColor}, or white on a dark ground.`
+      });
+    } else if (logo.color && !nearPalette(logo.color, logoColors, tolerance)) {
+      flags.push({ severity: "high", detail: `Brand Agent: this logo color ${logo.color} is not the Brand Hub navy or white.` });
+    }
+    if (logo.ground && !nearPalette(logo.ground, [groundColor], tolerance)) {
+      const ground = String(logo.ground).toUpperCase();
+      const away = Math.round(distance(hexToRgb(ground), hexToRgb(groundColor)));
+      flags.push({
+        severity: "high",
+        detail: `Brand Agent: the letters match the logo in the Brand Hub, and the letters are white. The blue behind them is ${ground}. The Brand Hub logo is navy ${groundColor}. Two blues count as the same within a distance of ${tolerance}. This blue is ${away} away from navy, and it is not the brand blue ${brandBlue}.`
       });
     }
   }
@@ -124,18 +144,30 @@ function checkLogo(page) {
   return { id: "logo", label: "Logo", flags, pass };
 }
 
-function checkColors(page) {
+function checkColors(page, book) {
   const flags = [];
   let pass = "Matches";
+  if (isSocial(page)) {
+    return {
+      id: "color",
+      label: "Color",
+      flags,
+      pass: "Brand Agent: social text is not checked for colour. Colour is checked on Alfa Laval pages and on the logo when shown."
+    };
+  }
   if (!isAlfaLaval(page)) {
     pass = "Brand Agent: their own site colors are not checked. Color is checked against the Brand Hub, and on the Alfa Laval logo when a page shows it.";
     return { id: "color", label: "Color", flags, pass };
   }
+  const palette = (book.palette || []).map((swatch) => swatch.hex);
+  const tolerance = book.colorTolerance;
+  const navy = book.logo?.ground || "#0B1128";
+  const brandBlue = book.logo?.brandBlue || "#0068FF";
   for (const hex of page.colors || []) {
-    if (!nearPalette(hex, PALETTE.map((swatch) => swatch.hex), COLOR_TOLERANCE)) {
+    if (!nearPalette(hex, palette, tolerance)) {
       flags.push({
         severity: "high",
-        detail: `Brand Agent: ${hex.toUpperCase()} is not a color in the Brand Hub. The brand blue is #0068FF and the navy is #0B1128.`
+        detail: `Brand Agent: ${hex.toUpperCase()} is not a color in the Brand Hub. The brand blue is ${brandBlue} and the navy is ${navy}.`
       });
     }
   }
@@ -146,10 +178,14 @@ function isAlfaLaval(page) {
   return page.speaker === "alfa-laval";
 }
 
-function checkLanguage(page, authentic) {
+function isSocial(page) {
+  return page.speaker === "social" || page.channel === "social";
+}
+
+function checkLanguage(page, authentic, book) {
   const flags = [];
   const lower = normalize(page.text);
-  for (const word of HYPE_WORDS) {
+  for (const word of book.voice?.hypeWords || []) {
     if (lower.includes(word) && !authentic.includes(word)) {
       flags.push({
         severity: "low",
