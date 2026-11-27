@@ -111,10 +111,10 @@ function renderCounts(reports, score) {
   const review = reports.filter((report) => report.verdict === "review").length;
   const mismatch = reports.filter((report) => report.verdict === "mismatch").length;
   document.getElementById("kpis").innerHTML = `
-    ${kpi("Collected", score.total, "Pages in this run", "navy")}
-    ${kpi("On brand", `${score.share}%`, `${score.passed} of ${score.total} passed`, "blue")}
-    ${kpi("Review", review, "Language only", "deep")}
-    ${kpi("Mismatches", mismatch, "Open alerts", "bright")}`;
+    ${kpi("Collected", score.total, "Pages in this run")}
+    ${kpi("On brand", `${score.share}%`, `${score.passed} of ${score.total} passed`, true)}
+    ${kpi("Review", review, "Language only")}
+    ${kpi("Mismatches", mismatch, "Open alerts")}`;
 }
 
 function renderLinks(reports, hub) {
@@ -140,8 +140,9 @@ function linkCard(title, state, note) {
   return `<article><p>${escapeHtml(title)}</p><strong>${escapeHtml(state)}</strong><span>${escapeHtml(note)}</span></article>`;
 }
 
-function kpi(label, value, note, tone) {
-  return `<article class="kpi kpi-${tone}"><p>${escapeHtml(label)}</p><strong>${value}</strong><span>${escapeHtml(note)}</span></article>`;
+function kpi(label, value, note, accent) {
+  const tone = accent ? " kpi-accent" : "";
+  return `<article class="kpi${tone}"><p>${escapeHtml(label)}</p><strong>${value}</strong><span>${escapeHtml(note)}</span></article>`;
 }
 
 function renderSpeakers(reports) {

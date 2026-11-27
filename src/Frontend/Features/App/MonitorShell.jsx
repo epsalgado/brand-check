@@ -33,26 +33,31 @@ export default function MonitorShell() {
         </div>
       </header>
 
-      <main>
-        <p className="run-note" id="run-note">Loading the catalogue…</p>
-        <section className="kpis" id="kpis" aria-label="This run" />
-        <section className="links" id="links" aria-label="Brand Hub, Brand Agent, and social feed" />
-        <section className="coverage" id="speakers" aria-label="On brand by source" />
-        <section className="coverage" id="coverage" aria-label="On brand by country" />
-        <section className="genie" id="genie" aria-label="Genie" />
-
-        <section className="board">
-          <div className="queue-wrap">
-            <h2>Collected pages</h2>
-            <div className="queue-head" aria-hidden="true">
-              <span>Page</span><span>Source</span><span>Result</span><span>Flags</span>
+      <main className="app">
+        <div className="metrics">
+          <p className="run-note" id="run-note">Loading the catalogue…</p>
+          <section className="kpis" id="kpis" aria-label="This run" />
+          <section className="links" id="links" aria-label="Brand Hub, Brand Agent, and social feed" />
+        </div>
+        <div className="stats">
+          <section className="coverage" id="speakers" aria-label="On brand by source" />
+          <section className="coverage" id="coverage" aria-label="On brand by country" />
+        </div>
+        <div className="workspace">
+          <section className="board">
+            <div className="queue-wrap">
+              <h2>Collected pages</h2>
+              <div className="queue-head" aria-hidden="true">
+                <span>Page</span><span>Source</span><span>Result</span><span>Flags</span>
+              </div>
+              <div id="queue" />
             </div>
-            <div id="queue" />
-          </div>
-          <article className="case" id="case">
-            <p>Select a collected page.</p>
-          </article>
-        </section>
+            <article className="case" id="case">
+              <p>Select a collected page.</p>
+            </article>
+          </section>
+          <section className="genie" id="genie" aria-label="Genie" />
+        </div>
       </main>
     </>
   );
