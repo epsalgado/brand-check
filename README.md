@@ -111,12 +111,49 @@ Call the model with `ai_query` from a SQL warehouse that supports AI Functions, 
 
 ### 1. Load what this repo already collected
 
+Automate this step with Terraform (create catalog / schema / volume / empty tables) then Ansible (upload assets and reload seed rows). Manual mapping:
+
 | Load this | Into | Why |
 | --- | --- | --- |
-| `data/brand-book.json` | guidelines table or volume | Pretend brand book (palette, logo, voice, claims). Demo stand-in until the real hub connects. |
-| `data/products.json` | `brand_monitor.hub_products` | Product pages stand-in. 375 pages copied from alfalaval.com on 18 Nov 2026. The real hub, when Gautam connects it, replaces `BrandHubService` only. |
-| `data/sources.json` | `brand_monitor.pages` | The found pages. `speaker`, `origin`, `country`, `text`, and `logo` stay as they are. |
-| `public/assets/alfa-laval-logo.svg` and `public/assets/found/` | a Unity Catalog Volume | The Brand Hub logo, the Element plaque, and the written stretched-logo example. The vision step reads these files. |
+| `data/brand-book.json` | `team_alfa_laval_kim.brand_monitor.guidelines` | Pretend brand book (palette, logo, voice, claims). Demo stand-in until the real hub connects. |
+| `data/products.json` | `team_alfa_laval_kim.brand_monitor.hub_products` | Product pages stand-in. 375 pages copied from alfalaval.com on 18 Nov 2026. The real hub, when Gautam connects it, replaces `BrandHubService` only. |
+| `data/sources.json` | `team_alfa_laval_kim.brand_monitor.pages` | The found pages. `speaker`, `origin`, `country`, `text`, and `logo` stay as they are. |
+| `public/assets/alfa-laval-logo.svg` and `public/assets/found/` | `/Volumes/team_alfa_laval_kim/brand_monitor/assets/` | The Brand Hub logo, the Element plaque, and the written stretched-logo example. The vision step reads these files. |
+
+**Provision (Terraform)** — uses existing catalog `team_alfa_laval_kim`, then creates schema `brand_monitor`, managed volume `assets`, and empty Delta tables. Needs `USE CATALOG` + create schema/table rights on that catalog (not `CREATE CATALOG` on the metastore).
+
+```bash
+export DATABRICKS_HOST=https://<workspace-host>
+export DATABRICKS_TOKEN=<pat-or-sp-token>
+# Required for unified hosts (value of o= in the workspace URL):
+export DATABRICKS_WORKSPACE_ID=<workspace-id>
+
+cd infra/terraform
+cp terraform.tfvars.example terraform.tfvars   # optional overrides
+terraform init
+terraform apply
+```
+
+**Load seed (Ansible)** — stages JSONL, copies logos + JSONL into the volume, truncates and reloads the three tables. Needs the Databricks CLI on `PATH` and a SQL warehouse that can read Volumes.
+
+```bash
+export DATABRICKS_HOST=https://<workspace-host>
+export DATABRICKS_TOKEN=<pat-or-sp-token>
+export DATABRICKS_WORKSPACE_ID=<workspace-id>
+export DATABRICKS_WAREHOUSE_ID=<sql-warehouse-id>
+
+cd infra/ansible
+ansible-playbook playbook.yml
+```
+
+On Windows (Ansible may fail), use the SDK loader instead:
+
+```bash
+# same DATABRICKS_* env as above
+python infra/ansible/scripts/load_seed.py
+```
+
+Re-running replaces seed rows (truncate + insert). Optional: set `INCLUDE_REDDIT=true` for the Python loader, or `-e include_reddit=true` for Ansible, to merge `data/reddit-live.json` into `pages`. Volume logo upload needs PAT scope `files`. Do not commit tokens or `*.tfvars`.
 
 `origin` `live` was copied on 18 Nov 2026, or pulled by `collect:reddit`. `origin` `seeded` was written so the miss is obvious. Keep that column.
 

@@ -1,0 +1,13 @@
+# Copy to terraform.tfvars (gitignored) or rely on DATABRICKS_* env vars.
+
+# databricks_host         = "https://diggibyte.databricks.com"
+# databricks_token        = "dapi..."
+# databricks_workspace_id = "7474658283989058"  # o= in the workspace URL
+
+# Existing Diggibyte catalog (do not create a new one on this metastore).
+catalog_name = "team_alfa_laval_kim"
+schema_name  = "brand_monitor"
+volume_name  = "assets"
+
+# Optional: SQL warehouse used when creating empty Delta tables
+# warehouse_id = "cd6a84402b391d2d"

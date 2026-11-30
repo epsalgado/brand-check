@@ -1,0 +1,72 @@
+---
+# Load brand-check seed data into Databricks (README step 1).
+# Prerequisites: terraform apply, Databricks CLI authenticated, SQL warehouse ID.
+#
+#   export DATABRICKS_HOST=https://....cloud.databricks.com
+#   export DATABRICKS_TOKEN=dapi...
+#   export DATABRICKS_WAREHOUSE_ID=...
+#   ansible-playbook playbook.yml
+
+- name: Upload brand-check seed to Databricks
+  hosts: localhost
+  connection: local
+  gather_facts: false
+
+  vars:
+    databricks_host: "{{ lookup('env', 'DATABRICKS_HOST') }}"
+    databricks_token: "{{ lookup('env', 'DATABRICKS_TOKEN') }}"
+    warehouse_id: "{{ lookup('env', 'DATABRICKS_WAREHOUSE_ID') }}"
+
+  pre_tasks:
+    - name: Require Databricks host and token
+      ansible.builtin.assert:
+        that:
+          - databricks_host | length > 0
+          - databricks_token | length > 0
+        fail_msg: >-
+          Set DATABRICKS_HOST and DATABRICKS_TOKEN before running this playbook.
+
+    - name: Require SQL warehouse ID for load SQL
+      ansible.builtin.assert:
+        that:
+          - warehouse_id | length > 0
+        fail_msg: >-
+          Set DATABRICKS_WAREHOUSE_ID to a warehouse that can read Volumes
+          and write the brand_monitor tables.
+
+    - name: Require Databricks CLI
+      ansible.builtin.command: databricks --version
+      register: databricks_cli_version
+      changed_when: false
+
+    - name: Show Databricks CLI version
+      ansible.builtin.debug:
+        var: databricks_cli_version.stdout
+
+    - name: Load Terraform outputs when available
+      when: use_terraform_outputs | bool
+      block:
+        - name: Read terraform output JSON
+          ansible.builtin.command:
+            cmd: terraform output -json
+            chdir: "{{ terraform_dir }}"
+          register: tf_output_raw
+          changed_when: false
+          failed_when: false
+
+        - name: Apply Terraform output names
+          when: tf_output_raw.rc == 0
+          ansible.builtin.set_fact:
+            catalog_name: "{{ (tf_output_raw.stdout | from_json).catalog_name.value }}"
+            schema_name: "{{ (tf_output_raw.stdout | from_json).schema_name.value }}"
+            volume_name: "{{ (tf_output_raw.stdout | from_json).volume_name.value }}"
+            volume_path: "{{ (tf_output_raw.stdout | from_json).volume_path.value }}"
+            schema_fqn: "{{ (tf_output_raw.stdout | from_json).schema_fqn.value }}"
+            hub_products_table: "{{ (tf_output_raw.stdout | from_json).hub_products_table.value }}"
+            pages_table: "{{ (tf_output_raw.stdout | from_json).pages_table.value }}"
+            guidelines_table: "{{ (tf_output_raw.stdout | from_json).guidelines_table.value }}"
+            seed_volume_path: "{{ (tf_output_raw.stdout | from_json).volume_path.value }}/seed"
+            found_volume_path: "{{ (tf_output_raw.stdout | from_json).volume_path.value }}/found"
+
+  roles:
+    - role: seed_load

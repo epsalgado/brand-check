@@ -1,0 +1,152 @@
+---
+- name: Resolve absolute repo root
+  ansible.builtin.set_fact:
+    repo_root_abs: "{{ (playbook_dir ~ '/../..') | realpath }}"
+
+- name: Ensure local seed staging directory exists
+  ansible.builtin.file:
+    path: "{{ seed_staging_dir }}"
+    state: directory
+    mode: "0755"
+
+- name: Flatten repo JSON into JSONL
+  ansible.builtin.command:
+    cmd: >-
+      python "{{ playbook_dir }}/scripts/prepare_seed.py"
+      --repo-root "{{ repo_root_abs }}"
+      --out-dir "{{ seed_staging_dir }}"
+      {% if include_reddit | bool %}--include-reddit{% endif %}
+  changed_when: true
+
+- name: Upload Brand Hub logo SVG to volume root
+  ansible.builtin.command:
+    argv:
+      - databricks
+      - fs
+      - cp
+      - --overwrite
+      - "{{ repo_root_abs }}/public/assets/alfa-laval-logo.svg"
+      - "dbfs:{{ volume_path }}/alfa-laval-logo.svg"
+  environment:
+    DATABRICKS_HOST: "{{ databricks_host }}"
+    DATABRICKS_TOKEN: "{{ databricks_token }}"
+
+- name: Upload found logo examples to volume
+  ansible.builtin.command:
+    argv:
+      - databricks
+      - fs
+      - cp
+      - --overwrite
+      - --recursive
+      - "{{ repo_root_abs }}/public/assets/found"
+      - "dbfs:{{ found_volume_path }}"
+  environment:
+    DATABRICKS_HOST: "{{ databricks_host }}"
+    DATABRICKS_TOKEN: "{{ databricks_token }}"
+
+- name: Upload seed JSONL to volume
+  ansible.builtin.command:
+    argv:
+      - databricks
+      - fs
+      - cp
+      - --overwrite
+      - "{{ seed_staging_dir }}/{{ item }}"
+      - "dbfs:{{ seed_volume_path }}/{{ item }}"
+  loop:
+    - hub_products.jsonl
+    - pages.jsonl
+    - guidelines.jsonl
+  environment:
+    DATABRICKS_HOST: "{{ databricks_host }}"
+    DATABRICKS_TOKEN: "{{ databricks_token }}"
+
+- name: Render combined SQL for reference
+  ansible.builtin.template:
+    src: load_seed.sql.j2
+    dest: "{{ seed_staging_dir }}/load_seed.sql"
+    mode: "0644"
+
+- name: Build per-statement SQL payloads
+  ansible.builtin.set_fact:
+    seed_sql_statements:
+      - "TRUNCATE TABLE {{ hub_products_table }}"
+      - >-
+        INSERT INTO {{ hub_products_table }}
+        SELECT name, `group`, url, headline, blurb, words
+        FROM read_files(
+          '{{ seed_volume_path }}/hub_products.jsonl',
+          format => 'json',
+          schema => 'name STRING, `group` STRING, url STRING, headline STRING, blurb STRING, words STRING'
+        )
+      - "TRUNCATE TABLE {{ pages_table }}"
+      - >-
+        INSERT INTO {{ pages_table }}
+        SELECT id, origin, channel, source_type, speaker, country, site, title, url, fetched_at, text,
+               colors, logo_present, logo_stretched, logo_color, logo_lockup, logo_image, logo_ground, logo_image_label
+        FROM read_files(
+          '{{ seed_volume_path }}/pages.jsonl',
+          format => 'json',
+          schema => 'id STRING, origin STRING, channel STRING, source_type STRING, speaker STRING, country STRING, site STRING, title STRING, url STRING, fetched_at STRING, text STRING, colors ARRAY<STRING>, logo_present BOOLEAN, logo_stretched BOOLEAN, logo_color STRING, logo_lockup STRING, logo_image STRING, logo_ground STRING, logo_image_label STRING'
+        )
+      - "TRUNCATE TABLE {{ guidelines_table }}"
+      - >-
+        INSERT INTO {{ guidelines_table }}
+        SELECT id, title, status, note, color_tolerance, payload
+        FROM read_files(
+          '{{ seed_volume_path }}/guidelines.jsonl',
+          format => 'json',
+          schema => 'id STRING, title STRING, status STRING, note STRING, color_tolerance INT, payload STRING'
+        )
+
+- name: Write statement request JSON files
+  ansible.builtin.copy:
+    dest: "{{ seed_staging_dir }}/stmt-{{ '%02d' | format(idx) }}.json"
+    content: "{{ payload | to_nice_json }}\n"
+  loop: "{{ seed_sql_statements }}"
+  loop_control:
+    index_var: idx
+    label: "statement {{ idx }}"
+  vars:
+    payload:
+      warehouse_id: "{{ warehouse_id }}"
+      catalog: "{{ catalog_name }}"
+      schema: "{{ schema_name }}"
+      wait_timeout: "50s"
+      statement: "{{ item }}"
+
+- name: Execute seed SQL statements
+  ansible.builtin.command:
+    argv:
+      - databricks
+      - api
+      - post
+      - /api/2.0/sql/statements
+      - --json
+      - "@{{ seed_staging_dir }}/stmt-{{ '%02d' | format(idx) }}.json"
+  loop: "{{ seed_sql_statements }}"
+  loop_control:
+    index_var: idx
+    label: "SQL {{ idx }}"
+  register: sql_results
+  environment:
+    DATABRICKS_HOST: "{{ databricks_host }}"
+    DATABRICKS_TOKEN: "{{ databricks_token }}"
+
+- name: Fail if any SQL statement did not succeed
+  ansible.builtin.assert:
+    that:
+      - (item.stdout | from_json).status.state is defined
+      - (item.stdout | from_json).status.state == 'SUCCEEDED'
+    fail_msg: >-
+      Statement failed: {{ item.stdout }}
+  loop: "{{ sql_results.results }}"
+  loop_control:
+    label: "{{ item.item[:60] | default(item.cmd) }}"
+
+- name: Seed load complete
+  ansible.builtin.debug:
+    msg: >-
+      Loaded {{ hub_products_table }}, {{ pages_table }}, {{ guidelines_table }}
+      from {{ seed_volume_path }}; assets under {{ volume_path }}.

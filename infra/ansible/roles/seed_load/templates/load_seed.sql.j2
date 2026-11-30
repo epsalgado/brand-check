@@ -1,0 +1,63 @@
+-- Rendered for documentation / manual runs.
+-- Ansible executes each statement below as its own SQL API call.
+
+TRUNCATE TABLE {{ hub_products_table }};
+
+INSERT INTO {{ hub_products_table }}
+SELECT
+  name,
+  `group`,
+  url,
+  headline,
+  blurb,
+  words
+FROM read_files(
+  '{{ seed_volume_path }}/hub_products.jsonl',
+  format => 'json',
+  schema => 'name STRING, `group` STRING, url STRING, headline STRING, blurb STRING, words STRING'
+);
+
+TRUNCATE TABLE {{ pages_table }};
+
+INSERT INTO {{ pages_table }}
+SELECT
+  id,
+  origin,
+  channel,
+  source_type,
+  speaker,
+  country,
+  site,
+  title,
+  url,
+  fetched_at,
+  text,
+  colors,
+  logo_present,
+  logo_stretched,
+  logo_color,
+  logo_lockup,
+  logo_image,
+  logo_ground,
+  logo_image_label
+FROM read_files(
+  '{{ seed_volume_path }}/pages.jsonl',
+  format => 'json',
+  schema => 'id STRING, origin STRING, channel STRING, source_type STRING, speaker STRING, country STRING, site STRING, title STRING, url STRING, fetched_at STRING, text STRING, colors ARRAY<STRING>, logo_present BOOLEAN, logo_stretched BOOLEAN, logo_color STRING, logo_lockup STRING, logo_image STRING, logo_ground STRING, logo_image_label STRING'
+);
+
+TRUNCATE TABLE {{ guidelines_table }};
+
+INSERT INTO {{ guidelines_table }}
+SELECT
+  id,
+  title,
+  status,
+  note,
+  color_tolerance,
+  payload
+FROM read_files(
+  '{{ seed_volume_path }}/guidelines.jsonl',
+  format => 'json',
+  schema => 'id STRING, title STRING, status STRING, note STRING, color_tolerance INT, payload STRING'
+);

@@ -1,0 +1,27 @@
+---
+# Override via -e or inventory. Prefer env for secrets:
+#   DATABRICKS_HOST, DATABRICKS_TOKEN, DATABRICKS_WAREHOUSE_ID
+
+repo_root: "{{ playbook_dir }}/../.."
+
+catalog_name: team_alfa_laval_kim
+schema_name: brand_monitor
+volume_name: assets
+
+volume_path: "/Volumes/{{ catalog_name }}/{{ schema_name }}/{{ volume_name }}"
+seed_volume_path: "{{ volume_path }}/seed"
+found_volume_path: "{{ volume_path }}/found"
+
+schema_fqn: "{{ catalog_name }}.{{ schema_name }}"
+hub_products_table: "{{ schema_fqn }}.hub_products"
+pages_table: "{{ schema_fqn }}.pages"
+guidelines_table: "{{ schema_fqn }}.guidelines"
+
+# Local staging for JSONL (relative to playbook when run from infra/ansible)
+seed_staging_dir: "{{ playbook_dir }}/.seed-staging"
+
+include_reddit: false
+
+# Set true after terraform apply if you want Ansible to refresh names from outputs
+use_terraform_outputs: true
+terraform_dir: "{{ playbook_dir }}/../terraform"
