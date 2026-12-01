@@ -15,6 +15,10 @@ import { findMentions, normalize } from "@/Backend/Domain/CatalogueMatching";
  * @returns {object} report { page, products, checks, flags, verdict }
  */
 export function analyzePage(page, catalogue, book) {
+  if (isCompetitorBrand(page)) {
+    return analyzeCompetitorPage(page, book);
+  }
+
   const products = findMentions(page.text, catalogue);
   const authentic = products.map((product) => normalize(
     `${product.words || ""} ${product.blurb || ""} ${product.headline || ""}`
@@ -31,6 +35,45 @@ export function analyzePage(page, catalogue, book) {
   return {
     page,
     products,
+    checks,
+    flags,
+    verdict: verdictFor(flags)
+  };
+}
+
+/**
+ * Competitor social is tone-only: language hype words as a proxy.
+ * Claims, logo, and colour are not judged against the Alfa Brand Hub.
+ */
+function analyzeCompetitorPage(page, book) {
+  const checks = [
+    {
+      id: "claims",
+      label: "Claims",
+      applicable: false,
+      flags: [],
+      pass: "Brand Agent: competitor posts are not checked against the Alfa Laval product catalogue."
+    },
+    {
+      id: "logo",
+      label: "Logo",
+      applicable: false,
+      flags: [],
+      pass: "Brand Agent: competitor social is not checked for the Alfa Laval logo."
+    },
+    {
+      id: "color",
+      label: "Color",
+      applicable: false,
+      flags: [],
+      pass: "Brand Agent: competitor social is not checked for Alfa Laval colour."
+    },
+    checkLanguage(page, "", book)
+  ];
+  const flags = checks.flatMap((check) => check.flags);
+  return {
+    page,
+    products: [],
     checks,
     flags,
     verdict: verdictFor(flags)
@@ -245,6 +288,12 @@ function isAlfaLaval(page) {
 
 function isSocial(page) {
   return page.speaker === "social" || page.channel === "social";
+}
+
+const COMPETITOR_BRANDS = new Set(["danfoss", "gea"]);
+
+function isCompetitorBrand(page) {
+  return COMPETITOR_BRANDS.has(String(page?.brand || "").toLowerCase());
 }
 
 function checkLanguage(page, authentic, book) {

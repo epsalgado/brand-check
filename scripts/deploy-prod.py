@@ -32,6 +32,9 @@ SKIP_DIRS = {
     "venv",
     "agent-transcripts",
     "terminals",
+    "rules",
+    "tests",
+    "agent-tools",
 }
 SKIP_FILES = {
     ".env",
@@ -122,10 +125,15 @@ def call(env: dict[str, str], method: str, path: str, body: dict | None = None):
 
 def upload_tree(w: WorkspaceClient, env: dict[str, str]) -> int:
     uploaded = 0
+    ensured: set[str] = set()
     for path in ROOT.rglob("*"):
         if not path.is_file() or should_skip(path):
             continue
         remote = f"{TEAM_PATH}/{path.relative_to(ROOT).as_posix()}"
+        parent = remote.rsplit("/", 1)[0]
+        if parent and parent not in ensured:
+            w.workspace.mkdirs(parent)
+            ensured.add(parent)
         content = path.read_bytes()
         try:
             w.workspace.upload(

@@ -16,11 +16,12 @@ Layer rules live in `rules/backend-architecture.mdc` and `rules/frontend-archite
 | Brand book | `data/brand-book.json` + `BrandBookRepository.js` + `al.json` | Voice and claims in brand-book.json; palette from the Digital Design System (`data/al.json`). The Brand Agent and the Brand Hub panel both read the merged book. |
 | Design system | `data/al.json` → `npm run tokens:al` → `src/app/al-tokens.css` | Real Alfa Laval UI tokens (color, radius, space, stroke, font). Drives the screen look only. |
 | Catalogue | `src/Backend/Domain/CatalogueMatching.js` + `ProductCatalogueRepository.js` | Loads `data/products.json` (375 product pages) and finds which product names appear in a text. |
-| Collect | `src/Backend/Repositories/PageRepository.js` | Loads `data/sources.json`, plus `data/reddit-live.json` when present. Each record is one found page: speaker, channel, country, site, text, colors, logo facts. |
+| Collect | `src/Backend/Repositories/PageRepository.js` | Loads `data/sources.json`, plus `data/reddit-live.json`, `data/social-live.json`, and `data/competitors-live.json` when present. Each record is one found page: speaker, channel, country, site, text, colors, logo facts. |
 | Reddit | `npm run collect:reddit` → `scripts/collect-reddit.mjs` | One-shot collect for `"Alfa Laval"`. Tries public Reddit search.json, then Pullpush archive if blocked. Writes `data/reddit-live.json`. No API keys. |
+| Competitors | `npm run import:competitors` → `data/competitors-live.json` | Imports Danfoss + GEA social xlsx. Side-by-side engagement/topics vs Alfa social; tone (language) only — not Brand Hub product checks. Queue stays Alfa-only until you open Competitors. |
 | Brand Agent | `src/Backend/Services/BrandAgentService.js` | Judges one page. Returns On brand, Review, or Mismatch, plus one reason per flag. Today the local check is the stand-in. |
-| Check | `src/Backend/Services/PageAnalysisService.js` | The stand-in judgment: claims, logo, color, language. |
-| Score | `src/Backend/Services/ScoringService.js` | On brand in total, and per country. The score is how many pages passed. Review does not pass. |
+| Check | `src/Backend/Services/PageAnalysisService.js` | The stand-in judgment: claims, logo, color, language. Competitor brands are language-only. |
+| Score | `src/Backend/Services/ScoringService.js` | On brand in total, and per country (Alfa pages only). Also `score.competitors` for Alfa / Danfoss / GEA social. Review does not pass. |
 | API | `src/app/api/scan`, `src/app/api/genie` | Thin Next.js routes that call Backend Controllers. |
 | Show | `src/Frontend/Features/Dashboard/` | Draws the score, the source counts, the queue, and the open case. It numbers the flags. It does not decide the verdict. |
 | Notify | `src/Frontend/Features/Alerts/` | The bell. Kim adds people and their addresses. The header of that file is the Databricks send. |
@@ -56,6 +57,8 @@ A collected row stays marked **New** until Kim clicks it. The mark is shaded, bo
 `speaker` is the source group on the screen, under **On brand by source**. It is not a person talking. Use only `alfa-laval`, `distributor`, `partner`, `website`, or `social`. A partner is a company that works with Alfa Laval and is not their own site and not a distributor. Partners are still checked. Do not mark one on brand because of the relationship.
 
 Add a page by appending to `data/sources.json`. Set `speaker`. The analyzer and the dashboard do not need a code change. For Round Two, Reddit search is the approved social feed: run `npm run collect:reddit` to write `data/reddit-live.json`, then Scan. The LinkedIn rows in `sources.json` stay as `seeded` examples. Social posts are judged for language, and for claims only when a Brand Hub product is named; logo and colour are not checked on social.
+
+Competitor social: run `npm run import:competitors` (Danfoss + GEA workbooks under `data/`), then Scan. Main KPIs and the queue stay Alfa Laval; the Competitor social strip compares posts, likes/comments, topics, and tone pass rate.
 
 `url` is what Kim clicks. A real `https` address becomes a link on the row and in the open case. `example.com` is a written sample and is not linked.
 

@@ -78,8 +78,10 @@ const SPEAKER_ROW = {
 let selectedId = "";
 const SEEN_KEY = "brand-check-seen";
 let seenIds = loadSeen();
-let filters = { speaker: "", country: "", checkId: "" };
+let filters = { speaker: "", country: "", checkId: "", brandScope: "alfa" };
 let bound = false;
+
+const COMPETITOR_BRANDS = new Set(["danfoss", "gea"]);
 
 export function renderDashboard(reports, context) {
   syncSeenFromFindings(reports);
@@ -87,20 +89,24 @@ export function renderDashboard(reports, context) {
     document.getElementById("kpis").innerHTML = "";
     const guidelines = document.getElementById("guidelines");
     if (guidelines) guidelines.innerHTML = "";
+    const competitors = document.getElementById("competitors");
+    if (competitors) competitors.innerHTML = "";
     document.getElementById("queue").innerHTML = "<p>No findings yet.</p>";
     return;
   }
 
+  const alfaReports = reports.filter((report) => !isCompetitorBrand(report.page));
   const visible = sortBrandFirst(filterReports(reports));
   if (!selectedId || !visible.some((report) => report.page.id === selectedId)) {
     const firstProblem = visible.find((report) => report.verdict !== "on-brand")
-      || reports.find((report) => report.verdict !== "on-brand");
-    selectedId = (firstProblem || visible[0] || reports[0]).page.id;
+      || alfaReports.find((report) => report.verdict !== "on-brand");
+    selectedId = (firstProblem || visible[0] || alfaReports[0] || reports[0]).page.id;
   }
 
-  renderCounts(reports, context.score);
+  renderCounts(alfaReports, context.score);
   renderGuidelines(context.score);
-  renderLinks(reports, context.hub);
+  renderLinks(alfaReports, context.hub);
+  renderCompetitors(context.score);
   renderSpeakers(context.score);
   renderCoverage(context.score);
   renderFilterBar(reports, visible);
@@ -128,7 +134,18 @@ export function bindDashboard(reports, context, onScan) {
   document.addEventListener("click", (event) => {
     const clear = event.target.closest("[data-filter-clear]");
     if (clear) {
-      filters = { speaker: "", country: "", checkId: "" };
+      filters = { speaker: "", country: "", checkId: "", brandScope: "alfa" };
+      renderDashboard(reports, context);
+      return;
+    }
+
+    const scope = event.target.closest("[data-filter-brand-scope]");
+    if (scope) {
+      const value = scope.getAttribute("data-filter-brand-scope") || "alfa";
+      filters.brandScope = filters.brandScope === value ? "alfa" : value;
+      if (filters.brandScope === "competitors") {
+        filters.speaker = "social";
+      }
       renderDashboard(reports, context);
       return;
     }
@@ -186,11 +203,11 @@ function renderGuidelines(score) {
       <button type="button" class="guideline-pill${active}" data-filter-check="${escapeHtml(pillar.id)}">
         <span>${escapeHtml(pillar.label)}</span>
         <strong>${pillar.share}%</strong>
-        <em>${pillar.passed} of ${pillar.total} · ${escapeHtml(flagNote)}</em>
+        <em>${pillar.passed}/${pillar.total} · ${escapeHtml(flagNote)}</em>
       </button>`;
   }).join("");
   node.innerHTML = `
-    <p class="guidelines-label">Brand guidelines</p>
+    <p class="guidelines-label">Guidelines</p>
     <div class="guidelines-pills">${cards}</div>`;
 }
 
@@ -223,33 +240,50 @@ function linkCard(title, state, note, openId) {
 
 function kpi(label, value, note, accent) {
   const tone = accent ? " kpi-accent" : "";
-  return `<article class="kpi${tone}"><p>${escapeHtml(label)}</p><strong>${value}</strong><span>${escapeHtml(note)}</span></article>`;
+  return `<article class="kpi${tone}"><p>${escapeHtml(label)}</p><strong>${escapeHtml(String(value))}</strong><span>${escapeHtml(note)}</span></article>`;
 }
 
-function renderSpeakers(score) {
-  const groups = score.bySpeaker || SPEAKER_ORDER.map((speaker) => ({
-    speaker,
-    passed: 0,
-    total: 0,
-    review: 0,
-    mismatch: 0
-  }));
-  const chips = groups.map((group) => {
-    const active = filters.speaker === group.speaker ? " is-active" : "";
-    const split = group.total
-      ? `${group.passed} on · ${group.review || 0} rev · ${group.mismatch || 0} mis`
-      : "0 of 0";
-    return `<li>
-      <button type="button" class="stat-chip${active}" data-filter-speaker="${escapeHtml(group.speaker)}">
-        <span>${escapeHtml(SPEAKER_LABEL[group.speaker] || group.speaker)}</span>
-        ${group.passed} of ${group.total}
-        <em>${escapeHtml(split)}</em>
-      </button>
-    </li>`;
+function renderCompetitors(score) {
+  const node = document.getElementById("competitors");
+  if (!node) return;
+  const rollup = score.competitors;
+  if (!rollup?.brands?.length) {
+    node.innerHTML = "";
+    return;
+  }
+
+  const cards = rollup.brands.map((brand) => {
+    const topics = (brand.topics || []).slice(0, 3).map((topic) => topic.label).join(" · ") || "No themes";
+    const platforms = (brand.platforms || []).slice(0, 3).map((item) => item.label).join(", ") || "—";
+    const toneLabel = brand.brand === "alfa-laval" ? "On brand" : "Tone pass";
+    return `
+      <article class="competitor-card">
+        <p class="competitor-name">${escapeHtml(brand.label)}</p>
+        <strong>${brand.posts}</strong>
+        <span class="competitor-metric">posts · ${brand.likes} likes · ${brand.comments} comments</span>
+        <span class="competitor-tone"><b>${brand.toneShare}%</b> ${escapeHtml(toneLabel)} (${brand.tonePassed}/${brand.toneTotal})</span>
+        <span class="competitor-topics">${escapeHtml(topics)}</span>
+        <span class="competitor-platforms">${escapeHtml(platforms)}</span>
+      </article>`;
   }).join("");
-  document.getElementById("speakers").innerHTML = `
-    <p>On brand by source</p>
-    <ul>${chips}</ul>`;
+
+  const overlap = (rollup.topicOverlap || []).length
+    ? `Topic overlap with Alfa: ${(rollup.topicOverlap || []).map(escapeHtml).join(" · ")}`
+    : "No shared topic labels with Alfa Laval social in this run.";
+  const competitorsActive = filters.brandScope === "competitors" ? " is-active" : "";
+
+  node.innerHTML = `
+    <div class="competitors-head">
+      <div>
+        <p class="competitors-label">Competitor social</p>
+        <p class="competitors-note">${escapeHtml(rollup.note || "")}</p>
+      </div>
+      <button type="button" class="stat-chip${competitorsActive}" data-filter-brand-scope="competitors">
+        <span>Show competitors in queue</span>
+      </button>
+    </div>
+    <div class="competitors-cards">${cards}</div>
+    <p class="competitors-overlap">${overlap}</p>`;
 }
 
 function speakerOf(page) {
@@ -257,9 +291,18 @@ function speakerOf(page) {
   return page.speaker || "website";
 }
 
+function isCompetitorBrand(page) {
+  return COMPETITOR_BRANDS.has(String(page?.brand || "").toLowerCase());
+}
+
 function sourceLine(page) {
   const speaker = speakerOf(page);
   const label = SPEAKER_ROW[speaker] || "Website";
+  if (isCompetitorBrand(page)) {
+    const brand = String(page.brand || "competitor");
+    const brandLabel = brand.charAt(0).toUpperCase() + brand.slice(1);
+    return `${brandLabel} · ${page.sourceType}`;
+  }
   if (speaker === "social") return `${label} · ${page.sourceType}`;
   if (speaker === "website") return `${label} · ${page.sourceType}`;
   return label;
@@ -282,7 +325,10 @@ function renderCoverage(score) {
 }
 
 function renderFilterBar(allReports, visible) {
-  const active = filters.speaker || filters.country || filters.checkId;
+  const scoped = filters.brandScope === "competitors"
+    ? allReports.filter((report) => isCompetitorBrand(report.page))
+    : allReports.filter((report) => !isCompetitorBrand(report.page));
+  const active = filters.speaker || filters.country || filters.checkId || filters.brandScope === "competitors";
   const wrap = document.querySelector(".queue-wrap h2");
   if (!wrap) return;
   if (!active) {
@@ -290,14 +336,21 @@ function renderFilterBar(allReports, visible) {
     return;
   }
   const parts = [];
+  if (filters.brandScope === "competitors") parts.push("Competitors");
   if (filters.speaker) parts.push(SPEAKER_LABEL[filters.speaker] || filters.speaker);
   if (filters.country) parts.push(filters.country === "Worldwide" ? "Worldwide site" : filters.country);
   if (filters.checkId) parts.push(filters.checkId);
-  wrap.innerHTML = `Collected pages <span class="queue-filter">${escapeHtml(parts.join(" · "))} · ${visible.length} of ${allReports.length} <button type="button" data-filter-clear>Clear</button></span>`;
+  wrap.innerHTML = `Collected pages <span class="queue-filter">${escapeHtml(parts.join(" · "))} · ${visible.length} of ${scoped.length} <button type="button" data-filter-clear>Clear</button></span>`;
 }
 
 function filterReports(reports) {
   return reports.filter((report) => {
+    const competitor = isCompetitorBrand(report.page);
+    if (filters.brandScope === "competitors") {
+      if (!competitor) return false;
+    } else if (competitor) {
+      return false;
+    }
     if (filters.speaker && speakerOf(report.page) !== filters.speaker) return false;
     if (filters.country && (report.page.country || "Country not recorded") !== filters.country) {
       return false;

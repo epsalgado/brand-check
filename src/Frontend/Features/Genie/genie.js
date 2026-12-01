@@ -8,9 +8,9 @@ import { escapeHtml as esc } from "@/Frontend/Components/escapeHtml";
 
 const SUGGESTED = [
   "Which countries have mismatches?",
+  "How does Alfa compare to Danfoss and GEA?",
   "How is the brand spreading by source?",
-  "What share of pages are on brand overall?",
-  "How many pages are on brand by speaker?"
+  "What share of pages are on brand overall?"
 ];
 
 let reports = [];

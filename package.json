@@ -9,6 +9,7 @@
     "start": "node scripts/start-app.mjs",
     "collect:reddit": "node scripts/collect-reddit.mjs",
     "import:social": "python scripts/import-social-xlsx.py",
+    "import:competitors": "python scripts/import-social-xlsx.py --competitors",
     "tokens:al": "node scripts/generate-al-tokens.mjs",
     "seed:findings": "node --import ./scripts/register-alias.mjs ./scripts/seed-findings.mjs",
     "deploy:app": "node ./scripts/deploy-databricks-app.mjs",

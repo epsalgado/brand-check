@@ -8,6 +8,7 @@ import {
   askGenieSpace,
   genieIsConfigured
 } from "@/Backend/Repositories/GenieRepository";
+import { scoreRun } from "@/Backend/Services/ScoringService";
 
 const SOURCE = {
   "alfa-laval": "Alfa Laval site",
@@ -36,6 +37,9 @@ export async function askGenie(question, opts = {}) {
 function askStandIn(question, reports, downloads) {
   const q = question.toLowerCase();
   if (/\bclicks?\b|click rate/.test(q)) return withSource(noClicks());
+  if (/competitor|danfoss|\bgea\b|vs danfoss|versus/.test(q)) {
+    return withSource(competitorsAnswer(reports));
+  }
   if (/download|template|logo/.test(q)) return withSource(downloadsAnswer(q, downloads));
   if (/mismatch|off brand|not on brand/.test(q)) return withSource(mismatches(reports));
   if (/source|spread|distributor|partner|social|speaking/.test(q)) {
@@ -46,7 +50,7 @@ function askStandIn(question, reports, downloads) {
   if (/on brand|score|how are we/.test(q)) return withSource(scoreAnswer(reports));
   if (/30|60|90/.test(q)) return withSource(downloadsAnswer(q, downloads));
   return withSource({
-    text: "Ask which countries have mismatches, how the brand is spreading by source, or who downloaded logos and templates. Clicks are not in this stand-in.",
+    text: "Ask which countries have mismatches, how Alfa compares to Danfoss or GEA, how the brand is spreading by source, or who downloaded logos and templates. Clicks are not in this stand-in.",
     note: "A connected Genie space answers in its own words from the tables. Set DATABRICKS_GENIE_SPACE_ID from terraform output genie_agent_id."
   });
 }
@@ -63,7 +67,9 @@ function noClicks() {
 }
 
 function mismatches(reports) {
-  const rows = reports.filter((report) => report.verdict === "mismatch");
+  const rows = reports.filter(
+    (report) => report.verdict === "mismatch" && !isCompetitorBrand(report.page)
+  );
   const byCountry = groupCount(rows.map((report) => report.page.country || "Country not recorded"));
   const top = byCountry[0];
   return {
@@ -75,7 +81,7 @@ function mismatches(reports) {
       { key: "count", label: "Mismatches", bar: true }
     ],
     rows: withShare(byCountry),
-    note: "Counted from this run. Review is not included."
+    note: "Counted from Alfa Laval pages in this run. Review and competitor tone checks are not included."
   };
 }
 
@@ -149,13 +155,47 @@ function byProduct(reports) {
 }
 
 function scoreAnswer(reports) {
-  const total = reports.length;
-  const passed = reports.filter((report) => report.verdict === "on-brand").length;
+  const alfa = reports.filter((report) => !isCompetitorBrand(report.page));
+  const total = alfa.length;
+  const passed = alfa.filter((report) => report.verdict === "on-brand").length;
   const share = total ? Math.round((passed / total) * 100) : 0;
   return {
-    text: `${passed} of ${total} pages are on brand, ${share}%.`,
-    note: "Review does not pass. This is the same score as the tile at the top."
+    text: `${passed} of ${total} Alfa Laval pages are on brand, ${share}%.`,
+    note: "Review does not pass. Competitor posts are excluded from this score."
   };
+}
+
+function competitorsAnswer(reports) {
+  const rollup = scoreRun(reports).competitors;
+  const rows = (rollup.brands || []).map((brand) => ({
+    label: brand.label,
+    posts: brand.posts,
+    likes: brand.likes,
+    comments: brand.comments,
+    tone: `${brand.toneShare}% (${brand.tonePassed}/${brand.toneTotal})`
+  }));
+  const overlap = (rollup.topicOverlap || []).length
+    ? ` Shared themes with Alfa: ${rollup.topicOverlap.join("; ")}.`
+    : "";
+  return {
+    text: rows.length
+      ? `Social comparison: Alfa Laval, Danfoss, and GEA by posts, engagement, and tone pass rate.${overlap}`
+      : "No competitor social posts are in this run. Run npm run import:competitors.",
+    columns: [
+      { key: "label", label: "Brand" },
+      { key: "posts", label: "Posts" },
+      { key: "likes", label: "Likes" },
+      { key: "comments", label: "Comments" },
+      { key: "tone", label: "Tone / on brand" }
+    ],
+    rows,
+    note: rollup.note || "Danfoss and GEA are language tone only; Alfa social follows Brand Hub social rules."
+  };
+}
+
+function isCompetitorBrand(page) {
+  const brand = String(page?.brand || "").toLowerCase();
+  return brand === "danfoss" || brand === "gea";
 }
 
 function downloadsAnswer(q, downloads) {

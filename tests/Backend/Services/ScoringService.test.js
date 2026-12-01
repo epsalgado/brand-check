@@ -90,4 +90,57 @@ describe("ScoringService", () => {
     expect(score.share).toBe(50);
     expect(score.owned).toEqual({ passed: 1, total: 3, share: 33 });
   });
+
+  it("excludes competitor brands from main KPIs and rolls up competitor social", () => {
+    const reports = [
+      report("on-brand", {
+        country: "Worldwide",
+        speaker: "social",
+        channel: "social",
+        brand: "alfa-laval",
+        sourceType: "LinkedIn post",
+        topic: "Energy efficiency; Dairy",
+        engagement: { likes: 10, comments: 2 }
+      }),
+      report("review", {
+        country: "Worldwide",
+        speaker: "social",
+        channel: "social",
+        brand: "danfoss",
+        sourceType: "Facebook post",
+        topic: "Energy efficiency",
+        engagement: { likes: 26, comments: 1 }
+      }),
+      report("on-brand", {
+        country: "Worldwide",
+        speaker: "social",
+        channel: "social",
+        brand: "gea",
+        sourceType: "LinkedIn post",
+        topic: "Dairy farming",
+        engagement: { likes: 50, comments: 0 }
+      }),
+      report("mismatch", { country: "Sweden", speaker: "distributor" })
+    ];
+    const score = scoreRun(reports);
+    expect(score.total).toBe(2);
+    expect(score.passed).toBe(1);
+    expect(score.share).toBe(50);
+
+    const alfa = score.competitors.brands.find((item) => item.brand === "alfa-laval");
+    const danfoss = score.competitors.brands.find((item) => item.brand === "danfoss");
+    const gea = score.competitors.brands.find((item) => item.brand === "gea");
+    expect(alfa).toEqual(expect.objectContaining({
+      posts: 1, likes: 10, comments: 2, tonePassed: 1, toneShare: 100
+    }));
+    expect(danfoss).toEqual(expect.objectContaining({
+      posts: 1, likes: 26, comments: 1, tonePassed: 0, toneShare: 0
+    }));
+    expect(gea).toEqual(expect.objectContaining({
+      posts: 1, likes: 50, comments: 0, tonePassed: 1, toneShare: 100
+    }));
+    expect(score.competitors.topicOverlap).toEqual(
+      expect.arrayContaining(["Energy efficiency"])
+    );
+  });
 });

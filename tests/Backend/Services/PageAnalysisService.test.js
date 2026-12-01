@@ -168,4 +168,31 @@ describe("PageAnalysisService", () => {
     expect(report.checks.find((c) => c.id === "logo").flags).toEqual([]);
     expect(report.checks.find((c) => c.id === "color").flags).toEqual([]);
   });
+
+  it("tone-checks competitor social without Alfa catalogue claims", () => {
+    const clean = analyzePage({
+      brand: "danfoss",
+      speaker: "social",
+      channel: "social",
+      text: "Electrification improves energy efficiency in maritime transport.",
+      colors: ["#FF00FF"],
+      logo: { present: false, lockup: "missing" }
+    }, catalogue, book);
+    expect(clean.verdict).toBe("on-brand");
+    expect(clean.products).toEqual([]);
+    expect(clean.checks.find((c) => c.id === "claims").applicable).toBe(false);
+    expect(clean.checks.find((c) => c.id === "logo").applicable).toBe(false);
+    expect(clean.checks.find((c) => c.id === "color").applicable).toBe(false);
+
+    const hype = analyzePage({
+      brand: "gea",
+      speaker: "social",
+      channel: "social",
+      text: "GEA CattleEye is a game-changer for dairy farms.",
+      colors: [],
+      logo: { present: false, lockup: "missing" }
+    }, catalogue, book);
+    expect(hype.verdict).toBe("review");
+    expect(hype.flags.every((flag) => flag.checkId === "language")).toBe(true);
+  });
 });
