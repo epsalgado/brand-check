@@ -47,18 +47,25 @@ def pages_rows(
     sources_path: Path,
     reddit_path: Path | None,
     social_path: Path | None = None,
+    competitors_path: Path | None = None,
 ) -> list[dict]:
     data = json.loads(sources_path.read_text(encoding="utf-8"))
     pages = list(data.get("pages", []))
     extend_pages(pages, reddit_path)
     extend_pages(pages, social_path)
+    extend_pages(pages, competitors_path)
 
     rows = []
+    seen = set()
     for page in pages:
+        page_id = page.get("id")
+        if not page_id or page_id in seen:
+            continue
+        seen.add(page_id)
         logo = page.get("logo") or {}
         rows.append(
             {
-                "id": page.get("id"),
+                "id": page_id,
                 "origin": page.get("origin"),
                 "channel": page.get("channel"),
                 "source_type": page.get("sourceType"),
@@ -122,9 +129,15 @@ def main() -> None:
     write_jsonl(args.out_dir / "hub_products.jsonl", products_rows(data / "products.json"))
     reddit = data / "reddit-live.json" if args.include_reddit else None
     social = data / "social-live.json"
+    competitors = data / "competitors-live.json"
     write_jsonl(
         args.out_dir / "pages.jsonl",
-        pages_rows(data / "sources.json", reddit, social if social.is_file() else None),
+        pages_rows(
+            data / "sources.json",
+            reddit,
+            social if social.is_file() else None,
+            competitors if competitors.is_file() else None,
+        ),
     )
     write_jsonl(
         args.out_dir / "guidelines.jsonl",

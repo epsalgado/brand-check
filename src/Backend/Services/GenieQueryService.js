@@ -91,9 +91,10 @@ function bySource(q, reports) {
       q.includes(label.toLowerCase().replace(" site", "")) ||
       q.includes(label.toLowerCase())
   );
+  const alfaReports = reports.filter((report) => !isCompetitorBrand(report.page));
   const groups = Object.keys(SOURCE)
     .map((key) => {
-      const group = reports.filter((report) => speakerOf(report.page) === key);
+      const group = alfaReports.filter((report) => speakerOf(report.page) === key);
       const passed = group.filter((report) => report.verdict === "on-brand").length;
       return { label: SOURCE[key], count: `${passed} of ${group.length}`, total: group.length, passed };
     })
@@ -106,7 +107,7 @@ function bySource(q, reports) {
       { key: "count", label: "On brand" }
     ],
     rows: shown,
-    note: "Same count as the strip above."
+    note: "Same count as the strip above. Competitor posts are excluded."
   };
 }
 

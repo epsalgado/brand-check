@@ -169,7 +169,9 @@ On Windows (Ansible may fail), use the SDK loader instead:
 python infra/ansible/scripts/load_seed.py
 ```
 
-Re-running replaces seed rows (truncate + insert). Optional: set `INCLUDE_REDDIT=true` for the Python loader, or `-e include_reddit=true` for Ansible, to merge `data/reddit-live.json` into `pages`. Volume logo upload needs PAT scope `files`. Do not commit tokens or `*.tfvars`.
+Re-running replaces seed rows (truncate + insert). Optional: set `INCLUDE_REDDIT=true` for the Python loader, or `-e include_reddit=true` for Ansible, to merge `data/reddit-live.json` into `pages`. When present, `data/social-live.json` and `data/competitors-live.json` (from `npm run import:social` / `import:competitors`) are merged into `pages` as well. Volume logo upload needs PAT scope `files`. Do not commit tokens or `*.tfvars`.
+
+App source deploy uses Terraform (UC + Job + Genie) + Ansible seed + `npm run seed:findings` + `npm run deploy:app` (Databricks CLI). Do not use ad-hoc Python upload scripts.
 
 `origin` `live` was copied on 18 Nov 2026, or pulled by `collect:reddit`. `origin` `seeded` was written so the miss is obvious. Keep that column.
 

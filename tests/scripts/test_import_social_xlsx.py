@@ -3,27 +3,36 @@
 
 from __future__ import annotations
 
-import sys
+import importlib.util
 import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "scripts"))
+SCRIPT = ROOT / "scripts" / "import-social-xlsx.py"
 
-from import_social_xlsx import first_value, parse_count, row_to_page  # noqa: E402
+
+def load_module():
+    spec = importlib.util.spec_from_file_location("import_social_xlsx", SCRIPT)
+    module = importlib.util.module_from_spec(spec)
+    assert spec.loader is not None
+    spec.loader.exec_module(module)
+    return module
+
+
+mod = load_module()
 
 
 class ImportSocialXlsxTests(unittest.TestCase):
     def test_body_and_date_aliases(self):
         self.assertEqual(
-            first_value(
+            mod.first_value(
                 {"Extracted Post Content": "hello", "Full Post Text / Extracted Content": ""},
                 ("Full Post Text / Extracted Content", "Extracted Post Content", "Post Content / Extracted Text"),
             ),
             "hello",
         )
         self.assertEqual(
-            first_value(
+            mod.first_value(
                 {"Post Date Evidence": "2026-10-07", "Post Date": ""},
                 ("Post Date", "Post Date Evidence"),
             ),
@@ -31,12 +40,12 @@ class ImportSocialXlsxTests(unittest.TestCase):
         )
 
     def test_parse_count(self):
-        self.assertEqual(parse_count("26"), 26)
-        self.assertEqual(parse_count("1,234"), 1234)
-        self.assertEqual(parse_count(""), 0)
+        self.assertEqual(mod.parse_count("26"), 26)
+        self.assertEqual(mod.parse_count("1,234"), 1234)
+        self.assertEqual(mod.parse_count(""), 0)
 
     def test_danfoss_row_maps_brand_engagement_topic(self):
-        page = row_to_page(
+        page = mod.row_to_page(
             {
                 "Record ID": "1",
                 "Platform": "Facebook",
@@ -60,7 +69,7 @@ class ImportSocialXlsxTests(unittest.TestCase):
         self.assertIn("Electrification improves efficiency", page["text"])
 
     def test_gea_body_and_date_aliases(self):
-        page = row_to_page(
+        page = mod.row_to_page(
             {
                 "Record ID": "GEA-001",
                 "Platform": "Facebook",

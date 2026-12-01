@@ -1,0 +1,41 @@
+---
+description: How to deploy brand-check to Diggibyte prod (Terraform, Ansible, seed, Apps). Use whenever the user asks to deploy, push to prod, ship, or update the live app.
+alwaysApply: true
+---
+
+# Production deploy
+
+Prod is **not** a one-shot Python upload. Do **not** create or use `scripts/deploy-prod.py` or other ad-hoc workspace upload scripts.
+
+## Order (always)
+
+1. **Terraform** — UC schema/tables/volume, Reddit Job notebooks, Genie agent  
+   `node scripts/terraform-with-dotenv.mjs apply -auto-approve`
+2. **Ansible seed** — logos + JSONL → volume; truncate/reload `hub_products`, `pages`, `guidelines`  
+   - Prefer: `cd infra/ansible && ansible-playbook playbook.yml`  
+   - Windows if Ansible fails: `python infra/ansible/scripts/load_seed.py`  
+   - Merges `data/social-live.json` and `data/competitors-live.json` when present (`npm run import:social` / `import:competitors` first if needed)
+3. **Findings gold** — stand-in judge into `findings` (required for `BRAND_CHECK_DATA_SOURCE=databricks`)  
+   `npm run seed:findings`
+4. **App source** — modern Databricks CLI only (`import-dir` / `apps deploy`)  
+   `npm run deploy:app`  
+   Target: `/Hackathon/Teams/team-alfa-laval-kim/brand-check`  
+   Live URL: `https://brand-check-7474658283989058.aws.databricksapps.com`
+
+## Rules of thumb
+
+- Skipping seed or findings after code/data changes leaves prod on stale gold rows.
+- Terraform owns Genie (`databricks_genie_agent`); Ansible does not create it.
+- Old Databricks CLI 0.18 cannot deploy the app — use the new CLI or the Apps UI Redeploy.
+- Need `DATABRICKS_HOST`, `TOKEN`, `WORKSPACE_ID`, `WAREHOUSE_ID` from `.env` (never commit tokens).
+- PAT scopes: `sql`, `unity-catalog`, `files`, plus `jobs` / `genie-agents` / `apps` as needed.
+
+## Bad vs good
+
+```text
+❌ python scripts/deploy-prod.py
+❌ Only git push and assume Diggibyte App updated
+❌ Only terraform apply (skips seed, findings, app binary)
+
+✅ terraform → ansible/load_seed → seed:findings → deploy:app
+```
