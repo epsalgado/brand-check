@@ -37,6 +37,7 @@ export default function MonitorShell() {
         <div className="metrics">
           <p className="run-note" id="run-note">Loading the catalogue…</p>
           <section className="kpis" id="kpis" aria-label="This run" />
+          <section className="guidelines" id="guidelines" aria-label="Brand guidelines health" />
           <section className="links" id="links" aria-label="Brand Hub, Brand Agent, and social feed" />
         </div>
         <div className="stats">

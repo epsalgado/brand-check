@@ -9,5 +9,18 @@ catalog_name = "team_alfa_laval_kim"
 schema_name  = "brand_monitor"
 volume_name  = "assets"
 
-# Optional: SQL warehouse used when creating empty Delta tables
+# SQL warehouse for Delta table create + Genie agent queries (Pro/Serverless).
+# Genie defaults to cd6a84402b391d2d when unset.
 # warehouse_id = "cd6a84402b391d2d"
+
+# Diggibyte Hackathon team folder (not /Users/<person>)
+# workspace_app_path    = "/Hackathon/Teams/team-alfa-laval-kim/brand-check"
+
+# Reddit production Job (serverless notebook tasks; daily 08:00 Europe/Stockholm)
+# jobs_workspace_path   = "/Hackathon/Teams/team-alfa-laval-kim/brand-check/lakeflow-reddit"
+# reddit_job_name       = "brand-monitor-reddit"
+# reddit_job_cron       = "0 0 8 * * ?"
+# reddit_job_timezone   = "Europe/Stockholm"
+# reddit_job_pause_status = "UNPAUSED"
+# reddit_query          = "\"Alfa Laval\""
+# reddit_limit          = 25

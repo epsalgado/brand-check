@@ -3,18 +3,20 @@
  * Domain stays free of Next.js / HTTP types.
  */
 
-export function toScanResponse({ hub, reports, score }) {
+export function toScanResponse({ hub, reports, score, dataSource }) {
   return {
     hub: toHubResponse(hub),
     reports,
-    score
+    score,
+    dataSource: dataSource || "json"
   };
 }
 
 export function toGenieRequest(body) {
   return {
     question: String(body?.question || "").trim(),
-    reports: Array.isArray(body?.reports) ? body.reports : null
+    reports: Array.isArray(body?.reports) ? body.reports : null,
+    conversationId: body?.conversationId ? String(body.conversationId) : null
   };
 }
 
@@ -23,7 +25,9 @@ export function toGenieResponse(answer) {
     text: answer.text || "",
     columns: answer.columns || null,
     rows: answer.rows || null,
-    note: answer.note || null
+    note: answer.note || null,
+    conversationId: answer.conversationId || null,
+    source: answer.source || "standin"
   };
 }
 

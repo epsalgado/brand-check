@@ -32,6 +32,65 @@ describe("PageAnalysisService", () => {
     }, catalogue, book);
     expect(report.verdict).toBe("review");
     expect(report.flags.every((f) => f.severity === "low")).toBe(true);
+    expect(report.flags.every((f) => f.checkId === "language")).toBe(true);
+  });
+
+  it("flags forbidden voice patterns as review", () => {
+    const report = analyzePage({
+      speaker: "distributor",
+      text: "Compabloc at 60 bar is the world's best heat exchanger.",
+      colors: [],
+      logo: { present: false }
+    }, catalogue, book);
+    expect(report.verdict).toBe("review");
+    expect(report.checks.find((c) => c.id === "language").flags.length).toBeGreaterThan(0);
+    expect(report.flags[0].detail).toMatch(/world's best/i);
+  });
+
+  it("grounds claim flags to a matched product and hub snippet", () => {
+    const multi = [
+      {
+        id: "compabloc",
+        name: "Compabloc",
+        words: "compact heat exchanger 60 bar",
+        blurb: "Compabloc",
+        headline: "Compabloc"
+      },
+      {
+        id: "frontline",
+        name: "FrontLine",
+        words: "gasketed plate heat exchanger",
+        blurb: "FrontLine",
+        headline: "FrontLine"
+      }
+    ];
+    const report = analyzePage({
+      speaker: "distributor",
+      text: "We sell Compabloc and FrontLine. Compabloc is food-grade certified.",
+      colors: [],
+      logo: { present: false }
+    }, multi, book);
+    expect(report.verdict).toBe("mismatch");
+    const claimFlag = report.checks.find((c) => c.id === "claims").flags[0];
+    expect(claimFlag.checkId).toBe("claims");
+    expect(claimFlag.productName).toBeTruthy();
+    expect(claimFlag.productId).toBeTruthy();
+    expect(claimFlag.hubSnippet).toBeTruthy();
+    expect(claimFlag.claim).toMatch(/food[- ]grade/i);
+  });
+
+  it("marks skipped logo and color checks as not applicable on social", () => {
+    const report = analyzePage({
+      speaker: "social",
+      channel: "social",
+      text: "Anyone here work with Alfa Laval equipment in dairy plants?",
+      colors: [],
+      logo: { present: false, lockup: "missing" }
+    }, catalogue, book);
+    expect(report.checks.find((c) => c.id === "logo").applicable).toBe(false);
+    expect(report.checks.find((c) => c.id === "color").applicable).toBe(false);
+    expect(report.checks.find((c) => c.id === "claims").applicable).toBe(false);
+    expect(report.checks.find((c) => c.id === "language").applicable).toBe(true);
   });
 
   it("flags Element-style logo ground as mismatch", () => {

@@ -3,6 +3,8 @@
 #   DATABRICKS_TOKEN        — personal access token or SP token
 #   DATABRICKS_WORKSPACE_ID — required for unified hosts (o= value in the workspace URL)
 #
+# PAT scopes: sql + Unity Catalog for tables; files for volume uploads;
+# jobs to create/run brand-monitor-reddit; apps for Databricks Apps deploy.
 # Or set values in terraform.tfvars (gitignored).
 
 provider "databricks" {

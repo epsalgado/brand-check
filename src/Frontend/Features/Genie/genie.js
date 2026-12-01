@@ -9,14 +9,15 @@ import { escapeHtml as esc } from "@/Frontend/Components/escapeHtml";
 const SUGGESTED = [
   "Which countries have mismatches?",
   "How is the brand spreading by source?",
-  "Who downloaded logos in the last 30 days?",
-  "Which templates were downloaded in the last 90 days?",
-  "Which company types are using the logo?"
+  "What share of pages are on brand overall?",
+  "How many pages are on brand by speaker?"
 ];
 
 let reports = [];
 let root;
 let turns = [];
+let conversationId = null;
+let live = false;
 
 export async function mountGenie(nextReports) {
   reports = nextReports;
@@ -24,7 +25,7 @@ export async function mountGenie(nextReports) {
   if (!root) return;
   paintShell();
   root.addEventListener("click", onClick);
-  root.querySelector("#genie-form").addEventListener("submit", onAsk);
+  bindForm();
 }
 
 export function refreshGenie(nextReports) {
@@ -32,11 +33,15 @@ export function refreshGenie(nextReports) {
 }
 
 function paintShell() {
+  const badge = live ? "" : `<span class="genie-stand">Stand-in</span>`;
+  const sub = live
+    ? "Ask about findings in Databricks brand_monitor."
+    : "Ask about this run, or about the sample of logo and template downloads.";
   root.innerHTML = `
     <header class="genie-head">
       <div>
-        <p class="genie-brand"><span class="genie-spark" aria-hidden="true"></span> Genie <span class="genie-stand">Stand-in</span></p>
-        <p class="genie-sub">Ask about this run, or about the sample of logo and template downloads.</p>
+        <p class="genie-brand"><span class="genie-spark" aria-hidden="true"></span> Genie ${badge}</p>
+        <p class="genie-sub">${esc(sub)}</p>
       </div>
     </header>
     <div class="genie-log" id="genie-log"></div>
@@ -44,11 +49,19 @@ function paintShell() {
       ${SUGGESTED.map((question) => `<button type="button" data-ask="${esc(question)}">${esc(question)}</button>`).join("")}
     </div>
     <form class="genie-form" id="genie-form">
-      <input id="genie-q" name="q" type="text" autocomplete="off" placeholder="Ask about countries, mismatches, logos, or templates" aria-label="Question for Genie">
+      <input id="genie-q" name="q" type="text" autocomplete="off" placeholder="Ask about countries, mismatches, or on-brand scores" aria-label="Question for Genie">
       <button type="submit">Ask</button>
     </form>
   `;
+  bindForm();
   paintLog();
+}
+
+function bindForm() {
+  const form = root.querySelector("#genie-form");
+  if (!form || form.dataset.bound === "1") return;
+  form.dataset.bound = "1";
+  form.addEventListener("submit", onAsk);
 }
 
 function onClick(event) {
@@ -70,7 +83,12 @@ async function ask(question) {
   turns.push({ role: "you", text: question });
   paintLog();
   try {
-    const answer = await askGenieApi(question, reports);
+    const answer = await askGenieApi(question, reports, conversationId);
+    if (answer.conversationId) conversationId = answer.conversationId;
+    if (answer.source === "databricks" && !live) {
+      live = true;
+      paintShell();
+    }
     turns.push({ role: "genie", ...answer });
   } catch (error) {
     turns.push({
@@ -88,7 +106,9 @@ async function ask(question) {
 function paintLog() {
   const log = root.querySelector("#genie-log");
   if (!turns.length) {
-    log.innerHTML = `<p class="genie-empty">Genie answers from the pages on this screen and from a sample download table. Pick a question or type one.</p>`;
+    log.innerHTML = live
+      ? `<p class="genie-empty">Genie answers from Databricks findings. Pick a question or type one.</p>`
+      : `<p class="genie-empty">Genie answers from the pages on this screen and from a sample download table. Pick a question or type one.</p>`;
     return;
   }
   log.innerHTML = turns.map((turn) => {
@@ -101,9 +121,13 @@ function paintLog() {
 
 function renderTable(columns, rows) {
   const head = columns.map((column) => `<th>${esc(column.label)}</th>`).join("");
-  const body = rows.map((row) => `
+  const body = (rows || [])
+    .map(
+      (row) => `
     <tr>${columns.map((column) => `<td>${cell(column, row)}</td>`).join("")}</tr>
-  `).join("");
+  `
+    )
+    .join("");
   return `<div class="genie-table-wrap"><table><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>`;
 }
 

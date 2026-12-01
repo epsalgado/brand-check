@@ -185,6 +185,86 @@ resource "databricks_sql_table" "guidelines" {
   }
 }
 
+resource "databricks_sql_table" "findings" {
+  name               = "findings"
+  catalog_name       = local.catalog_name
+  schema_name        = databricks_schema.brand_monitor.name
+  table_type         = "MANAGED"
+  data_source_format = "DELTA"
+  warehouse_id       = local.warehouse_id
+  comment            = "Gold findings from Brand Agent (stand-in or model job). Dashboard and alerts read this."
+
+  column {
+    name = "page_id"
+    type = "string"
+  }
+  column {
+    name = "title"
+    type = "string"
+  }
+  column {
+    name = "verdict"
+    type = "string"
+  }
+  column {
+    name = "flag_count"
+    type = "int"
+  }
+  column {
+    name = "first_reason"
+    type = "string"
+  }
+  column {
+    name = "page_url"
+    type = "string"
+  }
+  column {
+    name = "speaker"
+    type = "string"
+  }
+  column {
+    name = "country"
+    type = "string"
+  }
+  column {
+    name = "detected_at"
+    type = "string"
+  }
+  column {
+    name = "opened_at"
+    type = "string"
+  }
+  column {
+    name = "status"
+    type = "string"
+  }
+  column {
+    name    = "page_json"
+    type    = "string"
+    comment = "Full collected page object as JSON for the dashboard"
+  }
+  column {
+    name    = "checks_json"
+    type    = "string"
+    comment = "Checks array as JSON"
+  }
+  column {
+    name    = "flags_json"
+    type    = "string"
+    comment = "Flags array as JSON"
+  }
+  column {
+    name    = "products_json"
+    type    = "string"
+    comment = "Matched products as JSON"
+  }
+  column {
+    name    = "judgment_json"
+    type    = "string"
+    comment = "Judgment envelope as JSON"
+  }
+}
+
 # Placeholder: grant schema access once the workspace group names are known.
 # resource "databricks_grants" "brand_monitor" {
 #   schema = databricks_schema.brand_monitor.id

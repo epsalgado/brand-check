@@ -1,6 +1,8 @@
 ---
 # Load brand-check seed data into Databricks (README step 1).
-# Prerequisites: terraform apply, Databricks CLI authenticated, SQL warehouse ID.
+# Prerequisites: terraform apply (including Genie agent), Databricks CLI authenticated, SQL warehouse ID.
+# This playbook does not create the Genie agent — Terraform owns databricks_genie_agent.
+# Seed findings/pages before demos so Genie and Scan have rows.
 #
 #   export DATABRICKS_HOST=https://....cloud.databricks.com
 #   export DATABRICKS_TOKEN=dapi...

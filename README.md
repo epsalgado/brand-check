@@ -95,7 +95,7 @@ The screen already has a slot for each approval:
 | Score is the share that passed, in total and per country | `src/Backend/Services/ScoringService.js` | Passed of total on the blue tile, and the same split on each country chip. Review does not pass. |
 | On brand by source | `speaker` on each row in `data/sources.json` | Alfa Laval site, Distributors, Partners, Other websites, Social. The strip shows passed of total for each. |
 | Social only from an approved feed | `npm run collect:reddit` → `data/reddit-live.json` | Reddit search is the Round Two approved feed. Live rows show on the Social card. LinkedIn rows stay seeded examples. |
-| Genie answers from the tables | `askGenie()` in `GenieQueryService.js` | Stand-in. It answers this run, plus sample logo and template downloads in `data/downloads.json`. Clicks are not invented. |
+| Genie answers from the tables | `askGenie()` in `GenieQueryService.js` + Terraform `databricks_genie_agent` | Live when `DATABRICKS_GENIE_SPACE_ID` is set (terraform output `genie_agent_id`). Otherwise keyword stand-in over this run + `data/downloads.json`. |
 
 ## After you pull this into Databricks
 
@@ -120,21 +120,33 @@ Automate this step with Terraform (create catalog / schema / volume / empty tabl
 | `data/sources.json` | `team_alfa_laval_kim.brand_monitor.pages` | The found pages. `speaker`, `origin`, `country`, `text`, and `logo` stay as they are. |
 | `public/assets/alfa-laval-logo.svg` and `public/assets/found/` | `/Volumes/team_alfa_laval_kim/brand_monitor/assets/` | The Brand Hub logo, the Element plaque, and the written stretched-logo example. The vision step reads these files. |
 
-**Provision (Terraform)** — uses existing catalog `team_alfa_laval_kim`, then creates schema `brand_monitor`, managed volume `assets`, and empty Delta tables. Needs `USE CATALOG` + create schema/table rights on that catalog (not `CREATE CATALOG` on the metastore).
+**Provision (Terraform)** — uses existing catalog `team_alfa_laval_kim`, then creates schema `brand_monitor`, managed volume `assets`, empty Delta tables, Reddit Job notebooks, the scheduled Job, and the **Brand Monitor Genie agent** (`databricks_genie_agent` on `findings` + `pages`). Needs `USE CATALOG` + create schema/table rights on that catalog (not `CREATE CATALOG` on the metastore). The PAT also needs a **`jobs`** scope to create/run `brand-monitor-reddit` and Genie entitlements (Assistant enabled; Pro/Serverless warehouse). In addition to `sql` / Unity Catalog / `files` as before.
 
 ```bash
 export DATABRICKS_HOST=https://<workspace-host>
 export DATABRICKS_TOKEN=<pat-or-sp-token>
 # Required for unified hosts (value of o= in the workspace URL):
 export DATABRICKS_WORKSPACE_ID=<workspace-id>
+export DATABRICKS_WAREHOUSE_ID=<sql-warehouse-id>
 
 cd infra/terraform
 cp terraform.tfvars.example terraform.tfvars   # optional overrides
 terraform init
-terraform apply
+terraform apply -var="warehouse_id=$DATABRICKS_WAREHOUSE_ID"
+
+# Wire the app (local .env and Databricks App):
+export DATABRICKS_GENIE_SPACE_ID="$(terraform output -raw genie_agent_id)"
 ```
 
-**Load seed (Ansible)** — stages JSONL, copies logos + JSONL into the volume, truncates and reloads the three tables. Needs the Databricks CLI on `PATH` and a SQL warehouse that can read Volumes.
+If apply fails with `required scopes: genie-agents`, regenerate the PAT with that scope (or all-apis), update `.env`, then re-run:
+
+```bash
+node scripts/terraform-with-dotenv.mjs apply -auto-approve \
+  -target=databricks_directory.genie \
+  -target=databricks_genie_agent.brand_monitor
+```
+
+**Load seed (Ansible)** — stages JSONL, copies logos + JSONL into the volume, truncates and reloads the three tables so Genie and Scan have rows. Ansible does **not** create the Genie agent (Terraform owns that). Needs the Databricks CLI on `PATH` and a SQL warehouse that can read Volumes.
 
 ```bash
 export DATABRICKS_HOST=https://<workspace-host>
@@ -157,7 +169,38 @@ Re-running replaces seed rows (truncate + insert). Optional: set `INCLUDE_REDDIT
 
 `origin` `live` was copied on 18 Nov 2026, or pulled by `collect:reddit`. `origin` `seeded` was written so the miss is obvious. Keep that column.
 
+### Production Reddit Job (scheduled)
+
+Production freshness comes from Databricks Job **`brand-monitor-reddit`**, not from the UI Scan button. Scan only reads gold `findings`.
+
+| Piece | Location |
+| --- | --- |
+| Notebooks | `/Hackathon/Teams/team-alfa-laval-kim/brand-check/lakeflow-reddit/` (`brand_common`, `collect_reddit`, `judge_social`) from [`infra/databricks/jobs/`](infra/databricks/jobs/) |
+| Terraform Job | [`infra/terraform/job.tf`](infra/terraform/job.tf) — serverless tasks, daily **08:00 Europe/Stockholm** (`0 0 8 * * ?`) |
+| Collect | Public Reddit `search.json` then Pullpush; query `"Alfa Laval"`; **MERGE** into `pages` on `id` (Reddit rows only; no full-table truncate) |
+| Judge | Stand-in social rules (language; claims only when a hub product is named; no logo/color) → **MERGE** into `findings` on `page_id`, **preserving** `opened_at` / opened `status` |
+| Manual run | After PAT has `jobs`: `python infra/databricks/run_reddit_job.py --wait` or **Run now** in the Jobs UI |
+
+**Bootstrap once** (laptop truncate/reload — not what the Job does):
+
+```bash
+npm run collect:reddit
+INCLUDE_REDDIT=true python infra/ansible/scripts/load_seed.py
+npm run seed:findings
+```
+
+If `terraform apply` fails with `required scopes: jobs`, regenerate the PAT with **Jobs** (or all-apis), update `.env`, and re-apply. Notebooks may already exist; the Job resource is what needs that scope.
+
 ### 2. Three model calls, then one findings table
+
+**Hackathon shortcut (done in-repo):** Terraform creates `brand_monitor.findings`. Seed gold rows from the stand-in judge:
+
+```bash
+# after load_seed / tables exist
+npm run seed:findings
+```
+
+That truncates and reloads `team_alfa_laval_kim.brand_monitor.findings` so the screen can read Databricks. Full `ai_query` Jobs (below) can replace this seed later when the model path is ready.
 
 The stand-in judge is `PageAnalysisService`. Keep it until the table below agrees with it on the seeded rows. Then `BrandAgentService` can read the table. The return shape stays `verdict` plus one reason per flag.
 
@@ -177,9 +220,9 @@ A Lakeflow pipeline or a scheduled Job can run the three calls. Bronze is `pages
 
 ### 3. Point the screen and the alert at that table
 
-The Dashboard feature draws the gold rows. It does not judge them. The **New** click today writes `brand-check-seen` in the browser. The same click has to set `opened_at` on the finding. Until it does, an alert keeps firing after Kim has opened the page.
+Set `BRAND_CHECK_DATA_SOURCE=databricks` (local `.env` or Vercel env). `/api/scan` then loads `findings` instead of re-judging JSON. Queue clicks call `POST /api/findings/open` to set `opened_at` / `status=opened` (and still write `brand-check-seen` in the browser).
 
-The bell stores people and schedules in this browser under `brand-check-alerts`. It does not send. Create the destinations and the SQL Alerts only after `findings` has rows. The header of `src/Frontend/Features/Alerts/alerts.js` is the send: one destination per address, one alert per cadence, a separate Job for Discord, Google Chat, and reminders. Do not commit a webhook.
+The bell stores people and schedules in this browser under `brand-check-alerts`. It does not send. SQL Alerts / notification destinations wait until after the demo; see the header of `src/Frontend/Features/Alerts/alerts.js`. Do not commit a webhook.
 
 ### 4. What can wait for Kim
 
@@ -200,3 +243,47 @@ npm test          # Backend unit + architecture boundary tests
 npm run arch      # dependency-cruiser layer rules
 npm run build && npm start
 ```
+
+## Deploy the UI (Databricks Apps)
+
+Do **not** use Vercel. Host the Next.js screen as a **Databricks App** in Diggibyte (`app.yaml` + `npm run start` on `DATABRICKS_APP_PORT`).
+
+Upload source to the **Diggibyte Hackathon team folder**, not a personal `/Users/<you>` home:
+
+`/Hackathon/Teams/team-alfa-laval-kim/brand-check`
+
+(Terraform Job notebooks default to `/Hackathon/Teams/team-alfa-laval-kim/brand-check/jobs` via `workspace_app_path`.)
+
+**Live app URL:** https://brand-check-7474658283989058.aws.databricksapps.com  
+(Apps overview: https://diggibyte.databricks.com/apps/brand-check?o=7474658283989058)
+
+**PAT scopes for Apps / Jobs / Genie:** regenerate the token with **`apps`**, **`jobs`**, and **`genie-agents`** in addition to `unity-catalog`, `sql`, and `files` (or use **Other APIs → all-apis**). Without `apps`, `databricks apps create` fails even if workspace import works. Without `jobs`, Terraform cannot create `brand-monitor-reddit`. Without `genie-agents`, `databricks_genie_agent` apply fails and the app cannot call the Conversation API.
+
+1. Seed gold rows once (from a laptop with `DATABRICKS_*` set): `npm run seed:findings`.
+2. Import + create/deploy the app into the team folder (`npm run deploy:app`, or the CLI below). In the UI: **Compute → Apps → Create app**, point source at `/Workspace/Hackathon/Teams/team-alfa-laval-kim/brand-check`.
+3. On the app, set environment (or secrets) at least:
+
+| Variable | Notes |
+| --- | --- |
+| `BRAND_CHECK_DATA_SOURCE` | `databricks` (also set in `app.yaml`) |
+| `DATABRICKS_CATALOG` | `team_alfa_laval_kim` |
+| `DATABRICKS_SCHEMA` | `brand_monitor` |
+| `DATABRICKS_WAREHOUSE_ID` | SQL warehouse id (`cd6a84402b391d2d` for Diggibyte) |
+| `DATABRICKS_HOST` / `DATABRICKS_TOKEN` / `DATABRICKS_WORKSPACE_ID` | If the app service principal does not already auth SQL; otherwise bind a warehouse resource and use workspace auth |
+| `DATABRICKS_GENIE_SPACE_ID` | `terraform output -raw genie_agent_id` after apply; enables live Genie in the panel |
+
+4. Deploy / restart the app. Open the app URL above (or from the Apps overview page).
+5. **Share the app** with the team (Overview → Share → add users/groups with `CAN USE`). Team-folder access alone does not grant the app URL; teammates without Share get **403**. Prefer a Diggibyte team group over individuals. Do not leave the source under `/Users/<person>/`.
+
+CLI (Databricks CLI v0.200+ with Apps support), after `databricks auth login --host $DATABRICKS_HOST`:
+
+```bash
+npm run deploy:app
+# or:
+databricks workspace import-dir . /Hackathon/Teams/team-alfa-laval-kim/brand-check --overwrite
+databricks apps create brand-check --source-code-path /Workspace/Hackathon/Teams/team-alfa-laval-kim/brand-check
+databricks apps deploy brand-check
+```
+
+Exact create flags vary by CLI version; the UI Create app flow is fine for the hackathon if it targets the same Hackathon team path. Local demo without Apps: `BRAND_CHECK_DATA_SOURCE=json` and `npm run dev`.
+

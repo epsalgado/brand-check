@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-11-27",
+  "fetchedAt": "2026-12-01",
   "query": "\"Alfa Laval\"",
   "source": "pullpush",
   "note": "Live Reddit posts for Round Two (Reddit blocked public search.json; posts loaded from Pullpush archive). Approved social feed for the demo. Re-run npm run collect:reddit to refresh.",
@@ -14,7 +14,7 @@
       "site": "reddit.com",
       "title": "Alfa laval purifier overhaul guide",
       "url": "https://www.reddit.com/r/MarineEngineering/comments/1x40tau/alfa_laval_purifier_overhaul_guide/",
-      "fetchedAt": "2026-11-27",
+      "fetchedAt": "2026-12-01",
       "text": "Alfa laval purifier overhaul guide\n\nHi everyone, I hope you are all doing well.\n\n​I am carrying out an overhaul on an Alfa Laval P615 lube oil purifier for the first time. This is an Intermediate Service (2,000-hour interval).\n\n  \n\n​The supplied service kit includes three types of pastes:\n\n​Silicone grease\n\n​Molykote paste\n\n​Anti-friction coating paste\n\n​I understand that the silicone grease is used for the O-rings and Molykote is applied to the threads. However, could someone please clarify where the anti-friction coating paste should be applied?\n\n​Any advice or best practices from your experience with this model would be greatly appreciated. Thanks in advance!",
       "colors": [],
       "logo": {
@@ -34,7 +34,7 @@
       "site": "reddit.com",
       "title": "Alfa laval purifier pt4 problem",
       "url": "https://www.reddit.com/r/MarineEngineering/comments/1wwrya8/alfa_laval_purifier_pt4_problem/",
-      "fetchedAt": "2026-11-27",
+      "fetchedAt": "2026-12-01",
       "text": "Alfa laval purifier pt4 problem\n\nHi Guys. This is  my first time posting here. I am just desperate of help. I need help on my purifier alfa laval S series. The problem is PT4 the purifier is running normally then all of a sudden there will be an alarm of no PT4. Then  i will try to restart it it will run a few minutes the it will alarm again no PT4 and no PT5. Any suggestions sirs?",
       "colors": [],
       "logo": {
@@ -54,7 +54,7 @@
       "site": "reddit.com",
       "title": "Ska trenden fortsätta? Peab SCA Alfa Laval 20MA 200MA",
       "url": "https://www.reddit.com/r/aktieraketer/comments/1wtwugi/ska_trenden_fortsätta_peab_sca_alfa_laval_20ma/",
-      "fetchedAt": "2026-11-27",
+      "fetchedAt": "2026-12-01",
       "text": "Ska trenden fortsätta? Peab SCA Alfa Laval 20MA 200MA",
       "colors": [],
       "logo": {
@@ -74,7 +74,7 @@
       "site": "reddit.com",
       "title": "First time sailing with a multinational crew as 4th engineer, what should I expect?",
       "url": "https://www.reddit.com/r/IndianMariners/comments/1wn53qq/first_time_sailing_with_a_multinational_crew_as/",
-      "fetchedAt": "2026-11-27",
+      "fetchedAt": "2026-12-01",
       "text": "First time sailing with a multinational crew as 4th engineer, what should I expect?\n\nHey everyone,\n\nIt will be my second contract as 4th engineer, ​I've only ever sailed with all-Indian crews so far. I'm preparing to join a new company soon where I’ll be working alongside a multinational crew for the first time.( I'll be only Indian in engine room).\n\n​Since this will be a completely new experience for me, I wanted to get some candid advice and honest feedback from those who have experience sailing with multinational crew.\n\n Coming onboard as a 4th engineer, how open are non-Indian senior officers (e.g., russian, georgians and turks) when you need help or clarification? Is there any tendency to judge you if you ask questions about routine overhauls or troubleshooting, or do they appreciate proactive communication? \n\nFor example: I have never worked on Alfa laval purifer so will they come and help during overhaul of machinery?\n\n​How did you handle the language/accent barrier initially, especially over the engine room intercom or during safety meetings or bunkering operation?\n\n How is the general environment during off-hours, meals, and rest hours compared to an all-Indian crew?\n\n​ilI would love to hear your experiences, tips on adapting quickly, and any \"do's and don'ts\" you wish you knew before your first multinational sign-on.\n\nThanks in advance.",
       "colors": [],
       "logo": {
@@ -94,7 +94,7 @@
       "site": "reddit.com",
       "title": "👋 Welcome to r/PHEheatexchanger - Introduce Yourself and Read First!",
       "url": "https://www.reddit.com/r/PHEheatexchanger/comments/1wmahpl/welcome_to_rpheheatexchanger_introduce_yourself/",
-      "fetchedAt": "2026-11-27",
+      "fetchedAt": "2026-12-01",
       "text": "👋 Welcome to r/PHEheatexchanger - Introduce Yourself and Read First!\n\nr/PHEheatexchanger ke liye rewrite — copy-paste ready:\n\n\n\nHey everyone! I'm u/VirtualWatercress757, a founding moderator of r/PHEheatexchanger.\n\nThis is our new home for everything related to **plate heat exchangers** — gasketed, welded, semi-welded, brazed, wide-gap and spiral PHEs, plus replacement plates, gaskets, maintenance, thermal sizing and sourcing. Whether you're an engineer, plant maintenance tech, buyer, or supplier, you're in the right place. We're excited to have you join us!\n\n**What to Post**\n\nPost anything the community would find interesting, helpful, or inspiring. A few ideas to get you going:\n\n* Maintenance & troubleshooting — leaking gaskets, plate fouling, pressure drop, CIP issues\n* Replacement parts help — finding compatible plates & gaskets for Danfoss, Sondex, Alfa Laval, GEA, Kelvion, Vicarb, Schmidt-Bretten and other models\n* Thermal sizing & selection — heat load calcs, plate material choice (SS316 vs Titanium), NBR/EPDM/Viton gaskets\n* Real installs — photos of your PHE setups, before/after recondition jobs\n* Questions, industry news, or general PHE discussion\n\n**Community Vibe**\n\nWe're all about being friendly, constructive, and inclusive. Let's build a space where everyone — from first-time buyers to 20-year plant veterans — feels comfortable sharing and connecting.\n\n**How to Get Started**\n\n1. Introduce yourself in the comments below — what do you work on with PHEs?\n2. Post something today! Even a simple question can spark a great conversation.\n3. Know someone who'd love this community? Invite them to join.\n4. Interested in helping out? We're always looking for new moderators — reach out to me to apply.\n\nThanks for being part of the very first wave. Together, let's make r/PHEheatexchanger the go-to community for plate heat exchangers.\n\n\n\nTone/length adjust karna ho ya subreddit naam r/SRJHeatExchangers rakhna ho toh bata do. Post karne ke liye extension abhi bhi…",
       "colors": [],
       "logo": {
@@ -114,7 +114,7 @@
       "site": "reddit.com",
       "title": "Alfa Laval selected by Saipem to supply heat transfer technology for one of Europe's largest carbon capture projects",
       "url": "https://www.reddit.com/r/climatechange/comments/1wgv8kz/alfa_laval_selected_by_saipem_to_supply_heat/",
-      "fetchedAt": "2026-11-27",
+      "fetchedAt": "2026-12-01",
       "text": "Alfa Laval selected by Saipem to supply heat transfer technology for one of Europe's largest carbon capture projects",
       "colors": [],
       "logo": {
@@ -134,7 +134,7 @@
       "site": "reddit.com",
       "title": "Anyone has worked in Alfa laval",
       "url": "https://www.reddit.com/r/krakow/comments/1wby6g8/anyone_has_worked_in_alfa_laval/",
-      "fetchedAt": "2026-11-27",
+      "fetchedAt": "2026-12-01",
       "text": "Anyone has worked in Alfa laval\n\nwhat was your experience?? was it stable ? how is the work-life balance? obviously on interviews they say that its very good but i want to hear from outside\n\nthanks!",
       "colors": [],
       "logo": {
@@ -154,7 +154,7 @@
       "site": "reddit.com",
       "title": "Willie Davis learned one rule in his first week at Alfa Laval. He's been teaching it to others ever since.",
       "url": "https://www.reddit.com/r/u_Alfa-Laval-Official/comments/1w76zqy/willie_davis_learned_one_rule_in_his_first_week/",
-      "fetchedAt": "2026-11-27",
+      "fetchedAt": "2026-12-01",
       "text": "Willie Davis learned one rule in his first week at Alfa Laval. He's been teaching it to others ever since.",
       "colors": [],
       "logo": {
@@ -174,7 +174,7 @@
       "site": "reddit.com",
       "title": "Willie Davis learned one rule in his first week at Alfa Laval. He's been teaching it to others ever since.",
       "url": "https://www.reddit.com/r/u_Alfa-Laval-Official/comments/1w76zpv/willie_davis_learned_one_rule_in_his_first_week/",
-      "fetchedAt": "2026-11-27",
+      "fetchedAt": "2026-12-01",
       "text": "Willie Davis learned one rule in his first week at Alfa Laval. He's been teaching it to others ever since.",
       "colors": [],
       "logo": {
@@ -194,7 +194,7 @@
       "site": "reddit.com",
       "title": "Willie Davis learned one rule in his first week at Alfa Laval. He's been teaching it to others ever since.",
       "url": "https://www.reddit.com/r/u_Alfa-Laval-Official/comments/1w76zpw/willie_davis_learned_one_rule_in_his_first_week/",
-      "fetchedAt": "2026-11-27",
+      "fetchedAt": "2026-12-01",
       "text": "Willie Davis learned one rule in his first week at Alfa Laval. He's been teaching it to others ever since.",
       "colors": [],
       "logo": {
@@ -214,7 +214,7 @@
       "site": "reddit.com",
       "title": "FO purifier Alfa Laval P626",
       "url": "https://www.reddit.com/r/MarineEngineering/comments/1w2mv3j/fo_purifier_alfa_laval_p626/",
-      "fetchedAt": "2026-11-27",
+      "fetchedAt": "2026-12-01",
       "text": "FO purifier Alfa Laval P626\n\nI joined a week ago and We have 2 fuel oil purifiers onboard, both can only take suction from the same line, settling tank here. \n\nNow one of the purifiers isn't coping up, which is very absurd. \n\nThe working purifier copes up and keeps the service tank full at 1.1m3/hr feed rate and a pressure of 0.3 bar.\n\nThis purifier got sludge build up and bowl was failing to close.\n\nWe started another purifier, the lowest feed rate possible I could go as per the display was 1.7 m3/hr I thought okay. But after 8 hours of unmanned time we saw that service tank got half emptied.\n\nWe increased the throughout many times and at last upto 3.5m3/hr also but it still wouldn't cope up.\n\nWhat might be the issue? TIA.\n\nANOTHER THING THAT STARTED HAPPENING WITH THE WORKING GOOD PURIFIER, \n\nI am seeing a lot of oil in sludge tank, what happens is:\n\nPurifier desludges and when the desludge is complete, pt1 returns back to normal but pt4 stays at 0.6 bar then after 10 secs \n\nP150 timer for 15 seconds starts and SV 10 sealing water solenoid energises after which pt 4 returns back to 1.7 bar.\n\nSo i believe p150 is the alarm timer.\n\nAnd immediately after this when I open sludge port I can see little bit of flowing. But while the purifier is in operation there is no oil overflowing to sludge side.\n\nI am suspecting that whatever oil is going in the sludge tank is from this 10 sec time frame after the desludge.\n\nAny help appreciated.\n\nI am doing Alfa Laval for the first time so don't have much idea.",
       "colors": [],
       "logo": {
@@ -234,7 +234,7 @@
       "site": "reddit.com",
       "title": "What Causes Hydraulic System Failures on Ships?",
       "url": "https://www.reddit.com/r/u_mariteksolutions/comments/1vmbhn7/what_causes_hydraulic_system_failures_on_ships/",
-      "fetchedAt": "2026-11-27",
+      "fetchedAt": "2026-12-01",
       "text": "What Causes Hydraulic System Failures on Ships?\n\n[Hydraulic systems](https://www.mariteksolutions.com/product-category/hydraulics/) play an important role in modern marine operations. They are used in equipment such as steering systems, winches, cranes, thrusters, stabilizers, hatch covers, and other deck machinery. Because these systems often operate under demanding conditions, even a relatively small hydraulic problem can affect equipment performance and vessel operations.\n\nUnderstanding the common causes of hydraulic system failures on ships can help operators identify problems earlier and build a more effective maintenance strategy.\n\n# Common Causes of Hydraulic System Failures on Ships\n\nSeveral factors can affect the reliability of marine hydraulic systems. The most common problems are related to hydraulic fluid condition, temperature, pressure, component wear, and maintenance practices.\n\n# 1. Hydraulic Oil Contamination\n\nContaminated hydraulic fluid is one of the common causes of hydraulic component wear. Dirt, metal particles, dust, and water can enter a hydraulic system during maintenance, through damaged seals, or from the surrounding environment.\n\nContamination can damage sensitive components such as pumps and control valves. Particles can also cause valves to stick or accelerate wear inside hydraulic pumps and motors.\n\nBosch Rexroth's hydraulic documentation highlights the importance of fluid cleanliness and filtration for reducing component wear and maintaining reliable hydraulic operation.\n\nFor marine hydraulic systems, regular oil inspection and appropriate filtration are therefore important parts of preventive maintenance.\n\n# 2. Excessive Hydraulic Temperature\n\nHydraulic systems generate heat during operation, but excessive temperature can create several problems. Continuous heavy loads, restricted flow, poor cooling, incorrect fluid viscosity, and excessive internal leakage can all contribute to overheating.\n\nHigh temperatures can accelerate fluid…",
       "colors": [],
       "logo": {
@@ -254,7 +254,7 @@
       "site": "reddit.com",
       "title": "Alfa Laval faces a familiar industry challenge: meeting climate goals while staying competitive in the market. Due to its durability, corrosion resistance, and suitability for long-life applications, stainless steel is a well-suited choice for demanding equipment.",
       "url": "https://www.reddit.com/r/u_OutokumpuCorporation/comments/1v8toy8/alfa_laval_faces_a_familiar_industry_challenge/",
-      "fetchedAt": "2026-11-27",
+      "fetchedAt": "2026-12-01",
       "text": "Alfa Laval faces a familiar industry challenge: meeting climate goals while staying competitive in the market. Due to its durability, corrosion resistance, and suitability for long-life applications, stainless steel is a well-suited choice for demanding equipment.",
       "colors": [],
       "logo": {
@@ -274,7 +274,7 @@
       "site": "reddit.com",
       "title": "Alfa Laval faces a familiar industry challenge: meeting climate goals while staying competitive in the market. Due to its durability, corrosion resistance, and suitability for long-life applications, stainless steel is a well-suited choice for demanding equipment.",
       "url": "https://www.reddit.com/user/OutokumpuCorporation/comments/1v8tm8i/alfa_laval_faces_a_familiar_industry_challenge/",
-      "fetchedAt": "2026-11-27",
+      "fetchedAt": "2026-12-01",
       "text": "Alfa Laval faces a familiar industry challenge: meeting climate goals while staying competitive in the market. Due to its durability, corrosion resistance, and suitability for long-life applications, stainless steel is a well-suited choice for demanding equipment.",
       "colors": [],
       "logo": {
@@ -294,7 +294,7 @@
       "site": "reddit.com",
       "title": "Alfa Laval faces a familiar industry challenge: meeting climate goals while staying competitive in the market. Due to its durability, corrosion resistance, and suitability for long-life applications, stainless steel is a well-suited choice for demanding equipment.",
       "url": "https://www.reddit.com/user/OutokumpuCorporation/comments/1v8tguv/alfa_laval_faces_a_familiar_industry_challenge/",
-      "fetchedAt": "2026-11-27",
+      "fetchedAt": "2026-12-01",
       "text": "Alfa Laval faces a familiar industry challenge: meeting climate goals while staying competitive in the market. Due to its durability, corrosion resistance, and suitability for long-life applications, stainless steel is a well-suited choice for demanding equipment.",
       "colors": [],
       "logo": {
@@ -314,7 +314,7 @@
       "site": "reddit.com",
       "title": "Alfa Laval faces a familiar industry challenge: meeting climate goals while staying competitive in the market. Due to its durability, corrosion resistance, and suitability for long-life applications, stainless steel is a well-suited choice for demanding equipment.",
       "url": "https://www.reddit.com/user/OutokumpuCorporation/comments/1v8tdyj/alfa_laval_faces_a_familiar_industry_challenge/",
-      "fetchedAt": "2026-11-27",
+      "fetchedAt": "2026-12-01",
       "text": "Alfa Laval faces a familiar industry challenge: meeting climate goals while staying competitive in the market. Due to its durability, corrosion resistance, and suitability for long-life applications, stainless steel is a well-suited choice for demanding equipment.",
       "colors": [],
       "logo": {
@@ -334,7 +334,7 @@
       "site": "reddit.com",
       "title": "Alfa Laval faces a familiar industry challenge: meeting climate goals while staying competitive in the market. Due to its durability, corrosion resistance, and suitability for long-life applications, stainless steel is a well-suited choice for demanding equipment.",
       "url": "https://www.reddit.com/user/OutokumpuCorporation/comments/1v8t0x5/alfa_laval_faces_a_familiar_industry_challenge/",
-      "fetchedAt": "2026-11-27",
+      "fetchedAt": "2026-12-01",
       "text": "Alfa Laval faces a familiar industry challenge: meeting climate goals while staying competitive in the market. Due to its durability, corrosion resistance, and suitability for long-life applications, stainless steel is a well-suited choice for demanding equipment.",
       "colors": [],
       "logo": {
@@ -354,7 +354,7 @@
       "site": "reddit.com",
       "title": "Appareil ALFA-LAVAL N°2",
       "url": "https://www.reddit.com/r/CestQuoiCeTruc/comments/1v8rmd3/appareil_alfalaval_n2/",
-      "fetchedAt": "2026-11-27",
+      "fetchedAt": "2026-12-01",
       "text": "Appareil ALFA-LAVAL N°2\n\nBonjour la commu,\n\nJ'ai acheté une vieille ferme dans la Nièvre et j'ai trouvé cet objet dans le grenier.\n\nAprès quelques recherches sur internet, j'ai trouvé une entreprise Nivernaise spécialisée dans les outils de transferts / échanges thermique et de séparation de fluide.\n\nMais je ne vois pas se que cet appareil peut être, ni de qu'il peut faire.\n\nLes dimensions L/l/h: 29/19/41cm.\n\nUne manivelle permette de decoupler pour faire tourner \"l'entonnoir renversé\"\n\nMerci d'avance pour m'aider dans la résolution de ce mystère",
       "colors": [],
       "logo": {
@@ -374,7 +374,7 @@
       "site": "reddit.com",
       "title": "Welcome to r/cBallast",
       "url": "https://www.reddit.com/r/cBallast/comments/1v8ht84/welcome_to_rcballast/",
-      "fetchedAt": "2026-11-27",
+      "fetchedAt": "2026-12-01",
       "text": "Welcome to r/cBallast\n\nWelcome to **r/cBallast**.\n\nThis community exists for engineers, procurement professionals, ship owners, maintenance teams, OEMs, industrial buyers, and anyone searching for industrial spare parts, marine equipment, automation components, valves, bearings, electrical products, instrumentation, or hard-to-find replacement parts.\n\nThe goal is simple:  \nHelp people identify parts.  \nFind equivalent or obsolete components.  \nDiscuss manufacturers and quality.  \nShare technical documentation.  \nCompare suppliers.  \nSolve procurement problems.  \nLearn from real-world experience.  \nWhether you’re maintaining a ballast water treatment system, sourcing an obsolete PLC module, replacing a gearbox component, looking for a hydraulic fitting, or trying to identify an unknown industrial part from a photo, you’re welcome here.\n\n**What you’ll find**  \nDiscussions may include:  \nMarine spare parts  \nIndustrial automation  \nBearings and power transmission  \nValves and actuators  \nPumps  \nSensors  \nElectrical equipment  \nHydraulic and pneumatic systems  \nFasteners  \nGaskets and sealing solutions  \nHVAC components  \nOEM part numbers  \nCross references  \nProduct identification  \nProcurement strategies  \nShipping and logistics  \nCounterfeit awareness  \nMaintenance tips  \nTechnical documentation  \nDatasheets and manuals\n\n**Website**  \nMany discussions relate to products listed on:  \n[https://cballast.com](https://cballast.com/)  \nThe website is continuously expanding with industrial and marine product information, technical references and RFQ pages covering thousands of manufacturers and part numbers.  \nThe subreddit is **not** intended as advertising. If another supplier has a better solution, faster delivery or better pricing, members are encouraged to share it.\n\n**Transparency**  \nTransparency is one of the core principles of this community.  \nPositive experiences are welcome.  \nNegative experiences are equally welcome.  \nIf you’ve had a poor experience with…",
       "colors": [],
       "logo": {
@@ -394,7 +394,7 @@
       "site": "reddit.com",
       "title": "Alfa Laval faces a familiar industry challenge: meeting climate goals while staying competitive in the market. Due to its durability, corrosion resistance, and suitability for long-life applications, stainless steel is a well-suited choice for demanding equipment.",
       "url": "https://www.reddit.com/user/OutokumpuCorporation/comments/1uxvswn/alfa_laval_faces_a_familiar_industry_challenge/",
-      "fetchedAt": "2026-11-27",
+      "fetchedAt": "2026-12-01",
       "text": "Alfa Laval faces a familiar industry challenge: meeting climate goals while staying competitive in the market. Due to its durability, corrosion resistance, and suitability for long-life applications, stainless steel is a well-suited choice for demanding equipment.",
       "colors": [],
       "logo": {
@@ -414,7 +414,7 @@
       "site": "reddit.com",
       "title": "Alfa Laval faces a familiar industry challenge: meeting climate goals while staying competitive in the market. Due to its durability, corrosion resistance, and suitability for long-life applications, stainless steel is a well-suited choice for demanding equipment.",
       "url": "https://www.reddit.com/user/OutokumpuCorporation/comments/1uxv31t/alfa_laval_faces_a_familiar_industry_challenge/",
-      "fetchedAt": "2026-11-27",
+      "fetchedAt": "2026-12-01",
       "text": "Alfa Laval faces a familiar industry challenge: meeting climate goals while staying competitive in the market. Due to its durability, corrosion resistance, and suitability for long-life applications, stainless steel is a well-suited choice for demanding equipment.",
       "colors": [],
       "logo": {
@@ -434,7 +434,7 @@
       "site": "reddit.com",
       "title": "Another old dairy cooler.",
       "url": "https://www.reddit.com/r/refrigeration/comments/1uvw9oz/another_old_dairy_cooler/",
-      "fetchedAt": "2026-11-27",
+      "fetchedAt": "2026-12-01",
       "text": "Another old dairy cooler.\n\nWorking on an old De Laval (now Alfa Laval) bulk tank. R22. Killing some time while it pulls some water down to temp, then adjust charge and superheat.\n\nSmall leak on TXV to tank joint. A little bit of orange rod and it's back in service. Did a purging braze after pumping it down to 1 psi. No nitro, no vacuum. Just a recovery tank in an ice bath to make a pressure differential so the braze can't blow out. It doesn't work in all situations, but it was perfect for this one. The leak was right after a tee with an access port. Best method? No. Good enough for farm equipment on borrowed time? Absolutely.",
       "colors": [],
       "logo": {
@@ -454,7 +454,7 @@
       "site": "reddit.com",
       "title": "Nej till statliga investeringsbanker",
       "url": "https://www.reddit.com/r/Sverige/comments/1usgtpm/nej_till_statliga_investeringsbanker/",
-      "fetchedAt": "2026-11-27",
+      "fetchedAt": "2026-12-01",
       "text": "Nej till statliga investeringsbanker\n\n**En statlig investeringsbank** är en del av den industripolitik som Socialdemokraterna går till val på. Förslaget ska antagligen visa att S värnar svensk industri, erkänner behovet av riskkapital och vill säkerställa finansiering till den gröna omställningen. Partiets ekonomisk-politiska seminarium i Almedalen handlade om just industripolitik. En av gästerna var Alfa Lavals vd Tom Erixon gäst. På en fråga sa han direkt ”nej” till en statlig investeringsbank.\n\nMikael Damberg, som var värd för seminariet, talade om att ”det politiska” är ”en helt avgörande faktor” för att investeringar kommer på plats och om de görs i Sverige eller på annat håll. Och där tycks han syfta på statliga pengar, statligt riskkapital och ägande. Det är en problematisk hållning, åtminstone om man menar annat än stora infrastrukturprojekt där staten är en rimlig aktör.\n\n**Till att börja med** råder ingen brist på riskvilligt kapital till investeringar som bedöms livskraftiga. Tvärtom har Sverige en av de mest vitala kapitalmarknaderna i Europa. Det handlar både om börsen och onoterat kapital. \n\nDet finns en idé om att en portion statligt kapital i en industriinvestering är en kvalitetsstämpel som triggar även privat kapital. Logiken är att om staten har ett ekonomiskt intresse i ett projekt är det mer troligt att projektet kommer att genomföras smidigt. \n\nMen det finns inget sådant samband. Även statliga företag får problem med exempelvis tillståndsgivningen. För en tid sedan var det nära att statliga Vattenfall och indirekt delstatliga SSAB inte fick bygga en central kraftledning till Oxelösund av tillståndsskäl. \n\nTyvärr är det nog något annat som ligger bakom idéerna om en statlig investeringsbank. Samma drivkraft som finns i kraven om att AP-fonderna ska få i uppdrag att investera i politiskt önskvärda projekt (”låt pensionspengarna jobba” som det brukar heta). Men staten ska reglera, inte äga. Politiker ska stifta lagar, inte välja ut vilka…",
       "colors": [],
       "logo": {
@@ -474,7 +474,7 @@
       "site": "reddit.com",
       "title": "Alfa Laval P626 – PT4 Oil Back Pressure Drops to 0 Bar After 2–3 Hours",
       "url": "https://www.reddit.com/r/MarineEngineering/comments/1ukxxwy/alfa_laval_p626_pt4_oil_back_pressure_drops_to_0/",
-      "fetchedAt": "2026-11-27",
+      "fetchedAt": "2026-12-01",
       "text": "Alfa Laval P626 – PT4 Oil Back Pressure Drops to 0 Bar After 2–3 Hours\n\nWhen starting the purifier from standstill, it follows the entire start-up sequence without any issues. Manual discharges also work normally, with PT4 remaining steady at around 1.9–2.0 bar.\n\nHowever, after about 2–3 hours of continuous operation, PT4 suddenly drops to 0 bar, indicating that the bowl starts leaking/opening.\n\nUpon opening the bowl hood, I found an oil and water mixture around the shaft, so I renewed the shaft O-rings as well as the distributor O-rings.\n\nI also inspected the operating/ discharge slide side:  \n\\> Teflon plugs are almost new.  \n\\> Nozzle is clear.  \n\\> All other O-rings and rectangular ring in the discharge slide appear to be in good condition.\n\nDespite all of the above, the problem still persists.\n\nHas anyone experienced a similar issue before? Any suggestions or areas I should inspect next would be greatly appreciated.",
       "colors": [],
       "logo": {
@@ -494,7 +494,7 @@
       "site": "reddit.com",
       "title": "Tankar om dessa utbildningar? Automation / CaD - YH",
       "url": "https://www.reddit.com/r/Asksweddit/comments/1uklmdf/tankar_om_dessa_utbildningar_automation_cad_yh/",
-      "fetchedAt": "2026-11-27",
+      "fetchedAt": "2026-12-01",
       "text": "Tankar om dessa utbildningar? Automation / CaD - YH\n\nHej,\n\nHar kommit in på några utbildningar till höst och jag haft svårt att välja. Så hade varit härligt att  höra om folks egna åsikter om dessa utbildningar och hur marknaden kan se ut om 2 år?\n\nÄr medveten om att båda kurserna är på distans med några få fysiska träffar. Har tänkt att bo i Norge ca 3-4 år till och sedan flytta hem igen.\n\nLite bakgrund: Jobbar åt alfa laval som lagerarbetare just nu. Är och har alltid varit duktig i digitala verktyg och därför söker jag något där man kan jobba med system och det är väl dessa två som jag tycker verkar mest intressant. \n\n[CAD-konstruktör inom plast och mekanik med generativ AI](https://www.ingenjorshogskolan.se/utbildningar/cad-konstruktor-inom-plast-och-mekanik-med-generativ-ai)\n\n  \n[Automation och robottekniker](https://www.folkuniversitetet.se/vara-skolor/yh-utbildningar/alla-yh-utbildningar/automation-och-robottekniker-distans/)",
       "colors": [],
       "logo": {

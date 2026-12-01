@@ -26,6 +26,14 @@
   },
   "voice": {
     "summary": "Alfa Laval is a leading global provider of first-rate products in the areas of heat transfer, separation and fluid handling. They write in a concrete way about efficiency, reliability, uptime, hygiene, energy, and yield.",
+    "themes": [
+      "efficiency",
+      "reliability",
+      "uptime",
+      "hygiene",
+      "energy",
+      "yield"
+    ],
     "hypeWords": [
       "amazing",
       "game-changer",
@@ -33,6 +41,14 @@
       "unbelievable",
       "best ever",
       "guaranteed miracle"
+    ],
+    "forbiddenPatterns": [
+      "world's best",
+      "worlds best",
+      "miracle cure",
+      "never fails",
+      "#1 in the world",
+      "number one in the world"
     ]
   },
   "claims": {

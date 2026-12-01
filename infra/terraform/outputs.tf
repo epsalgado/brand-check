@@ -37,3 +37,38 @@ output "guidelines_table" {
   value       = databricks_sql_table.guidelines.id
   description = "FQN of guidelines table."
 }
+
+output "findings_table" {
+  value       = databricks_sql_table.findings.id
+  description = "FQN of findings table."
+}
+
+output "reddit_job_id" {
+  value       = databricks_job.reddit_brand.id
+  description = "Databricks Job id for Reddit collect + social judge."
+}
+
+output "reddit_job_url" {
+  value       = databricks_job.reddit_brand.url
+  description = "Jobs UI URL for brand-monitor-reddit."
+}
+
+output "workspace_app_path" {
+  value       = var.workspace_app_path
+  description = "Hackathon team folder for Databricks App source (not personal Users)."
+}
+
+output "reddit_jobs_path" {
+  value       = local.jobs_root
+  description = "Hackathon team folder with Reddit Job notebooks."
+}
+
+output "genie_agent_id" {
+  value       = databricks_genie_agent.brand_monitor.genie_agent_id
+  description = "Genie agent / space ID for DATABRICKS_GENIE_SPACE_ID (app Conversation API)."
+}
+
+output "genie_agent_path" {
+  value       = databricks_genie_agent.brand_monitor.effective_parent_path
+  description = "Workspace folder that contains the Brand Monitor Genie agent."
+}

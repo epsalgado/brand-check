@@ -50,27 +50,77 @@ function checkClaims(page, products, authentic, book) {
       return {
         id: "claims",
         label: "Claims",
+        applicable: false,
         flags,
         pass: "Brand Agent: no product from the Brand Hub was named. On social, only language is checked until a product is named."
       };
     }
     flags.push({
       severity: "high",
+      checkId: "claims",
       detail: "Brand Agent: this page does not name a product the Brand Hub holds."
     });
+    return { id: "claims", label: "Claims", applicable: true, flags };
   }
 
   for (const claim of claimsIn(page.text, book)) {
-    if (!authentic.includes(normalize(claim))) {
-      const name = products[0] ? products[0].name : "the catalogue";
-      flags.push({
-        severity: "high",
-        detail: `Brand Agent: “${claim}” is not in the Brand Hub entry for ${name}.`
-      });
+    const claimNorm = normalize(claim);
+    if (authentic.includes(claimNorm)) continue;
+
+    const grounded = groundClaim(claimNorm, products);
+    flags.push({
+      severity: "high",
+      checkId: "claims",
+      productId: grounded.productId,
+      productName: grounded.productName,
+      hubSnippet: grounded.hubSnippet,
+      claim,
+      detail: `Brand Agent: “${claim}” is not in the Brand Hub entry for ${grounded.productName}.`
+    });
+  }
+
+  return { id: "claims", label: "Claims", applicable: true, flags };
+}
+
+/**
+ * Prefer the product whose hub copy is closest to the claim context;
+ * fall back to the first matched product.
+ */
+function groundClaim(claimNorm, products) {
+  let best = products[0];
+  let bestScore = -1;
+
+  for (const product of products) {
+    const snippet = normalize(
+      `${product.words || ""} ${product.blurb || ""} ${product.headline || ""}`
+    );
+    const score = claimOverlapScore(claimNorm, snippet);
+    if (score > bestScore) {
+      bestScore = score;
+      best = product;
     }
   }
 
-  return { id: "claims", label: "Claims", flags };
+  const hubSnippet = excerpt(
+    best.words || best.blurb || best.headline || "",
+    160
+  );
+
+  return {
+    productId: best.id || best.url || best.name,
+    productName: best.name,
+    hubSnippet
+  };
+}
+
+function claimOverlapScore(claimNorm, snippet) {
+  const tokens = claimNorm.split(/\s+/).filter(Boolean);
+  if (!tokens.length) return 0;
+  let hits = 0;
+  for (const token of tokens) {
+    if (snippet.includes(token)) hits += 1;
+  }
+  return hits;
 }
 
 function claimsIn(text, book) {
@@ -90,6 +140,7 @@ function checkLogo(page, book) {
     return {
       id: "logo",
       label: "Logo",
+      applicable: false,
       flags: [],
       pass: "Brand Agent: social text is not checked for logo. Logo facts are not collected from Reddit."
     };
@@ -108,6 +159,7 @@ function checkLogo(page, book) {
     if (isAlfaLaval(page)) {
       flags.push({
         severity: "high",
+        checkId: "logo",
         detail: "Brand Agent: the Brand Hub logo is missing from this Alfa Laval page."
       });
     } else {
@@ -115,33 +167,44 @@ function checkLogo(page, book) {
     }
   } else {
     if (logo.stretched) {
-      flags.push({ severity: "high", detail: "Brand Agent: this logo is stretched. The Brand Hub logo keeps its real proportions." });
+      flags.push({
+        severity: "high",
+        checkId: "logo",
+        detail: "Brand Agent: this logo is stretched. The Brand Hub logo keeps its real proportions."
+      });
     }
     if (logo.lockup === "old-wordmark") {
       flags.push({
         severity: "high",
+        checkId: "logo",
         detail: "Brand Agent: this is an old Alfa Laval logo. The Brand Hub logo is the ALFA LAVAL mark in navy, or in white on a dark ground."
       });
     }
     if (logo.lockup === "recolored") {
       flags.push({
         severity: "high",
+        checkId: "logo",
         detail: `Brand Agent: this logo has been recolored. The Brand Hub logo is navy ${groundColor}, or white on a dark ground.`
       });
     } else if (logo.color && !nearPalette(logo.color, logoColors, tolerance)) {
-      flags.push({ severity: "high", detail: `Brand Agent: this logo color ${logo.color} is not the Brand Hub navy or white.` });
+      flags.push({
+        severity: "high",
+        checkId: "logo",
+        detail: `Brand Agent: this logo color ${logo.color} is not the Brand Hub navy or white.`
+      });
     }
     if (logo.ground && !nearPalette(logo.ground, [groundColor], tolerance)) {
       const ground = String(logo.ground).toUpperCase();
       const away = Math.round(distance(hexToRgb(ground), hexToRgb(groundColor)));
       flags.push({
         severity: "high",
+        checkId: "logo",
         detail: `Brand Agent: the letters match the logo in the Brand Hub, and the letters are white. The blue behind them is ${ground}. The Brand Hub logo is navy ${groundColor}. Two blues count as the same within a distance of ${tolerance}. This blue is ${away} away from navy, and it is not the brand blue ${brandBlue}.`
       });
     }
   }
 
-  return { id: "logo", label: "Logo", flags, pass };
+  return { id: "logo", label: "Logo", applicable: true, flags, pass };
 }
 
 function checkColors(page, book) {
@@ -151,13 +214,14 @@ function checkColors(page, book) {
     return {
       id: "color",
       label: "Color",
+      applicable: false,
       flags,
       pass: "Brand Agent: social text is not checked for colour. Colour is checked on Alfa Laval pages and on the logo when shown."
     };
   }
   if (!isAlfaLaval(page)) {
     pass = "Brand Agent: their own site colors are not checked. Color is checked against the Brand Hub, and on the Alfa Laval logo when a page shows it.";
-    return { id: "color", label: "Color", flags, pass };
+    return { id: "color", label: "Color", applicable: false, flags, pass };
   }
   const palette = (book.palette || []).map((swatch) => swatch.hex);
   const tolerance = book.colorTolerance;
@@ -167,11 +231,12 @@ function checkColors(page, book) {
     if (!nearPalette(hex, palette, tolerance)) {
       flags.push({
         severity: "high",
+        checkId: "color",
         detail: `Brand Agent: ${hex.toUpperCase()} is not a color in the Brand Hub. The brand blue is ${brandBlue} and the navy is ${navy}.`
       });
     }
   }
-  return { id: "color", label: "Color", flags, pass };
+  return { id: "color", label: "Color", applicable: true, flags, pass };
 }
 
 function isAlfaLaval(page) {
@@ -185,15 +250,45 @@ function isSocial(page) {
 function checkLanguage(page, authentic, book) {
   const flags = [];
   const lower = normalize(page.text);
-  for (const word of book.voice?.hypeWords || []) {
+  const voice = book.voice || {};
+
+  for (const word of voice.hypeWords || []) {
     if (lower.includes(word) && !authentic.includes(word)) {
       flags.push({
         severity: "low",
+        checkId: "language",
         detail: `Brand Agent: “${word}” is not how the Brand Hub writes about this product.`
       });
     }
   }
-  return { id: "language", label: "Language", flags };
+
+  for (const pattern of voice.forbiddenPatterns || []) {
+    const needle = normalize(pattern);
+    if (!needle) continue;
+    if (lower.includes(needle) && !authentic.includes(needle)) {
+      flags.push({
+        severity: "low",
+        checkId: "language",
+        detail: `Brand Agent: “${pattern}” breaks the Brand Hub voice. Prefer concrete terms about ${themeHint(voice)}.`
+      });
+    }
+  }
+
+  return { id: "language", label: "Language", applicable: true, flags };
+}
+
+function themeHint(voice) {
+  const themes = voice.themes || [];
+  if (!themes.length) return "efficiency, reliability, and uptime";
+  if (themes.length === 1) return themes[0];
+  if (themes.length === 2) return `${themes[0]} and ${themes[1]}`;
+  return `${themes.slice(0, -1).join(", ")}, and ${themes[themes.length - 1]}`;
+}
+
+function excerpt(text, max) {
+  const clean = (text || "").replace(/\s+/g, " ").trim();
+  if (clean.length <= max) return clean;
+  return clean.slice(0, max).replace(/\s+\S*$/, "") + "…";
 }
 
 function nearPalette(hex, allowed, tolerance) {

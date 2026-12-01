@@ -1,7 +1,13 @@
 /**
- * Stand-in Genie query. Replace askGenie() with a Databricks Genie space call.
- * Keep return shape { text, columns, rows, note }.
+ * Genie query. Uses Databricks Genie when DATABRICKS_GENIE_SPACE_ID is set.
+ * Otherwise keyword stand-in over this run + downloads.json.
+ * Keep return shape { text, columns, rows, note, conversationId?, source }.
  */
+
+import {
+  askGenieSpace,
+  genieIsConfigured
+} from "@/Backend/Repositories/GenieRepository";
 
 const SOURCE = {
   "alfa-laval": "Alfa Laval site",
@@ -11,25 +17,42 @@ const SOURCE = {
   social: "Social"
 };
 
+export function isLiveGenie() {
+  return genieIsConfigured();
+}
+
 /**
  * @param {string} question
- * @param {Array} reports
- * @param {Array} downloads
+ * @param {{ reports?: Array, downloads?: Array, conversationId?: string|null }} [opts]
  */
-export function askGenie(question, reports, downloads) {
+export async function askGenie(question, opts = {}) {
+  const { reports = [], downloads = [], conversationId = null } = opts;
+  if (genieIsConfigured()) {
+    return askGenieSpace(question, conversationId);
+  }
+  return askStandIn(question, reports, downloads);
+}
+
+function askStandIn(question, reports, downloads) {
   const q = question.toLowerCase();
-  if (/\bclicks?\b|click rate/.test(q)) return noClicks();
-  if (/download|template|logo/.test(q)) return downloadsAnswer(q, downloads);
-  if (/mismatch|off brand|not on brand/.test(q)) return mismatches(reports);
-  if (/source|spread|distributor|partner|social|speaking/.test(q)) return bySource(q, reports);
-  if (/countr|world|where/.test(q)) return byCountry(q, reports);
-  if (/product/.test(q)) return byProduct(reports);
-  if (/on brand|score|how are we/.test(q)) return scoreAnswer(reports);
-  if (/30|60|90/.test(q)) return downloadsAnswer(q, downloads);
-  return {
+  if (/\bclicks?\b|click rate/.test(q)) return withSource(noClicks());
+  if (/download|template|logo/.test(q)) return withSource(downloadsAnswer(q, downloads));
+  if (/mismatch|off brand|not on brand/.test(q)) return withSource(mismatches(reports));
+  if (/source|spread|distributor|partner|social|speaking/.test(q)) {
+    return withSource(bySource(q, reports));
+  }
+  if (/countr|world|where/.test(q)) return withSource(byCountry(q, reports));
+  if (/product/.test(q)) return withSource(byProduct(reports));
+  if (/on brand|score|how are we/.test(q)) return withSource(scoreAnswer(reports));
+  if (/30|60|90/.test(q)) return withSource(downloadsAnswer(q, downloads));
+  return withSource({
     text: "Ask which countries have mismatches, how the brand is spreading by source, or who downloaded logos and templates. Clicks are not in this stand-in.",
-    note: "A connected Genie space answers in its own words from the tables."
-  };
+    note: "A connected Genie space answers in its own words from the tables. Set DATABRICKS_GENIE_SPACE_ID from terraform output genie_agent_id."
+  });
+}
+
+function withSource(answer) {
+  return { ...answer, source: "standin", conversationId: null };
 }
 
 function noClicks() {
@@ -57,12 +80,18 @@ function mismatches(reports) {
 }
 
 function bySource(q, reports) {
-  const wanted = Object.entries(SOURCE).find(([, label]) => q.includes(label.toLowerCase().replace(" site", "")) || q.includes(label.toLowerCase()));
-  const groups = Object.keys(SOURCE).map((key) => {
-    const group = reports.filter((report) => speakerOf(report.page) === key);
-    const passed = group.filter((report) => report.verdict === "on-brand").length;
-    return { label: SOURCE[key], count: `${passed} of ${group.length}`, total: group.length, passed };
-  }).filter((group) => !wanted || group.label === wanted[1]);
+  const wanted = Object.entries(SOURCE).find(
+    ([, label]) =>
+      q.includes(label.toLowerCase().replace(" site", "")) ||
+      q.includes(label.toLowerCase())
+  );
+  const groups = Object.keys(SOURCE)
+    .map((key) => {
+      const group = reports.filter((report) => speakerOf(report.page) === key);
+      const passed = group.filter((report) => report.verdict === "on-brand").length;
+      return { label: SOURCE[key], count: `${passed} of ${group.length}`, total: group.length, passed };
+    })
+    .filter((group) => !wanted || group.label === wanted[1]);
   const shown = groups.filter((group) => group.total);
   return {
     text: "On brand by source is how many pages passed. Review and Mismatch do not pass.",
@@ -150,7 +179,10 @@ function downloadsAnswer(q, downloads) {
       ? `${total} ${what} downloads in the sample, last ${windowDays} days. ${top.label} is the largest, with ${top.count}.`
       : `No ${what} downloads in the sample for the last ${windowDays} days.`,
     columns: [
-      { key: "label", label: groupKey === "companyType" ? "Company type" : groupKey === "country" ? "Country" : "Asset" },
+      {
+        key: "label",
+        label: groupKey === "companyType" ? "Company type" : groupKey === "country" ? "Country" : "Asset"
+      },
       { key: "count", label: "Downloads", bar: true }
     ],
     rows: withShare(table),

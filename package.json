@@ -6,8 +6,10 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start",
+    "start": "node scripts/start-app.mjs",
     "collect:reddit": "node scripts/collect-reddit.mjs",
+    "seed:findings": "node --import ./scripts/register-alias.mjs ./scripts/seed-findings.mjs",
+    "deploy:app": "node ./scripts/deploy-databricks-app.mjs",
     "test": "vitest run",
     "test:watch": "vitest",
     "arch": "depcruise src/Backend src/Frontend --config .dependency-cruiser.cjs"

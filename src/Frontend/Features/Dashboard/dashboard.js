@@ -1,10 +1,10 @@
 /**
  * Dashboard
  * ---------
- * Draws one screen: the score, the connection cards, the queue, and the
- * open case. Wilmer: do not put a new brand rule in this file. The Brand
- * Agent already decided. This file only presents verdict, reasons, and the
- * pass share from score.js.
+ * Draws one screen: brand guideline health, the score, the connection cards,
+ * the queue, and the open case. Wilmer: do not put a new brand rule in this
+ * file. The Brand Agent already decided. This file only presents verdict,
+ * reasons, and the pass share from ScoringService.
  *
  * The cards say Stand-in or Waiting on purpose. Brand Hub, Brand Agent,
  * and a live social feed are not connected.
@@ -43,11 +43,18 @@
  */
 
 import { escapeHtml } from "@/Frontend/Components/escapeHtml";
+import { openFinding } from "@/Frontend/Api/findingsApi";
 
 const VERDICT_LABEL = {
   "on-brand": "On brand",
   "review": "Review",
   "mismatch": "Mismatch"
+};
+
+const VERDICT_RANK = {
+  mismatch: 0,
+  review: 1,
+  "on-brand": 2
 };
 
 const SPEAKER_ORDER = ["alfa-laval", "distributor", "partner", "website", "social"];
@@ -71,17 +78,33 @@ const SPEAKER_ROW = {
 let selectedId = "";
 const SEEN_KEY = "brand-check-seen";
 let seenIds = loadSeen();
+let filters = { speaker: "", country: "", checkId: "" };
+let bound = false;
 
 export function renderDashboard(reports, context) {
-  if (!selectedId || !reports.some((report) => report.page.id === selectedId)) {
-    const firstProblem = reports.find((report) => report.verdict !== "on-brand");
-    selectedId = (firstProblem || reports[0]).page.id;
+  syncSeenFromFindings(reports);
+  if (!reports.length) {
+    document.getElementById("kpis").innerHTML = "";
+    const guidelines = document.getElementById("guidelines");
+    if (guidelines) guidelines.innerHTML = "";
+    document.getElementById("queue").innerHTML = "<p>No findings yet.</p>";
+    return;
   }
+
+  const visible = sortBrandFirst(filterReports(reports));
+  if (!selectedId || !visible.some((report) => report.page.id === selectedId)) {
+    const firstProblem = visible.find((report) => report.verdict !== "on-brand")
+      || reports.find((report) => report.verdict !== "on-brand");
+    selectedId = (firstProblem || visible[0] || reports[0]).page.id;
+  }
+
   renderCounts(reports, context.score);
+  renderGuidelines(context.score);
   renderLinks(reports, context.hub);
-  renderSpeakers(reports);
+  renderSpeakers(context.score);
   renderCoverage(context.score);
-  renderQueue(reports);
+  renderFilterBar(reports, visible);
+  renderQueue(visible);
   renderCase(reports.find((report) => report.page.id === selectedId), context.hub);
 }
 
@@ -90,12 +113,39 @@ export function renderDashboard(reports, context) {
  * The pages are already collected. The button re-reads them and redraws.
  */
 export function bindDashboard(reports, context, onScan) {
+  if (bound) return;
+  bound = true;
+
   document.getElementById("scan").addEventListener("click", () => onScan());
   document.getElementById("queue").addEventListener("click", (event) => {
     const row = event.target.closest("[data-id]");
     if (!row) return;
     selectedId = row.dataset.id;
-    markSeen(selectedId);
+    markSeen(selectedId, context?.dataSource);
+    renderDashboard(reports, context);
+  });
+
+  document.addEventListener("click", (event) => {
+    const clear = event.target.closest("[data-filter-clear]");
+    if (clear) {
+      filters = { speaker: "", country: "", checkId: "" };
+      renderDashboard(reports, context);
+      return;
+    }
+
+    const chip = event.target.closest("[data-filter-speaker], [data-filter-country], [data-filter-check]");
+    if (!chip) return;
+
+    if (chip.hasAttribute("data-filter-speaker")) {
+      const value = chip.getAttribute("data-filter-speaker") || "";
+      filters.speaker = filters.speaker === value ? "" : value;
+    } else if (chip.hasAttribute("data-filter-country")) {
+      const value = chip.getAttribute("data-filter-country") || "";
+      filters.country = filters.country === value ? "" : value;
+    } else if (chip.hasAttribute("data-filter-check")) {
+      const value = chip.getAttribute("data-filter-check") || "";
+      filters.checkId = filters.checkId === value ? "" : value;
+    }
     renderDashboard(reports, context);
   });
 }
@@ -110,11 +160,38 @@ export function setScanning(isScanning) {
 function renderCounts(reports, score) {
   const review = reports.filter((report) => report.verdict === "review").length;
   const mismatch = reports.filter((report) => report.verdict === "mismatch").length;
+  const owned = score.owned;
+  const ownedNote = owned && owned.total
+    ? `Owned/partner ${owned.share}% · All ${score.share}%`
+    : `${score.passed} of ${score.total} passed`;
   document.getElementById("kpis").innerHTML = `
     ${kpi("Collected", score.total, "Pages in this run")}
-    ${kpi("On brand", `${score.share}%`, `${score.passed} of ${score.total} passed`, true)}
+    ${kpi("On brand", `${score.share}%`, ownedNote, true)}
     ${kpi("Review", review, "Language only")}
     ${kpi("Mismatches", mismatch, "Open alerts")}`;
+}
+
+function renderGuidelines(score) {
+  const node = document.getElementById("guidelines");
+  if (!node) return;
+  const pillars = score.byCheck || [];
+  if (!pillars.length) {
+    node.innerHTML = "";
+    return;
+  }
+  const cards = pillars.map((pillar) => {
+    const active = filters.checkId === pillar.id ? " is-active" : "";
+    const flagNote = pillar.flagCount === 1 ? "1 flag" : `${pillar.flagCount} flags`;
+    return `
+      <button type="button" class="guideline-pill${active}" data-filter-check="${escapeHtml(pillar.id)}">
+        <span>${escapeHtml(pillar.label)}</span>
+        <strong>${pillar.share}%</strong>
+        <em>${pillar.passed} of ${pillar.total} · ${escapeHtml(flagNote)}</em>
+      </button>`;
+  }).join("");
+  node.innerHTML = `
+    <p class="guidelines-label">Brand guidelines</p>
+    <div class="guidelines-pills">${cards}</div>`;
 }
 
 function renderLinks(reports, hub) {
@@ -149,11 +226,26 @@ function kpi(label, value, note, accent) {
   return `<article class="kpi${tone}"><p>${escapeHtml(label)}</p><strong>${value}</strong><span>${escapeHtml(note)}</span></article>`;
 }
 
-function renderSpeakers(reports) {
-  const chips = SPEAKER_ORDER.map((speaker) => {
-    const group = reports.filter((report) => speakerOf(report.page) === speaker);
-    const passed = group.filter((report) => report.verdict === "on-brand").length;
-    return `<li><span>${escapeHtml(SPEAKER_LABEL[speaker])}</span> ${passed} of ${group.length}</li>`;
+function renderSpeakers(score) {
+  const groups = score.bySpeaker || SPEAKER_ORDER.map((speaker) => ({
+    speaker,
+    passed: 0,
+    total: 0,
+    review: 0,
+    mismatch: 0
+  }));
+  const chips = groups.map((group) => {
+    const active = filters.speaker === group.speaker ? " is-active" : "";
+    const split = group.total
+      ? `${group.passed} on · ${group.review || 0} rev · ${group.mismatch || 0} mis`
+      : "0 of 0";
+    return `<li>
+      <button type="button" class="stat-chip${active}" data-filter-speaker="${escapeHtml(group.speaker)}">
+        <span>${escapeHtml(SPEAKER_LABEL[group.speaker] || group.speaker)}</span>
+        ${group.passed} of ${group.total}
+        <em>${escapeHtml(split)}</em>
+      </button>
+    </li>`;
   }).join("");
   document.getElementById("speakers").innerHTML = `
     <p>On brand by source</p>
@@ -174,13 +266,58 @@ function sourceLine(page) {
 }
 
 function renderCoverage(score) {
-  const chips = score.byCountry.map((group) => {
+  const chips = (score.byCountry || []).map((group) => {
     const name = group.country === "Worldwide" ? "Worldwide site" : group.country;
-    return `<li><span>${escapeHtml(name)}</span> ${group.passed} of ${group.total}</li>`;
+    const active = filters.country === group.country ? " is-active" : "";
+    return `<li>
+      <button type="button" class="stat-chip${active}" data-filter-country="${escapeHtml(group.country)}">
+        <span>${escapeHtml(name)}</span>
+        ${group.passed} of ${group.total}
+      </button>
+    </li>`;
   }).join("");
   document.getElementById("coverage").innerHTML = `
     <p>On brand by country</p>
     <ul>${chips}</ul>`;
+}
+
+function renderFilterBar(allReports, visible) {
+  const active = filters.speaker || filters.country || filters.checkId;
+  const wrap = document.querySelector(".queue-wrap h2");
+  if (!wrap) return;
+  if (!active) {
+    wrap.innerHTML = "Collected pages";
+    return;
+  }
+  const parts = [];
+  if (filters.speaker) parts.push(SPEAKER_LABEL[filters.speaker] || filters.speaker);
+  if (filters.country) parts.push(filters.country === "Worldwide" ? "Worldwide site" : filters.country);
+  if (filters.checkId) parts.push(filters.checkId);
+  wrap.innerHTML = `Collected pages <span class="queue-filter">${escapeHtml(parts.join(" · "))} · ${visible.length} of ${allReports.length} <button type="button" data-filter-clear>Clear</button></span>`;
+}
+
+function filterReports(reports) {
+  return reports.filter((report) => {
+    if (filters.speaker && speakerOf(report.page) !== filters.speaker) return false;
+    if (filters.country && (report.page.country || "Country not recorded") !== filters.country) {
+      return false;
+    }
+    if (filters.checkId) {
+      const check = (report.checks || []).find((item) => item.id === filters.checkId);
+      if (!check || check.applicable === false || !(check.flags || []).length) return false;
+    }
+    return true;
+  });
+}
+
+function sortBrandFirst(reports) {
+  return [...reports].sort((a, b) => {
+    const rank = (VERDICT_RANK[a.verdict] ?? 9) - (VERDICT_RANK[b.verdict] ?? 9);
+    if (rank) return rank;
+    const flags = (b.flags?.length || 0) - (a.flags?.length || 0);
+    if (flags) return flags;
+    return String(a.page?.title || "").localeCompare(String(b.page?.title || ""));
+  });
 }
 
 function loadSeen() {
@@ -192,7 +329,14 @@ function loadSeen() {
   }
 }
 
-function markSeen(id) {
+function syncSeenFromFindings(reports) {
+  for (const report of reports) {
+    const opened = report.finding?.opened_at;
+    if (opened && report.page?.id) seenIds.add(report.page.id);
+  }
+}
+
+function markSeen(id, dataSource) {
   if (!id || seenIds.has(id)) return;
   seenIds.add(id);
   try {
@@ -200,9 +344,18 @@ function markSeen(id) {
   } catch {
     // This browser blocked storage. The mark still clears until reload.
   }
+  if (dataSource === "databricks") {
+    openFinding(id).catch(() => {
+      // Offline: browser mark still applies until reload.
+    });
+  }
 }
 
 function renderQueue(reports) {
+  if (!reports.length) {
+    document.getElementById("queue").innerHTML = "<p>No pages match this brand filter.</p>";
+    return;
+  }
   const rows = reports.map((report) => {
     const selected = report.page.id === selectedId ? " is-selected" : "";
     const isNew = !seenIds.has(report.page.id);
@@ -220,6 +373,10 @@ function renderQueue(reports) {
 }
 
 function renderCase(report, hub) {
+  if (!report) {
+    document.getElementById("case").innerHTML = "<p>Select a collected page.</p>";
+    return;
+  }
   const page = report.page;
   const product = report.products[0];
   const theirWords = product
@@ -337,7 +494,10 @@ function renderCheck(check, start) {
     return `<li class="check check-pass"><strong>${escapeHtml(check.label)}</strong><span>${escapeHtml(check.pass || "Matches")}</span></li>`;
   }
   const details = check.flags.map((flag, index) => {
-    return `<span><b>${start + index}.</b> ${escapeHtml(flag.detail)}</span>`;
+    const ground = flag.productName && flag.hubSnippet
+      ? ` <i class="flag-ground">Hub (${escapeHtml(flag.productName)}): ${escapeHtml(flag.hubSnippet)}</i>`
+      : "";
+    return `<span><b>${start + index}.</b> ${escapeHtml(flag.detail)}${ground}</span>`;
   }).join("");
   return `<li class="check check-flag"><strong>${escapeHtml(check.label)}</strong><div>${details}</div></li>`;
 }

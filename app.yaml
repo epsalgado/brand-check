@@ -1,0 +1,22 @@
+# Databricks Apps runtime (no Vercel).
+command:
+  - npm
+  - run
+  - start
+env:
+  - name: BRAND_CHECK_DATA_SOURCE
+    value: "databricks"
+  - name: DATABRICKS_CATALOG
+    value: "team_alfa_laval_kim"
+  - name: DATABRICKS_SCHEMA
+    value: "brand_monitor"
+  - name: DATABRICKS_WAREHOUSE_ID
+    value: "cd6a84402b391d2d"
+  - name: DATABRICKS_WORKSPACE_ID
+    value: "7474658283989058"
+  # Set after: cd infra/terraform && terraform output -raw genie_agent_id
+  - name: DATABRICKS_GENIE_SPACE_ID
+    value: ""
+health_check:
+  path: /
+  timeout_seconds: 300
