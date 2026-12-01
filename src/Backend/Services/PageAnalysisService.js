@@ -44,8 +44,10 @@ export function analyzePage(page, catalogue, book) {
 /**
  * Competitor social is tone-only: language hype words as a proxy.
  * Claims, logo, and colour are not judged against the Alfa Brand Hub.
+ * Verdicts are tone-pass / tone-flag — never On brand, Review, or Mismatch.
  */
 function analyzeCompetitorPage(page, book) {
+  const language = checkLanguage(page, "", book);
   const checks = [
     {
       id: "claims",
@@ -68,7 +70,7 @@ function analyzeCompetitorPage(page, book) {
       flags: [],
       pass: "Brand Agent: competitor social is not checked for Alfa Laval colour."
     },
-    checkLanguage(page, "", book)
+    language
   ];
   const flags = checks.flatMap((check) => check.flags);
   return {
@@ -76,7 +78,7 @@ function analyzeCompetitorPage(page, book) {
     products: [],
     checks,
     flags,
-    verdict: verdictFor(flags)
+    verdict: flags.length ? "tone-flag" : "tone-pass"
   };
 }
 

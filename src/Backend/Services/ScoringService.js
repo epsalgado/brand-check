@@ -168,7 +168,7 @@ function rollupCompetitors(reports) {
     const group = socialCompare.filter((report) => brandOf(report.page) === brand);
     const likes = group.reduce((sum, report) => sum + engagementOf(report.page).likes, 0);
     const comments = group.reduce((sum, report) => sum + engagementOf(report.page).comments, 0);
-    const tonePassed = group.filter((report) => report.verdict === "on-brand").length;
+    const tonePassed = group.filter((report) => isTonePass(report)).length;
     const platforms = topCounts(group.map((report) => platformOf(report.page)), 4);
     const topics = topCounts(
       group.flatMap((report) => splitTopics(report.page?.topic)),
@@ -199,8 +199,14 @@ function rollupCompetitors(reports) {
   return {
     brands,
     topicOverlap,
-    note: "Alfa Laval social uses Brand Hub scoring on social rules; Danfoss and GEA show language tone pass rate plus engagement."
+    note: "Alfa Laval social uses Brand Hub language rules; Danfoss and GEA are tone-only (never On brand / Review / Mismatch)."
   };
+}
+
+/** Alfa social passes on-brand; competitors pass on tone-pass only. */
+function isTonePass(report) {
+  if (isCompetitorBrand(report.page)) return report.verdict === "tone-pass";
+  return report.verdict === "on-brand";
 }
 
 function isCompareSocial(page) {

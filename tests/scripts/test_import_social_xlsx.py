@@ -89,6 +89,34 @@ class ImportSocialXlsxTests(unittest.TestCase):
         self.assertEqual(page["fetchedAt"], "2026-10-07")
         self.assertIn("Dairy farming update", page["text"])
 
+    def test_rejects_mock_and_google_search_urls(self):
+        self.assertIsNone(
+            mod.row_to_page(
+                {
+                    "Record ID": "x",
+                    "Platform": "LinkedIn",
+                    "Post Title": "Sample",
+                    "Post URL": "https://example.com/sample",
+                    "Full Post Text / Extracted Content": "text",
+                    "Post Date": "2026-10-01",
+                },
+                "alfa-laval",
+            )
+        )
+        self.assertIsNone(
+            mod.row_to_page(
+                {
+                    "Record ID": "y",
+                    "Platform": "LinkedIn",
+                    "Post Title": "Candidate",
+                    "Post URL": "https://www.google.com/search?q=Alfa+Laval+social+media+post+30",
+                    "Full Post Text / Extracted Content": "text",
+                    "Post Date": "2026-10-01",
+                },
+                "alfa-laval",
+            )
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

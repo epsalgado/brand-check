@@ -14,12 +14,10 @@ export function mountBrandBook(hub) {
   book = hub?.book || null;
   catalogueCount = hub?.catalogueCount || 0;
   if (!dialog) dialog = buildDialog();
-  const links = document.getElementById("links");
-  if (links && !links.dataset.brandBookBound) {
-    links.dataset.brandBookBound = "1";
-    links.addEventListener("click", (event) => {
-      if (event.target.closest("#brand-book-open")) openDialog();
-    });
+  const openBtn = document.getElementById("brand-book-open");
+  if (openBtn && !openBtn.dataset.brandBookBound) {
+    openBtn.dataset.brandBookBound = "1";
+    openBtn.addEventListener("click", () => openDialog());
   }
   document.addEventListener("keydown", onKey);
   paint();

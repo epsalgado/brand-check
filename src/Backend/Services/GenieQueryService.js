@@ -187,10 +187,10 @@ function competitorsAnswer(reports) {
       { key: "posts", label: "Posts" },
       { key: "likes", label: "Likes" },
       { key: "comments", label: "Comments" },
-      { key: "tone", label: "Tone / on brand" }
+      { key: "tone", label: "Tone pass" }
     ],
     rows,
-    note: rollup.note || "Danfoss and GEA are language tone only; Alfa social follows Brand Hub social rules."
+    note: rollup.note || "Danfoss and GEA are tone-only; Alfa social follows Brand Hub language rules."
   };
 }
 
@@ -227,7 +227,7 @@ function downloadsAnswer(q, downloads) {
       { key: "count", label: "Downloads", bar: true }
     ],
     rows: withShare(table),
-    note: "Sample counts from data/downloads.json. Not Frontify. Replace that file with the real download table."
+    note: "Counts from data/downloads.json when present. Not Frontify until the real download table is wired."
   };
 }
 

@@ -178,7 +178,7 @@ describe("PageAnalysisService", () => {
       colors: ["#FF00FF"],
       logo: { present: false, lockup: "missing" }
     }, catalogue, book);
-    expect(clean.verdict).toBe("on-brand");
+    expect(clean.verdict).toBe("tone-pass");
     expect(clean.products).toEqual([]);
     expect(clean.checks.find((c) => c.id === "claims").applicable).toBe(false);
     expect(clean.checks.find((c) => c.id === "logo").applicable).toBe(false);
@@ -192,7 +192,8 @@ describe("PageAnalysisService", () => {
       colors: [],
       logo: { present: false, lockup: "missing" }
     }, catalogue, book);
-    expect(hype.verdict).toBe("review");
+    expect(hype.verdict).toBe("tone-flag");
+    expect(["on-brand", "review", "mismatch"]).not.toContain(hype.verdict);
     expect(hype.flags.every((flag) => flag.checkId === "language")).toBe(true);
   });
 });

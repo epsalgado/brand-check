@@ -1,5 +1,5 @@
 {
-  "note": "Each item is one collected page. origin live is a real page copied on 18 Nov 2026. origin seeded was written so the team can see a result. speaker is the source group for On brand by source: alfa-laval, distributor, partner, website, or social. It is not a person talking. A partner is still judged. Do not assume a partner is on brand. channel social with origin seeded is an example, not a scrape, and has no personal profile. A real social row waits until Kim Gustafsson approves a feed. logo.ground is the blue behind an Alfa Laval logo when that blue was measured. logo.image is the file shown beside the Brand Hub logo when the logo check fails. Each problem is one flag. The screen numbers them. Set speaker on every new row. A Databricks job will replace this file later.",
+  "note": "Each item is one collected page with a real https URL. origin live was copied from the live site. speaker is the source group for On brand by source: alfa-laval, distributor, partner, website, or social. channel social live rows come from social-live.json / reddit-live.json / competitors-live.json. logo.ground is the blue behind an Alfa Laval logo when measured. logo.image is shown beside the Brand Hub logo when the logo check fails.",
   "pages": [
     {
       "id": "maxilobe-official",
@@ -44,51 +44,6 @@
       "fetchedAt": "2026-11-18",
       "text": "Alfa Laval PureBallast 3 is an automated inline ballast water management system for biological disinfection of ballast water. Operating without chemicals, it combines initial filtration with UV treatment to remove organisms in accordance with stipulated limits. The technology offers unmatched ballast water treatment performance in any type of water: fresh, brackish or marine.",
       "colors": ["#0B1128", "#0068FF", "#545869"],
-      "logo": { "present": true, "stretched": false, "color": "#0B1128", "lockup": "official-wordmark" }
-    },
-    {
-      "id": "distributor-compabloc",
-      "origin": "seeded",
-      "channel": "website",
-      "sourceType": "Distributor page",
-      "speaker": "distributor",
-      "country": "United States",
-      "site": "northlineprocess.com",
-      "title": "Northline Process — Compabloc offer",
-      "url": "https://example.com/northline-compabloc",
-      "fetchedAt": "2026-11-18",
-      "text": "Amazing deal on the Alfa Laval Compabloc. This game-changer is 10 times more efficient than a shell-and-tube and is food-grade certified for any dairy plant. Cheapest Compabloc on the market.",
-      "colors": ["#E87722", "#111111", "#FFFFFF"],
-      "logo": { "present": true, "stretched": true, "color": "#E87722", "lockup": "recolored", "image": "assets/found/example-stretched-orange.svg", "imageLabel": "Stretched wider than the Brand Hub logo, and recolored orange." }
-    },
-    {
-      "id": "spare-parts-lkh",
-      "origin": "seeded",
-      "channel": "website",
-      "sourceType": "Spare parts listing",
-      "speaker": "website",
-      "country": "India",
-      "site": "bargainspares.in",
-      "title": "Bargain Spares — LKH pump",
-      "url": "https://example.com/bargain-lkh",
-      "fetchedAt": "2026-11-18",
-      "text": "Genuine Alfa Laval LKH pump. Food-grade certified and delivers 90% energy savings versus any other hygienic pump. The cheapest LKH online, guaranteed miracle performance.",
-      "colors": ["#6D28D9", "#F5F3F2"],
-      "logo": { "present": false, "stretched": false, "color": "", "lockup": "missing" }
-    },
-    {
-      "id": "partner-maxilobe",
-      "origin": "seeded",
-      "channel": "website",
-      "sourceType": "Partner post",
-      "speaker": "partner",
-      "country": "Singapore",
-      "site": "harbourhygienic.sg",
-      "title": "Harbour Hygienic — MaxiLobe note",
-      "url": "https://example.com/harbour-maxilobe",
-      "fetchedAt": "2026-11-18",
-      "text": "We installed Alfa Laval MaxiLobe rotary lobe pumps on a dairy line. They are hygienic, built for higher efficiency, and used across dairy, food, beverage, and home and personal care. Customers keep telling us it is an amazing upgrade.",
-      "colors": ["#0B1128", "#0068FF", "#FFFFFF"],
       "logo": { "present": true, "stretched": false, "color": "#0B1128", "lockup": "official-wordmark" }
     },
     {
@@ -150,36 +105,6 @@
       "text": "We supply spare parts and components for Alfa Laval process pumps. Centrifugal pumps include the LKH Series, with LKH Evap, LKHex, LKHI, LKH Multistage, LKHP, LKH Prime and LKHSP, plus the MR Series and SolidC Series. Rotary lobe pumps include OptiLobe and SRU. The twin screw pump listed is the OS Twin Screw.",
       "colors": ["#FFFFFF"],
       "logo": { "present": false, "stretched": false, "color": "", "lockup": "missing" }
-    },
-    {
-      "id": "social-maxilobe-sample",
-      "origin": "seeded",
-      "channel": "social",
-      "sourceType": "LinkedIn post",
-      "speaker": "social",
-      "country": "Sweden",
-      "site": "linkedin.com",
-      "title": "Sample — Alfa Laval on MaxiLobe",
-      "url": "https://example.com/social-maxilobe",
-      "fetchedAt": "2026-11-18",
-      "text": "Get more from every production run with the Alfa Laval MaxiLobe hygienic rotary lobe pumps. Engineered for higher efficiency, a broader operating range, and simplified maintenance. Reliable performance across dairy, food, beverage, and home and personal care.",
-      "colors": ["#0B1128", "#0068FF", "#FFFFFF"],
-      "logo": { "present": true, "stretched": false, "color": "#0B1128", "lockup": "official-wordmark" }
-    },
-    {
-      "id": "social-compabloc-sample",
-      "origin": "seeded",
-      "channel": "social",
-      "sourceType": "LinkedIn post",
-      "speaker": "social",
-      "country": "Germany",
-      "site": "linkedin.com",
-      "title": "Sample — Rhine Process on Compabloc",
-      "url": "https://example.com/social-compabloc",
-      "fetchedAt": "2026-11-18",
-      "text": "Amazing deal on the Alfa Laval Compabloc. This game-changer is 10 times more efficient than a shell-and-tube. Cheapest Compabloc we have posted.",
-      "colors": ["#E87722", "#FFFFFF"],
-      "logo": { "present": true, "stretched": true, "color": "#E87722", "lockup": "recolored", "image": "assets/found/example-stretched-orange.svg", "imageLabel": "Stretched wider than the Brand Hub logo, and recolored orange." }
     }
   ]
 }

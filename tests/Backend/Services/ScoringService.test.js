@@ -102,7 +102,7 @@ describe("ScoringService", () => {
         topic: "Energy efficiency; Dairy",
         engagement: { likes: 10, comments: 2 }
       }),
-      report("review", {
+      report("tone-flag", {
         country: "Worldwide",
         speaker: "social",
         channel: "social",
@@ -111,7 +111,7 @@ describe("ScoringService", () => {
         topic: "Energy efficiency",
         engagement: { likes: 26, comments: 1 }
       }),
-      report("on-brand", {
+      report("tone-pass", {
         country: "Worldwide",
         speaker: "social",
         channel: "social",

@@ -443,7 +443,11 @@ function onTest() {
 }
 
 function paint() {
-  const waiting = reports.filter((report) => report.verdict === "mismatch");
+  const waiting = reports.filter((report) => {
+    const brand = String(report.page?.brand || "").toLowerCase();
+    if (brand === "danfoss" || brand === "gea") return false;
+    return report.verdict === "mismatch";
+  });
   const badge = document.getElementById("bell-count");
   if (badge) {
     badge.hidden = waiting.length === 0;

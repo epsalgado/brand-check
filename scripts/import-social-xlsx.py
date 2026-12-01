@@ -15,9 +15,17 @@ import re
 import zipfile
 import xml.etree.ElementTree as ET
 from pathlib import Path
+from urllib.parse import urlparse
 
 NS = {"m": "http://schemas.openxmlformats.org/spreadsheetml/2006/main"}
 TEXT_MAX = 2000
+MOCK_HOSTS = {
+    "example.com",
+    "example.org",
+    "example.net",
+    "localhost",
+    "127.0.0.1",
+}
 
 PLATFORM_SITE = {
     "linkedin": "linkedin.com",
@@ -132,6 +140,20 @@ def clean_text(title: str, body: str) -> str:
     return text
 
 
+def is_real_post_url(url: str) -> bool:
+    """Keep only real post URLs. Drop example.com and Google search placeholders."""
+    if not url.startswith("http"):
+        return False
+    host = (urlparse(url).hostname or "").lower()
+    if not host:
+        return False
+    if host in MOCK_HOSTS or host.endswith(".example.com"):
+        return False
+    if host in {"www.google.com", "google.com"} and "/search" in url:
+        return False
+    return True
+
+
 def row_to_page(row: dict[str, str | None], brand: str) -> dict | None:
     record_id = str(row.get("Record ID") or "").strip()
     platform = str(row.get("Platform") or "").strip()
@@ -145,7 +167,7 @@ def row_to_page(row: dict[str, str | None], brand: str) -> dict | None:
 
     if not record_id or not title:
         return None
-    if not url.startswith("http"):
+    if not is_real_post_url(url):
         return None
 
     text = clean_text(title, body)

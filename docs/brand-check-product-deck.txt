@@ -1,0 +1,117 @@
+Brand Check — Product deck (7 slides)
+Paste into PowerPoint. Same copy as brand-check-product-deck.html.
+
+================================================================================
+SLIDE 1 — Brand Check
+================================================================================
+Title: Brand Check
+
+Subtitle: One screen to keep Alfa Laval on brand wherever it appears
+
+Support: Own site. Distributors. Partners. Social. One truth from the Brand Hub.
+
+Speaker note:
+Open with the product name as the hero. Do not lead with tech. The promise is governance in one place.
+
+================================================================================
+SLIDE 2 — The issue
+================================================================================
+Title: The brand is everywhere. Control is not.
+
+Support: Alfa Laval shows up far beyond alfalaval.com — and each place can drift on its own.
+
+Bullets:
+- Distributors and partners publish product pages with their own copy and marks
+- Third-party sites and spare-parts listings reuse the name and claims
+- Social and forums talk about the brand in their own voice
+- There is no single view of what is on brand versus drifting
+
+Speaker note:
+The issue is fragmentation across the ecosystem, not “we need another dashboard.”
+
+================================================================================
+SLIDE 3 — Why it matters
+================================================================================
+Title: Drift has a cost
+
+Support: Wrong claims, marks, and tone create risk before anyone on the brand team sees them.
+
+Bullets:
+- Unapproved performance claims invite legal and commercial challenge
+- Stretched, recolored, or old logos weaken a global mark
+- Hype language (“cheapest,” “game-changer”) undercuts a concrete industrial voice
+- Guardians find out late — after customers, partners, or competitors already saw it
+
+Speaker note:
+Make the stakes concrete: trust, reputation, and late reaction. Keep it short.
+
+================================================================================
+SLIDE 4 — Today’s pain
+================================================================================
+Title: Manual brand policing does not scale
+
+Support: Brand guardians still hunt pages market by market against a PDF brand book.
+
+Bullets:
+- Search, open, compare, chase — one reseller at a time
+- No shared verdict everyone can trust
+- No score by country or by source
+- Alerts are ad hoc: email threads and memory
+
+Speaker note:
+Contrast the human grind with the need for a shared, repeatable judgment.
+
+================================================================================
+SLIDE 5 — The product
+================================================================================
+Title: Collect. Compare. Flag. Act.
+
+Support: Brand Check brings every collected page against the Brand Hub and raises one flag per problem.
+
+Bullets:
+- Collect pages and posts that mention Alfa Laval
+- Brand Agent returns On brand, Review, or Mismatch — with a reason for each flag
+- Open the case: numbered flags match the count on the row
+- Score the share that passed; alert the right people when something needs attention
+
+Speaker note:
+Walk the loop once. Brand Hub is the correct version — not “looks like the public website.”
+
+================================================================================
+SLIDE 6 — What we check
+================================================================================
+Title: Four checks. One source of truth.
+
+Support: Every judgment is against the Brand Hub — claims, logo, color, and language.
+
+Bullets:
+- Claims — numbers and phrases pass only when the Hub already says them (e.g. “60 bar”)
+- Logo — stretched, old, or wrong field blue fail when the Alfa mark appears
+- Color — brand fills on Alfa Laval’s own pages; reseller chrome is not a miss
+- Language — off-voice words become Review, not a broken fact
+
+Examples:
+- Distributor logo on wrong blue (#11387F vs Hub navy #0B1128)
+- Unsupported product pressure claim on a reseller page
+- Social post: “Alfa Laval is a game-changer” → Review
+
+Speaker note:
+One concrete example lands better than listing every rule. Prefer the logo-blue or 60 bar story.
+
+================================================================================
+SLIDE 7 — What changes
+================================================================================
+Title: Govern from one screen
+
+Support: Brand Check turns scattered pages into a scored queue your team can work.
+
+Bullets:
+- On-brand % in total, by country, and by source
+- Mismatch and Review queue with numbered flags and case detail
+- Alerts to email, Teams, Slack, and more — when a new problem appears
+- Competitor social as context (tone and engagement), not noise
+
+Closing ask: Keep Alfa Laval on brand wherever it appears — from one place.
+
+Speaker note:
+End on the ask: one governance screen for a global equipment brand. Offer a live walkthrough if time allows.

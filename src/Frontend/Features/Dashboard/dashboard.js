@@ -1,45 +1,9 @@
 /**
  * Dashboard
  * ---------
- * Draws one screen: brand guideline health, the score, the connection cards,
- * the queue, and the open case. Wilmer: do not put a new brand rule in this
- * file. The Brand Agent already decided. This file only presents verdict,
- * reasons, and the pass share from ScoringService.
- *
- * The cards say Stand-in or Waiting on purpose. Brand Hub, Brand Agent,
- * and a live social feed are not connected.
- *
- * "On brand by source" is a count, not a new check. The groups are:
- *   alfa-laval   Alfa Laval's own site
- *   distributor  a distributor page
- *   partner      a company that works with Alfa Laval. Still checked.
- *                Harbour Hygienic is Review, so Partners is 0 of 1.
- *   website      any other site, such as a spare-parts listing
- *   social       a post. Seeded rows are samples. Live rows need Kim's feed.
- * The chip is "passed of total" for that group. Review does not pass.
- * The screen says "On brand by source". The field in sources.json is
- * still page.speaker.
- * Wilmer: set page.speaker in data/sources.json. This file only reads it.
- * A real http address is a link Kim can open. example.com is a written
- * sample and is not linked. Put the live URL in page.url when you have it.
- * When the logo check fails and page.logo.image points at a file under
- * assets/, the case shows that image beside the Brand Hub logo.
- * This file only displays it. It does not decide the mismatch.
- * A flag is one specific problem. The queue count is report.flags.length.
- * The open case numbers those same flags 1, 2, 3 so the count can be
- * matched to a line. Do not merge two problems into one sentence.
- * A row is New until Kim clicks it. The click is stored in this browser
- * under "brand-check-seen". A page he has not opened stays shaded, bold,
- * and labeled New. Opening the case on load does not clear New. Urgent
- * and In progress wait until Kim asks for them. On Databricks, store
- * seen on the finding as opened_at. alerts.js uses that column to stop
- * the alert and to decide reminders. A click that only writes this
- * browser key does not stop a Databricks alert.
- *
- * renderDashboard(reports, context) paints the current reports.
- * context.hub is the Brand Hub. context.score is the pass share.
- * bindDashboard() connects the Scan button and the queue.
- * Judgment stays on the Backend; this feature only presents API results.
+ * Two views: Brand checks (Alfa Hub verdicts) and Social comparison
+ * (Alfa social + Danfoss/GEA tone/engagement/topics). Judgment stays on
+ * the Backend; this file only presents API results.
  */
 
 import { escapeHtml } from "@/Frontend/Components/escapeHtml";
@@ -47,14 +11,18 @@ import { openFinding } from "@/Frontend/Api/findingsApi";
 
 const VERDICT_LABEL = {
   "on-brand": "On brand",
-  "review": "Review",
-  "mismatch": "Mismatch"
+  review: "Review",
+  mismatch: "Mismatch",
+  "tone-pass": "Tone pass",
+  "tone-flag": "Tone flag"
 };
 
 const VERDICT_RANK = {
   mismatch: 0,
-  review: 1,
-  "on-brand": 2
+  "tone-flag": 1,
+  review: 2,
+  "on-brand": 3,
+  "tone-pass": 4
 };
 
 const SPEAKER_ORDER = ["alfa-laval", "distributor", "partner", "website", "social"];
@@ -75,16 +43,41 @@ const SPEAKER_ROW = {
   social: "Social"
 };
 
+const BRAND_LABEL = {
+  "alfa-laval": "Alfa Laval",
+  danfoss: "Danfoss",
+  gea: "GEA"
+};
+
+const COMPETITOR_BRANDS = new Set(["danfoss", "gea"]);
+const SOCIAL_BRAND_ORDER = ["alfa-laval", "danfoss", "gea"];
+const DIMENSIONS = ["tone", "engagement", "topics"];
+
 let selectedId = "";
 const SEEN_KEY = "brand-check-seen";
 let seenIds = loadSeen();
-let filters = { speaker: "", country: "", checkId: "", brandScope: "alfa" };
+let activeView = "brand";
+let socialDimension = "tone";
+let filters = defaultFilters();
 let bound = false;
 
-const COMPETITOR_BRANDS = new Set(["danfoss", "gea"]);
+function defaultFilters() {
+  return {
+    speaker: "",
+    country: "",
+    checkId: "",
+    verdict: "",
+    socialBrand: "",
+    platform: "",
+    topic: "",
+    tone: ""
+  };
+}
 
 export function renderDashboard(reports, context) {
   syncSeenFromFindings(reports);
+  applyViewChrome();
+
   if (!reports.length) {
     document.getElementById("kpis").innerHTML = "";
     const guidelines = document.getElementById("guidelines");
@@ -95,29 +88,31 @@ export function renderDashboard(reports, context) {
     return;
   }
 
-  const alfaReports = reports.filter((report) => !isCompetitorBrand(report.page));
   const visible = sortBrandFirst(filterReports(reports));
   if (!selectedId || !visible.some((report) => report.page.id === selectedId)) {
-    const firstProblem = visible.find((report) => report.verdict !== "on-brand")
-      || alfaReports.find((report) => report.verdict !== "on-brand");
-    selectedId = (firstProblem || visible[0] || alfaReports[0] || reports[0]).page.id;
+    const firstProblem = visible.find((report) => !isPassingVerdict(report.verdict));
+    selectedId = (firstProblem || visible[0] || reports[0]).page.id;
   }
 
-  renderCounts(alfaReports, context.score);
-  renderGuidelines(context.score);
-  renderLinks(alfaReports, context.hub);
-  renderCompetitors(context.score);
-  renderSpeakers(context.score);
-  renderCoverage(context.score);
-  renderFilterBar(reports, visible);
+  if (activeView === "brand") {
+    const alfaReports = reports.filter((report) => !isCompetitorBrand(report.page));
+    renderCounts(alfaReports, context.score);
+    renderGuidelines(context.score);
+    renderSpeakers(context.score);
+    renderCoverage(context.score);
+    renderVerdictFilters();
+    renderBrandActiveFilters(reports, visible);
+  } else {
+    renderSocialComparison(context.score);
+    renderSocialFilters(reports);
+    renderSocialActiveFilters(reports, visible);
+  }
+
+  renderQueueTitle(reports, visible);
   renderQueue(visible);
   renderCase(reports.find((report) => report.page.id === selectedId), context.hub);
 }
 
-/**
- * Scan is a replay of the analysis so the room can see the engine run.
- * The pages are already collected. The button re-reads them and redraws.
- */
 export function bindDashboard(reports, context, onScan) {
   if (bound) return;
   bound = true;
@@ -132,37 +127,52 @@ export function bindDashboard(reports, context, onScan) {
   });
 
   document.addEventListener("click", (event) => {
+    const tab = event.target.closest("[data-view-tab]");
+    if (tab) {
+      const next = tab.getAttribute("data-view-tab") || "brand";
+      if (next !== activeView) {
+        activeView = next;
+        filters = defaultFilters();
+        selectedId = "";
+        renderDashboard(reports, context);
+      }
+      return;
+    }
+
+    const dimension = event.target.closest("[data-social-dimension]");
+    if (dimension) {
+      socialDimension = dimension.getAttribute("data-social-dimension") || "tone";
+      renderDashboard(reports, context);
+      return;
+    }
+
     const clear = event.target.closest("[data-filter-clear]");
     if (clear) {
-      filters = { speaker: "", country: "", checkId: "", brandScope: "alfa" };
+      filters = defaultFilters();
       renderDashboard(reports, context);
       return;
     }
 
-    const scope = event.target.closest("[data-filter-brand-scope]");
-    if (scope) {
-      const value = scope.getAttribute("data-filter-brand-scope") || "alfa";
-      filters.brandScope = filters.brandScope === value ? "alfa" : value;
-      if (filters.brandScope === "competitors") {
-        filters.speaker = "social";
-      }
-      renderDashboard(reports, context);
-      return;
-    }
-
-    const chip = event.target.closest("[data-filter-speaker], [data-filter-country], [data-filter-check]");
+    const chip = event.target.closest([
+      "[data-filter-speaker]",
+      "[data-filter-country]",
+      "[data-filter-check]",
+      "[data-filter-verdict]",
+      "[data-filter-social-brand]",
+      "[data-filter-platform]",
+      "[data-filter-topic]",
+      "[data-filter-tone]"
+    ].join(", "));
     if (!chip) return;
 
-    if (chip.hasAttribute("data-filter-speaker")) {
-      const value = chip.getAttribute("data-filter-speaker") || "";
-      filters.speaker = filters.speaker === value ? "" : value;
-    } else if (chip.hasAttribute("data-filter-country")) {
-      const value = chip.getAttribute("data-filter-country") || "";
-      filters.country = filters.country === value ? "" : value;
-    } else if (chip.hasAttribute("data-filter-check")) {
-      const value = chip.getAttribute("data-filter-check") || "";
-      filters.checkId = filters.checkId === value ? "" : value;
-    }
+    toggleFilter(chip, "data-filter-speaker", "speaker");
+    toggleFilter(chip, "data-filter-country", "country");
+    toggleFilter(chip, "data-filter-check", "checkId");
+    toggleFilter(chip, "data-filter-verdict", "verdict");
+    toggleFilter(chip, "data-filter-social-brand", "socialBrand");
+    toggleFilter(chip, "data-filter-platform", "platform");
+    toggleFilter(chip, "data-filter-topic", "topic");
+    toggleFilter(chip, "data-filter-tone", "tone");
     renderDashboard(reports, context);
   });
 }
@@ -174,6 +184,34 @@ export function setScanning(isScanning) {
   document.body.classList.toggle("is-scanning", isScanning);
 }
 
+function toggleFilter(chip, attr, key) {
+  if (!chip.hasAttribute(attr)) return;
+  const value = chip.getAttribute(attr) || "";
+  filters[key] = filters[key] === value ? "" : value;
+}
+
+function applyViewChrome() {
+  const app = document.querySelector(".app");
+  if (app) app.dataset.view = activeView;
+
+  const brandChrome = document.getElementById("brand-chrome");
+  const socialChrome = document.getElementById("social-chrome");
+  if (brandChrome) brandChrome.hidden = activeView !== "brand";
+  if (socialChrome) socialChrome.hidden = activeView !== "social";
+
+  const genie = document.getElementById("genie");
+  if (genie) genie.hidden = activeView !== "brand";
+
+  const workspace = document.getElementById("workspace");
+  if (workspace) workspace.classList.toggle("is-social", activeView === "social");
+
+  document.querySelectorAll("[data-view-tab]").forEach((button) => {
+    const on = button.getAttribute("data-view-tab") === activeView;
+    button.classList.toggle("is-active", on);
+    button.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+}
+
 function renderCounts(reports, score) {
   const review = reports.filter((report) => report.verdict === "review").length;
   const mismatch = reports.filter((report) => report.verdict === "mismatch").length;
@@ -182,7 +220,7 @@ function renderCounts(reports, score) {
     ? `Owned/partner ${owned.share}% · All ${score.share}%`
     : `${score.passed} of ${score.total} passed`;
   document.getElementById("kpis").innerHTML = `
-    ${kpi("Collected", score.total, "Pages in this run")}
+    ${kpi("Collected", score.total, "Alfa pages in this run")}
     ${kpi("On brand", `${score.share}%`, ownedNote, true)}
     ${kpi("Review", review, "Language only")}
     ${kpi("Mismatches", mismatch, "Open alerts")}`;
@@ -211,104 +249,31 @@ function renderGuidelines(score) {
     <div class="guidelines-pills">${cards}</div>`;
 }
 
-function renderLinks(reports, hub) {
-  const socialReports = reports.filter((report) => speakerOf(report.page) === "social");
-  const socialLive = socialReports.some((report) => report.page.origin === "live");
-  const socialState = socialReports.length === 0
-    ? "Waiting"
-    : socialLive
-      ? `${socialReports.length} posts`
-      : `${socialReports.length} samples`;
-  const socialNote = socialReports.length === 0
-    ? "Social waits for an approved feed."
-    : socialLive
-      ? "From the approved feed."
-      : "Examples only. Not a live scrape.";
-  document.getElementById("links").innerHTML = `
-    ${linkCard("Brand Hub", "Stand-in", hub.note, "brand-book-open")}
-    ${linkCard("Brand Agent", "Stand-in", "Returns On brand, Review, or Mismatch, with the reason.")}
-    ${linkCard("Social feed", socialState, socialNote)}`;
-}
-
-function linkCard(title, state, note, openId) {
-  const body = `<p>${escapeHtml(title)}</p><strong>${escapeHtml(state)}</strong><span>${escapeHtml(note)}</span>`;
-  if (openId) {
-    return `<button type="button" class="link-card" id="${escapeHtml(openId)}" aria-haspopup="dialog" aria-controls="brand-book-dialog">${body}</button>`;
-  }
-  return `<article class="link-card">${body}</article>`;
-}
-
-function kpi(label, value, note, accent) {
-  const tone = accent ? " kpi-accent" : "";
-  return `<article class="kpi${tone}"><p>${escapeHtml(label)}</p><strong>${escapeHtml(String(value))}</strong><span>${escapeHtml(note)}</span></article>`;
-}
-
-function renderCompetitors(score) {
-  const node = document.getElementById("competitors");
+function renderSpeakers(score) {
+  const node = document.getElementById("speakers");
   if (!node) return;
-  const rollup = score.competitors;
-  if (!rollup?.brands?.length) {
-    node.innerHTML = "";
-    return;
-  }
-
-  const cards = rollup.brands.map((brand) => {
-    const topics = (brand.topics || []).slice(0, 3).map((topic) => topic.label).join(" · ") || "No themes";
-    const platforms = (brand.platforms || []).slice(0, 3).map((item) => item.label).join(", ") || "—";
-    const toneLabel = brand.brand === "alfa-laval" ? "On brand" : "Tone pass";
-    return `
-      <article class="competitor-card">
-        <p class="competitor-name">${escapeHtml(brand.label)}</p>
-        <strong>${brand.posts}</strong>
-        <span class="competitor-metric">posts · ${brand.likes} likes · ${brand.comments} comments</span>
-        <span class="competitor-tone"><b>${brand.toneShare}%</b> ${escapeHtml(toneLabel)} (${brand.tonePassed}/${brand.toneTotal})</span>
-        <span class="competitor-topics">${escapeHtml(topics)}</span>
-        <span class="competitor-platforms">${escapeHtml(platforms)}</span>
-      </article>`;
-  }).join("");
-
-  const overlap = (rollup.topicOverlap || []).length
-    ? `Topic overlap with Alfa: ${(rollup.topicOverlap || []).map(escapeHtml).join(" · ")}`
-    : "No shared topic labels with Alfa Laval social in this run.";
-  const competitorsActive = filters.brandScope === "competitors" ? " is-active" : "";
-
-  node.innerHTML = `
-    <div class="competitors-head">
-      <div>
-        <p class="competitors-label">Competitor social</p>
-        <p class="competitors-note">${escapeHtml(rollup.note || "")}</p>
-      </div>
-      <button type="button" class="stat-chip${competitorsActive}" data-filter-brand-scope="competitors">
-        <span>Show competitors in queue</span>
+  const groups = score.bySpeaker || [];
+  const chips = SPEAKER_ORDER.map((speaker) => {
+    const group = groups.find((item) => item.speaker === speaker) || {
+      speaker, passed: 0, total: 0
+    };
+    if (!group.total) return "";
+    const active = filters.speaker === speaker ? " is-active" : "";
+    return `<li>
+      <button type="button" class="stat-chip${active}" data-filter-speaker="${escapeHtml(speaker)}">
+        <span>${escapeHtml(SPEAKER_LABEL[speaker] || speaker)}</span>
+        ${group.passed} of ${group.total}
       </button>
-    </div>
-    <div class="competitors-cards">${cards}</div>
-    <p class="competitors-overlap">${overlap}</p>`;
-}
-
-function speakerOf(page) {
-  if (page.channel === "social") return "social";
-  return page.speaker || "website";
-}
-
-function isCompetitorBrand(page) {
-  return COMPETITOR_BRANDS.has(String(page?.brand || "").toLowerCase());
-}
-
-function sourceLine(page) {
-  const speaker = speakerOf(page);
-  const label = SPEAKER_ROW[speaker] || "Website";
-  if (isCompetitorBrand(page)) {
-    const brand = String(page.brand || "competitor");
-    const brandLabel = brand.charAt(0).toUpperCase() + brand.slice(1);
-    return `${brandLabel} · ${page.sourceType}`;
-  }
-  if (speaker === "social") return `${label} · ${page.sourceType}`;
-  if (speaker === "website") return `${label} · ${page.sourceType}`;
-  return label;
+    </li>`;
+  }).filter(Boolean).join("");
+  node.innerHTML = `
+    <p>On brand by source</p>
+    <ul>${chips || "<li>No source groups yet.</li>"}</ul>`;
 }
 
 function renderCoverage(score) {
+  const node = document.getElementById("coverage");
+  if (!node) return;
   const chips = (score.byCountry || []).map((group) => {
     const name = group.country === "Worldwide" ? "Worldwide site" : group.country;
     const active = filters.country === group.country ? " is-active" : "";
@@ -319,48 +284,267 @@ function renderCoverage(score) {
       </button>
     </li>`;
   }).join("");
-  document.getElementById("coverage").innerHTML = `
+  node.innerHTML = `
     <p>On brand by country</p>
-    <ul>${chips}</ul>`;
+    <ul>${chips || "<li>No countries yet.</li>"}</ul>`;
 }
 
-function renderFilterBar(allReports, visible) {
-  const scoped = filters.brandScope === "competitors"
-    ? allReports.filter((report) => isCompetitorBrand(report.page))
-    : allReports.filter((report) => !isCompetitorBrand(report.page));
-  const active = filters.speaker || filters.country || filters.checkId || filters.brandScope === "competitors";
-  const wrap = document.querySelector(".queue-wrap h2");
-  if (!wrap) return;
-  if (!active) {
-    wrap.innerHTML = "Collected pages";
+function renderVerdictFilters() {
+  const node = document.getElementById("verdict-filters");
+  if (!node) return;
+  const options = [
+    { id: "mismatch", label: "Mismatch" },
+    { id: "review", label: "Review" },
+    { id: "on-brand", label: "On brand" }
+  ];
+  const chips = options.map((option) => {
+    const active = filters.verdict === option.id ? " is-active" : "";
+    return `<li>
+      <button type="button" class="stat-chip${active}" data-filter-verdict="${escapeHtml(option.id)}">
+        <span>${escapeHtml(option.label)}</span>
+      </button>
+    </li>`;
+  }).join("");
+  node.innerHTML = `<p>Verdict</p><ul>${chips}</ul>`;
+}
+
+function renderBrandActiveFilters(allReports, visible) {
+  const node = document.getElementById("brand-active-filters");
+  if (!node) return;
+  const parts = activeBrandFilterParts();
+  if (!parts.length) {
+    node.innerHTML = "";
     return;
   }
+  const alfaTotal = allReports.filter((report) => !isCompetitorBrand(report.page)).length;
+  node.innerHTML = `
+    <p class="active-filters-label">Active</p>
+    <span class="queue-filter">${escapeHtml(parts.join(" · "))} · ${visible.length} of ${alfaTotal}
+      <button type="button" data-filter-clear>Clear</button>
+    </span>`;
+}
+
+function activeBrandFilterParts() {
   const parts = [];
-  if (filters.brandScope === "competitors") parts.push("Competitors");
   if (filters.speaker) parts.push(SPEAKER_LABEL[filters.speaker] || filters.speaker);
   if (filters.country) parts.push(filters.country === "Worldwide" ? "Worldwide site" : filters.country);
   if (filters.checkId) parts.push(filters.checkId);
-  wrap.innerHTML = `Collected pages <span class="queue-filter">${escapeHtml(parts.join(" · "))} · ${visible.length} of ${scoped.length} <button type="button" data-filter-clear>Clear</button></span>`;
+  if (filters.verdict) parts.push(VERDICT_LABEL[filters.verdict] || filters.verdict);
+  return parts;
+}
+
+function renderSocialComparison(score) {
+  const node = document.getElementById("competitors");
+  if (!node) return;
+  const rollup = score.competitors;
+  if (!rollup?.brands?.length) {
+    node.innerHTML = "<p class=\"competitors-note\">No social comparison posts in this run.</p>";
+    return;
+  }
+
+  const dimensionTabs = DIMENSIONS.map((id) => {
+    const active = socialDimension === id ? " is-active" : "";
+    const label = id === "tone" ? "Tone" : id === "engagement" ? "Engagement" : "Topics";
+    return `<button type="button" class="dimension-tab${active}" data-social-dimension="${id}">${label}</button>`;
+  }).join("");
+
+  const cards = rollup.brands.map((brand) => renderSocialBrandCard(brand)).join("");
+  const overlap = (rollup.topicOverlap || []).length
+    ? `Shared themes with Alfa: ${(rollup.topicOverlap || []).map(escapeHtml).join(" · ")}`
+    : "No shared topic labels with Alfa Laval social in this run.";
+
+  node.innerHTML = `
+    <div class="competitors-head">
+      <div>
+        <p class="competitors-label">Social comparison</p>
+        <p class="competitors-note">${escapeHtml(rollup.note || "")}</p>
+      </div>
+      <div class="dimension-tabs" role="tablist" aria-label="Comparison dimension">${dimensionTabs}</div>
+    </div>
+    <div class="competitors-cards">${cards}</div>
+    <p class="competitors-overlap">${overlap}</p>`;
+}
+
+function renderSocialBrandCard(brand) {
+  const isAlfa = brand.brand === "alfa-laval";
+  const toneOnly = isAlfa ? "" : `<span class="competitor-badge">Tone only</span>`;
+  const primaryClass = isAlfa ? " competitor-card-alfa" : "";
+
+  if (socialDimension === "engagement") {
+    return `
+      <article class="competitor-card${primaryClass}">
+        <p class="competitor-name">${escapeHtml(brand.label)} ${toneOnly}</p>
+        <strong>${brand.posts}</strong>
+        <span class="competitor-metric">posts</span>
+        <span class="competitor-metric">${brand.likes} likes · ${brand.comments} comments</span>
+      </article>`;
+  }
+
+  if (socialDimension === "topics") {
+    const topics = (brand.topics || []).slice(0, 4)
+      .map((topic) => `<li>${escapeHtml(topic.label)} <em>${topic.count}</em></li>`)
+      .join("") || "<li>No themes</li>";
+    return `
+      <article class="competitor-card${primaryClass}">
+        <p class="competitor-name">${escapeHtml(brand.label)} ${toneOnly}</p>
+        <strong>${(brand.topics || []).length}</strong>
+        <span class="competitor-metric">top themes</span>
+        <ul class="competitor-topic-list">${topics}</ul>
+      </article>`;
+  }
+
+  const toneLabel = isAlfa ? "Language pass" : "Tone pass";
+  return `
+    <article class="competitor-card${primaryClass}">
+      <p class="competitor-name">${escapeHtml(brand.label)} ${toneOnly}</p>
+      <strong>${brand.toneShare}%</strong>
+      <span class="competitor-tone">${escapeHtml(toneLabel)} (${brand.tonePassed}/${brand.toneTotal})</span>
+      <span class="competitor-metric muted">${brand.posts} posts</span>
+    </article>`;
+}
+
+function renderSocialFilters(reports) {
+  const social = socialReports(reports);
+  renderChipSection(
+    document.getElementById("social-brand-filters"),
+    "Brand",
+    SOCIAL_BRAND_ORDER.map((brand) => ({
+      id: brand,
+      label: BRAND_LABEL[brand],
+      count: social.filter((report) => brandOf(report.page) === brand).length
+    })).filter((item) => item.count),
+    "data-filter-social-brand",
+    filters.socialBrand
+  );
+
+  const platforms = countLabels(social.map((report) => platformOf(report.page)));
+  renderChipSection(
+    document.getElementById("social-platform-filters"),
+    "Platform",
+    platforms.slice(0, 8),
+    "data-filter-platform",
+    filters.platform
+  );
+
+  const topics = countLabels(social.flatMap((report) => splitTopics(report.page?.topic)));
+  renderChipSection(
+    document.getElementById("social-topic-filters"),
+    "Topic",
+    topics.slice(0, 8),
+    "data-filter-topic",
+    filters.topic
+  );
+
+  renderChipSection(
+    document.getElementById("social-tone-filters"),
+    "Tone",
+    [
+      { id: "pass", label: "Tone / language pass", count: social.filter((r) => isToneOk(r)).length },
+      { id: "flag", label: "Tone / language flag", count: social.filter((r) => !isToneOk(r)).length }
+    ].filter((item) => item.count),
+    "data-filter-tone",
+    filters.tone
+  );
+}
+
+function renderChipSection(node, title, items, attr, activeValue) {
+  if (!node) return;
+  if (!items.length) {
+    node.innerHTML = "";
+    return;
+  }
+  const chips = items.map((item) => {
+    const active = activeValue === item.id ? " is-active" : "";
+    const count = typeof item.count === "number" ? ` ${item.count}` : "";
+    return `<li>
+      <button type="button" class="stat-chip${active}" ${attr}="${escapeHtml(item.id)}">
+        <span>${escapeHtml(item.label)}</span>${count}
+      </button>
+    </li>`;
+  }).join("");
+  node.innerHTML = `<p>${escapeHtml(title)}</p><ul>${chips}</ul>`;
+}
+
+function renderSocialActiveFilters(allReports, visible) {
+  const node = document.getElementById("social-active-filters");
+  if (!node) return;
+  const parts = activeSocialFilterParts();
+  if (!parts.length) {
+    node.innerHTML = "";
+    return;
+  }
+  const total = socialReports(allReports).length;
+  node.innerHTML = `
+    <p class="active-filters-label">Active</p>
+    <span class="queue-filter">${escapeHtml(parts.join(" · "))} · ${visible.length} of ${total}
+      <button type="button" data-filter-clear>Clear</button>
+    </span>`;
+}
+
+function activeSocialFilterParts() {
+  const parts = [];
+  if (filters.socialBrand) parts.push(BRAND_LABEL[filters.socialBrand] || filters.socialBrand);
+  if (filters.platform) parts.push(filters.platform);
+  if (filters.topic) parts.push(filters.topic);
+  if (filters.tone === "pass") parts.push("Tone pass");
+  if (filters.tone === "flag") parts.push("Tone flag");
+  return parts;
+}
+
+function renderQueueTitle(allReports, visible) {
+  const title = document.getElementById("queue-title");
+  if (!title) return;
+  if (activeView === "brand") {
+    title.textContent = "Alfa Laval pages";
+    return;
+  }
+  title.textContent = `Social posts · ${visible.length}`;
 }
 
 function filterReports(reports) {
-  return reports.filter((report) => {
-    const competitor = isCompetitorBrand(report.page);
-    if (filters.brandScope === "competitors") {
-      if (!competitor) return false;
-    } else if (competitor) {
-      return false;
-    }
-    if (filters.speaker && speakerOf(report.page) !== filters.speaker) return false;
-    if (filters.country && (report.page.country || "Country not recorded") !== filters.country) {
-      return false;
-    }
-    if (filters.checkId) {
-      const check = (report.checks || []).find((item) => item.id === filters.checkId);
-      if (!check || check.applicable === false || !(check.flags || []).length) return false;
-    }
+  if (activeView === "brand") {
+    return reports.filter((report) => {
+      if (isCompetitorBrand(report.page)) return false;
+      if (filters.speaker && speakerOf(report.page) !== filters.speaker) return false;
+      if (filters.country && (report.page.country || "Country not recorded") !== filters.country) {
+        return false;
+      }
+      if (filters.verdict && report.verdict !== filters.verdict) return false;
+      if (filters.checkId) {
+        const check = (report.checks || []).find((item) => item.id === filters.checkId);
+        if (!check || check.applicable === false || !(check.flags || []).length) return false;
+      }
+      return true;
+    });
+  }
+
+  return socialReports(reports).filter((report) => {
+    if (filters.socialBrand && brandOf(report.page) !== filters.socialBrand) return false;
+    if (filters.platform && platformOf(report.page) !== filters.platform) return false;
+    if (filters.topic && !splitTopics(report.page?.topic).includes(filters.topic)) return false;
+    if (filters.tone === "pass" && !isToneOk(report)) return false;
+    if (filters.tone === "flag" && isToneOk(report)) return false;
     return true;
   });
+}
+
+function socialReports(reports) {
+  return reports.filter((report) => isCompareSocial(report.page));
+}
+
+function isCompareSocial(page) {
+  if (!page) return false;
+  if (isCompetitorBrand(page)) return true;
+  return speakerOf(page) === "social" && brandOf(page) === "alfa-laval";
+}
+
+function isToneOk(report) {
+  if (isCompetitorBrand(report.page)) return report.verdict === "tone-pass";
+  return report.verdict === "on-brand";
+}
+
+function isPassingVerdict(verdict) {
+  return verdict === "on-brand" || verdict === "tone-pass";
 }
 
 function sortBrandFirst(reports) {
@@ -406,7 +590,9 @@ function markSeen(id, dataSource) {
 
 function renderQueue(reports) {
   if (!reports.length) {
-    document.getElementById("queue").innerHTML = "<p>No pages match this brand filter.</p>";
+    document.getElementById("queue").innerHTML = activeView === "social"
+      ? "<p>No social posts match this filter.</p>"
+      : "<p>No pages match this brand filter.</p>";
     return;
   }
   const rows = reports.map((report) => {
@@ -417,12 +603,26 @@ function renderQueue(reports) {
     return `
       <div class="queue-row${selected}${fresh}" data-id="${escapeHtml(report.page.id)}">
         <span class="queue-title">${mark}${escapeHtml(report.page.title)}<span class="queue-where">${whereLineHtml(report.page)}</span></span>
-        <span class="queue-type">${escapeHtml(sourceLine(report.page))}</span>
-        <span class="pill pill-${report.verdict}">${VERDICT_LABEL[report.verdict]}</span>
+        <span class="queue-type">${brandBadge(report.page)}${escapeHtml(sourceLine(report.page))}</span>
+        <span class="pill pill-${report.verdict}">${escapeHtml(verdictLabel(report))}</span>
         <span class="queue-count">${flagCount(report.flags.length)}</span>
       </div>`;
   }).join("");
   document.getElementById("queue").innerHTML = rows;
+}
+
+function verdictLabel(report) {
+  if (isCompetitorBrand(report.page)) {
+    return report.verdict === "tone-flag" ? "Tone flag" : "Tone pass";
+  }
+  return VERDICT_LABEL[report.verdict] || report.verdict;
+}
+
+function brandBadge(page) {
+  const brand = brandOf(page);
+  const label = BRAND_LABEL[brand] || brand;
+  const kind = COMPETITOR_BRANDS.has(brand) ? "competitor" : "alfa";
+  return `<span class="brand-badge brand-badge-${kind}">${escapeHtml(label)}</span>`;
 }
 
 function renderCase(report, hub) {
@@ -430,6 +630,12 @@ function renderCase(report, hub) {
     document.getElementById("case").innerHTML = "<p>Select a collected page.</p>";
     return;
   }
+
+  if (isCompetitorBrand(report.page)) {
+    renderCompetitorCase(report);
+    return;
+  }
+
   const page = report.page;
   const product = report.products[0];
   const theirWords = product
@@ -445,10 +651,10 @@ function renderCase(report, hub) {
       <div>
         <p class="eyebrow">${escapeHtml(agent.label)} · ${escapeHtml(page.sourceType)}</p>
         <h2>${escapeHtml(page.title)}</h2>
-        <p class="case-meta">${whereLineHtml(page)}</p>
+        <p class="case-meta">${brandBadge(page)} ${whereLineHtml(page)}</p>
         <p class="case-meta">Product match: ${escapeHtml(productLine)}</p>
       </div>
-      <span class="pill pill-${report.verdict}">${VERDICT_LABEL[report.verdict]}</span>
+      <span class="pill pill-${report.verdict}">${escapeHtml(verdictLabel(report))}</span>
     </header>
     <p class="flag-total">${escapeHtml(flagCount(report.flags.length))}</p>
     <ul class="checks">
@@ -468,6 +674,94 @@ function renderCase(report, hub) {
         ${product ? `<a href="${escapeHtml(product.url)}" target="_blank" rel="noreferrer">Catalogue page for ${escapeHtml(product.name)}</a>` : ""}
       </section>
     </div>`;
+}
+
+function renderCompetitorCase(report) {
+  const page = report.page;
+  const engagement = page.engagement || {};
+  const topics = splitTopics(page.topic).join(" · ") || "No topic labels";
+  const language = (report.checks || []).find((check) => check.id === "language");
+  const toneChecks = language ? [language] : [];
+
+  document.getElementById("case").innerHTML = `
+    <header class="case-head">
+      <div>
+        <p class="eyebrow">Competitor tone · ${escapeHtml(page.sourceType || "Social")}</p>
+        <h2>${escapeHtml(page.title)}</h2>
+        <p class="case-meta">${brandBadge(page)} ${whereLineHtml(page)}</p>
+        <p class="case-meta">Platform: ${escapeHtml(platformOf(page))} · Topics: ${escapeHtml(topics)}</p>
+        <p class="case-meta">${Number(engagement.likes) || 0} likes · ${Number(engagement.comments) || 0} comments</p>
+      </div>
+      <span class="pill pill-${report.verdict}">${escapeHtml(verdictLabel(report))}</span>
+    </header>
+    <p class="flag-total">${escapeHtml(flagCount(report.flags.length))} · Tone only — not scored against the Alfa Brand Hub</p>
+    <ul class="checks">
+      ${renderChecks(toneChecks)}
+    </ul>
+    <div class="compare compare-single">
+      <section>
+        <h3>Post text</h3>
+        <p>${escapeHtml(page.text)}</p>
+        ${openLink(page)}
+      </section>
+    </div>`;
+}
+
+function kpi(label, value, note, accent) {
+  const tone = accent ? " kpi-accent" : "";
+  return `<article class="kpi${tone}"><p>${escapeHtml(label)}</p><strong>${escapeHtml(String(value))}</strong><span>${escapeHtml(note)}</span></article>`;
+}
+
+function speakerOf(page) {
+  if (page.channel === "social") return "social";
+  return page.speaker || "website";
+}
+
+function isCompetitorBrand(page) {
+  return COMPETITOR_BRANDS.has(String(page?.brand || "").toLowerCase());
+}
+
+function brandOf(page) {
+  const brand = String(page?.brand || "").toLowerCase();
+  if (COMPETITOR_BRANDS.has(brand)) return brand;
+  if (brand === "alfa-laval") return "alfa-laval";
+  return "alfa-laval";
+}
+
+function platformOf(page) {
+  const type = String(page?.sourceType || "").replace(/\s+post$/i, "").replace(/\s+video$/i, "").trim();
+  if (type) return type;
+  return page?.site || "Social";
+}
+
+function splitTopics(topic) {
+  if (!topic || typeof topic !== "string") return [];
+  return topic
+    .split(/[;/|]+/)
+    .map((part) => part.trim())
+    .filter(Boolean)
+    .map((part) => part.replace(/\s+/g, " "));
+}
+
+function countLabels(values) {
+  const counts = new Map();
+  for (const value of values) {
+    const key = String(value || "").trim();
+    if (!key) continue;
+    counts.set(key, (counts.get(key) || 0) + 1);
+  }
+  return [...counts.entries()]
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+    .map(([label, count]) => ({ id: label, label, count }));
+}
+
+function sourceLine(page) {
+  const speaker = speakerOf(page);
+  const label = SPEAKER_ROW[speaker] || "Website";
+  if (isCompetitorBrand(page)) return page.sourceType || "Social";
+  if (speaker === "social") return page.sourceType || label;
+  if (speaker === "website") return `${label} · ${page.sourceType}`;
+  return label;
 }
 
 function liveUrl(page) {

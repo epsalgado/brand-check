@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Brand Check — Product deck</title>
+  <style>
+    :root {
+      --night: #0b1128;
+      --ocean: #0068ff;
+      --ocean-deep: #004ab5;
+      --stone: #eeeeec;
+      --stone-50: #fafaf9;
+      --snow: #ffffff;
+      --night-500: #545869;
+      --cherry: #e91133;
+      --pumpkin: #bb5609;
+      --grass: #00802e;
+      --font: "Segoe UI", "Roboto", "Helvetica Neue", sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      height: 100%;
+      background: var(--night);
+      color: var(--snow);
+      font-family: var(--font);
+      overflow: hidden;
+    }
+
+    .deck {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: clamp(2rem, 6vw, 5rem) clamp(2rem, 8vw, 6rem);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+      background:
+        radial-gradient(ellipse 80% 60% at 100% 0%, rgba(0, 104, 255, 0.22), transparent 55%),
+        radial-gradient(ellipse 50% 40% at 0% 100%, rgba(0, 74, 181, 0.18), transparent 50%),
+        var(--night);
+    }
+
+    .slide.is-active {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .slide--hero {
+      background:
+        linear-gradient(135deg, rgba(0, 104, 255, 0.28) 0%, transparent 42%),
+        linear-gradient(180deg, var(--night) 0%, #060a18 100%);
+    }
+
+    .slide--paper {
+      background:
+        linear-gradient(180deg, var(--stone-50) 0%, var(--stone) 100%);
+      color: var(--night);
+    }
+
+    .slide--paper .kicker { color: var(--ocean-deep); }
+    .slide--paper .support { color: var(--night-500); }
+    .slide--paper .bullets li::marker { color: var(--ocean); }
+
+    .brand {
+      font-size: clamp(3rem, 9vw, 6.5rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 0.95;
+      margin-bottom: 1.25rem;
+    }
+
+    .brand span {
+      color: var(--ocean);
+    }
+
+    .kicker {
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ocean);
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      font-size: clamp(1.85rem, 4.2vw, 3.1rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      max-width: 18ch;
+      margin-bottom: 0.85rem;
+    }
+
+    .support {
+      font-size: clamp(1.05rem, 1.8vw, 1.35rem);
+      line-height: 1.45;
+      color: rgba(255, 255, 255, 0.78);
+      max-width: 42ch;
+      margin-bottom: 1.75rem;
+    }
+
+    .hero-support {
+      font-size: clamp(1.15rem, 2.2vw, 1.55rem);
+      max-width: 28ch;
+      color: rgba(255, 255, 255, 0.88);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-meta {
+      font-size: 0.95rem;
+      color: rgba(255, 255, 255, 0.55);
+      max-width: 36ch;
+      line-height: 1.5;
+    }
+
+    .bullets {
+      list-style: disc;
+      padding-left: 1.25rem;
+      max-width: 48ch;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    .bullets li {
+      font-size: clamp(1rem, 1.6vw, 1.2rem);
+      line-height: 1.4;
+      color: inherit;
+    }
+
+    .bullets li::marker { color: var(--ocean); }
+
+    .examples {
+      margin-top: 1.5rem;
+      max-width: 48ch;
+      border-left: 3px solid var(--ocean);
+      padding-left: 1rem;
+    }
+
+    .examples p {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ocean);
+      margin-bottom: 0.55rem;
+    }
+
+    .examples ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .examples li {
+      font-size: clamp(0.9rem, 1.3vw, 1.05rem);
+      line-height: 1.35;
+      opacity: 0.9;
+    }
+
+    .ask {
+      margin-top: 1.75rem;
+      font-size: clamp(1.05rem, 1.7vw, 1.25rem);
+      font-weight: 600;
+      color: var(--ocean);
+      max-width: 36ch;
+      line-height: 1.4;
+    }
+
+    .chrome {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 1.5rem;
+      pointer-events: none;
+      background: linear-gradient(transparent, rgba(6, 10, 24, 0.75));
+    }
+
+    .chrome button {
+      pointer-events: auto;
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(11, 17, 40, 0.7);
+      color: var(--snow);
+      font: inherit;
+      font-size: 0.85rem;
+      padding: 0.45rem 0.9rem;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .chrome button:hover,
+    .chrome button:focus-visible {
+      border-color: var(--ocean);
+      background: rgba(0, 104, 255, 0.25);
+      outline: none;
+    }
+
+    .chrome button:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+
+    .counter {
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      color: rgba(255, 255, 255, 0.65);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hint {
+      position: fixed;
+      top: 1rem;
+      right: 1.25rem;
+      z-index: 20;
+      font-size: 0.75rem;
+      color: rgba(255, 255, 255, 0.4);
+      letter-spacing: 0.04em;
+    }
+
+    @media print {
+      html, body { overflow: visible; height: auto; background: #fff; }
+      .deck { height: auto; }
+      .slide {
+        position: relative;
+        opacity: 1 !important;
+        visibility: visible !important;
+        page-break-after: always;
+        min-height: 100vh;
+        break-after: page;
+      }
+      .chrome, .hint { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <p class="hint">← → · Space · click</p>
+
+  <div class="deck" id="deck" role="region" aria-label="Brand Check product deck">
+
+    <section class="slide slide--hero is-active" data-slide="1" aria-label="Slide 1">
+      <p class="kicker">Round Two · Product</p>
+      <p class="brand">Brand <span>Check</span></p>
+      <p class="hero-support">One screen to keep Alfa Laval on brand wherever it appears.</p>
+      <p class="hero-meta">Own site. Distributors. Partners. Social. One truth from the Brand Hub.</p>
+    </section>
+
+    <section class="slide" data-slide="2" aria-label="Slide 2">
+      <p class="kicker">The issue</p>
+      <h1>The brand is everywhere. Control is not.</h1>
+      <p class="support">Alfa Laval shows up far beyond alfalaval.com — and each place can drift on its own.</p>
+      <ul class="bullets">
+        <li>Distributors and partners publish product pages with their own copy and marks</li>
+        <li>Third-party sites and spare-parts listings reuse the name and claims</li>
+        <li>Social and forums talk about the brand in their own voice</li>
+        <li>There is no single view of what is on brand versus drifting</li>
+      </ul>
+    </section>
+
+    <section class="slide" data-slide="3" aria-label="Slide 3">
+      <p class="kicker">Why it matters</p>
+      <h1>Drift has a cost</h1>
+      <p class="support">Wrong claims, marks, and tone create risk before anyone on the brand team sees them.</p>
+      <ul class="bullets">
+        <li>Unapproved performance claims invite legal and commercial challenge</li>
+        <li>Stretched, recolored, or old logos weaken a global mark</li>
+        <li>Hype language (“cheapest,” “game-changer”) undercuts a concrete industrial voice</li>
+        <li>Guardians find out late — after customers, partners, or competitors already saw it</li>
+      </ul>
+    </section>
+
+    <section class="slide slide--paper" data-slide="4" aria-label="Slide 4">
+      <p class="kicker">Today’s pain</p>
+      <h1>Manual brand policing does not scale</h1>
+      <p class="support">Brand guardians still hunt pages market by market against a PDF brand book.</p>
+      <ul class="bullets">
+        <li>Search, open, compare, chase — one reseller at a time</li>
+        <li>No shared verdict everyone can trust</li>
+        <li>No score by country or by source</li>
+        <li>Alerts are ad hoc: email threads and memory</li>
+      </ul>
+    </section>
+
+    <section class="slide" data-slide="5" aria-label="Slide 5">
+      <p class="kicker">The product</p>
+      <h1>Collect. Compare. Flag. Act.</h1>
+      <p class="support">Brand Check brings every collected page against the Brand Hub and raises one flag per problem.</p>
+      <ul class="bullets">
+        <li>Collect pages and posts that mention Alfa Laval</li>
+        <li>Brand Agent returns On brand, Review, or Mismatch — with a reason for each flag</li>
+        <li>Open the case: numbered flags match the count on the row</li>
+        <li>Score the share that passed; alert the right people when something needs attention</li>
+      </ul>
+    </section>
+
+    <section class="slide" data-slide="6" aria-label="Slide 6">
+      <p class="kicker">What we check</p>
+      <h1>Four checks. One source of truth.</h1>
+      <p class="support">Every judgment is against the Brand Hub — claims, logo, color, and language.</p>
+      <ul class="bullets">
+        <li>Claims — numbers and phrases pass only when the Hub already says them (e.g. “60 bar”)</li>
+        <li>Logo — stretched, old, or wrong field blue fail when the Alfa mark appears</li>
+        <li>Color — brand fills on Alfa Laval’s own pages; reseller chrome is not a miss</li>
+        <li>Language — off-voice words become Review, not a broken fact</li>
+      </ul>
+      <div class="examples">
+        <p>Examples</p>
+        <ul>
+          <li>Distributor logo on wrong blue (#11387F vs Hub navy #0B1128)</li>
+          <li>Unsupported product pressure claim on a reseller page</li>
+          <li>Social post: “Alfa Laval is a game-changer” → Review</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="slide" data-slide="7" aria-label="Slide 7">
+      <p class="kicker">What changes</p>
+      <h1>Govern from one screen</h1>
+      <p class="support">Brand Check turns scattered pages into a scored queue your team can work.</p>
+      <ul class="bullets">
+        <li>On-brand % in total, by country, and by source</li>
+        <li>Mismatch and Review queue with numbered flags and case detail</li>
+        <li>Alerts to email, Teams, Slack, and more — when a new problem appears</li>
+        <li>Competitor social as context (tone and engagement), not noise</li>
+      </ul>
+      <p class="ask">Keep Alfa Laval on brand wherever it appears — from one place.</p>
+    </section>
+  </div>
+
+  <nav class="chrome" aria-label="Slide controls">
+    <button type="button" id="prev" aria-label="Previous slide">← Prev</button>
+    <span class="counter" id="counter" aria-live="polite">1 / 7</span>
+    <button type="button" id="next" aria-label="Next slide">Next →</button>
+  </nav>
+
+  <script>
+    (function () {
+      const slides = Array.from(document.querySelectorAll(".slide"));
+      const counter = document.getElementById("counter");
+      const prevBtn = document.getElementById("prev");
+      const nextBtn = document.getElementById("next");
+      let index = 0;
+
+      function show(i) {
+        index = Math.max(0, Math.min(slides.length - 1, i));
+        slides.forEach((slide, n) => {
+          slide.classList.toggle("is-active", n === index);
+        });
+        counter.textContent = index + 1 + " / " + slides.length;
+        prevBtn.disabled = index === 0;
+        nextBtn.disabled = index === slides.length - 1;
+      }
+
+      function next() { show(index + 1); }
+      function prev() { show(index - 1); }
+
+      prevBtn.addEventListener("click", (e) => { e.stopPropagation(); prev(); });
+      nextBtn.addEventListener("click", (e) => { e.stopPropagation(); next(); });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight" || e.key === " " || e.key === "PageDown") {
+          e.preventDefault();
+          next();
+        } else if (e.key === "ArrowLeft" || e.key === "PageUp") {
+          e.preventDefault();
+          prev();
+        } else if (e.key === "Home") {
+          e.preventDefault();
+          show(0);
+        } else if (e.key === "End") {
+          e.preventDefault();
+          show(slides.length - 1);
+        }
+      });
+
+      document.getElementById("deck").addEventListener("click", (e) => {
+        if (e.target.closest("button")) return;
+        const mid = window.innerWidth / 2;
+        if (e.clientX < mid) prev();
+        else next();
+      });
+
+      show(0);
+    })();
+  </script>
+</body>
+</html>

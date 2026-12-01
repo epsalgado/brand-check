@@ -35,32 +35,32 @@ The design system is the look of the screen only. Tokens come from `data/al.json
 
 ```json
 {
-  "id": "distributor-compabloc",
-  "origin": "seeded",
+  "id": "element-lkh",
+  "origin": "live",
   "channel": "website",
   "sourceType": "Distributor page",
   "speaker": "distributor",
-  "country": "United States",
-  "site": "northlineprocess.com",
-  "title": "Northline Process — Compabloc offer",
-  "url": "https://example.com/northline-compabloc",
+  "country": "India",
+  "site": "elementenc.com",
+  "title": "Element Engineers — LKH pumps",
+  "url": "https://elementenc.com/alfa-laval-centrifugal-pumps/",
   "text": "The words on the page",
-  "colors": ["#E87722"],
-  "logo": { "present": true, "stretched": true, "color": "#E87722", "lockup": "recolored" }
+  "colors": ["#FFFFFF"],
+  "logo": { "present": true, "stretched": false, "color": "#FFFFFF", "lockup": "official-wordmark" }
 }
 ```
 
-`origin` is `live` (copied on 18 Nov 2026) or `seeded` (written so the result is obvious). `lockup` is `official-wordmark`, `recolored`, `old-wordmark`, or `missing`. `logo.ground` is the measured blue behind the logo. `logo.image` is a file under `assets/` shown beside the Brand Hub logo when that check fails.
+`origin` is `live` (copied from a real page). Do not keep `example.com` or other mock URLs in `data/`. `lockup` is `official-wordmark`, `recolored`, `old-wordmark`, or `missing`. `logo.ground` is the measured blue behind the logo. `logo.image` is a file under `assets/` shown beside the Brand Hub logo when that check fails.
 
 A collected row stays marked **New** until Kim clicks it. The mark is shaded, bold, and labeled. This browser remembers the click. A page added later shows **New** again. Opening the case on load does not clear it. Urgent and In progress are not on the screen until Kim asks for them.
 
 `speaker` is the source group on the screen, under **On brand by source**. It is not a person talking. Use only `alfa-laval`, `distributor`, `partner`, `website`, or `social`. A partner is a company that works with Alfa Laval and is not their own site and not a distributor. Partners are still checked. Do not mark one on brand because of the relationship.
 
-Add a page by appending to `data/sources.json`. Set `speaker`. The analyzer and the dashboard do not need a code change. For Round Two, Reddit search is the approved social feed: run `npm run collect:reddit` to write `data/reddit-live.json`, then Scan. The LinkedIn rows in `sources.json` stay as `seeded` examples. Social posts are judged for language, and for claims only when a Brand Hub product is named; logo and colour are not checked on social.
+Add a page by appending to `data/sources.json` with a real `https` URL. Set `speaker`. The analyzer and the dashboard do not need a code change. For Round Two, Reddit search is the approved social feed: run `npm run collect:reddit` to write `data/reddit-live.json`, then Scan. Social posts are judged for language, and for claims only when a Brand Hub product is named; logo and colour are not checked on social.
 
 Competitor social: run `npm run import:competitors` (Danfoss + GEA workbooks under `data/`), then Scan. Main KPIs and the queue stay Alfa Laval; the Competitor social strip compares posts, likes/comments, topics, and tone pass rate.
 
-`url` is what Kim clicks. A real `https` address becomes a link on the row and in the open case. `example.com` is a written sample and is not linked.
+`url` is what Kim clicks. Only real `https` addresses belong in the data files.
 
 The bell at the top right is where Kim sets alerts. He adds a person, then that person's email, Teams, Slack, Discord, Google Chat, or another webhook. The same person can have all of them. He then adds the next person, so several people can each receive the same kinds of alert. Chat tools take the webhook address that tool gives you, not a username. Every address has its own timing: immediately, hourly, daily, or weekly, and an optional reminder if the page is still unopened. The addresses stay in this browser under `brand-check-alerts`. The screen does not send them.
 
@@ -98,7 +98,7 @@ The screen already has a slot for each approval:
 | Design system is only the look | `src/app/dashboard.css` | Already the look. It is not a check. |
 | Score is the share that passed, in total and per country | `src/Backend/Services/ScoringService.js` | Passed of total on the blue tile, and the same split on each country chip. Review does not pass. |
 | On brand by source | `speaker` on each row in `data/sources.json` | Alfa Laval site, Distributors, Partners, Other websites, Social. The strip shows passed of total for each. |
-| Social only from an approved feed | `npm run collect:reddit` → `data/reddit-live.json` | Reddit search is the Round Two approved feed. Live rows show on the Social card. LinkedIn rows stay seeded examples. |
+| Social only from an approved feed | `npm run collect:reddit` → `data/reddit-live.json` | Reddit search is the Round Two approved feed. Live rows show on the Social card. |
 | Genie answers from the tables | `askGenie()` in `GenieQueryService.js` + Terraform `databricks_genie_agent` | Live when `DATABRICKS_GENIE_SPACE_ID` is set (terraform output `genie_agent_id`). Otherwise keyword stand-in over this run + `data/downloads.json`. |
 
 ## After you pull this into Databricks
