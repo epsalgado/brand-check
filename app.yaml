@@ -14,9 +14,9 @@ env:
     value: "cd6a84402b391d2d"
   - name: DATABRICKS_WORKSPACE_ID
     value: "7474658283989058"
-  # Set after: cd infra/terraform && terraform output -raw genie_agent_id
+  # Manual Genie room on Diggibyte (Terraform create API unavailable).
   - name: DATABRICKS_GENIE_SPACE_ID
-    value: ""
+    value: "01f1ed77845c12bbbf7bb729740238fd"
 health_check:
   path: /
   timeout_seconds: 300

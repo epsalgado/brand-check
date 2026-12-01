@@ -13,7 +13,8 @@ Layer rules live in `rules/backend-architecture.mdc` and `rules/frontend-archite
 | Step | File | What it does |
 | --- | --- | --- |
 | Brand Hub | `src/Backend/Services/BrandHubService.js` | The correct Alfa Laval version. Today this is a stand-in: pretend brand book + public product catalogue. When their hub connects, only this service changes. |
-| Brand book | `data/brand-book.json` + `BrandBookRepository.js` | Pretend guidelines: palette, logo, voice, claim phrases. The Brand Agent and the Brand Hub panel both read this. Not an official handoff. |
+| Brand book | `data/brand-book.json` + `BrandBookRepository.js` + `al.json` | Voice and claims in brand-book.json; palette from the Digital Design System (`data/al.json`). The Brand Agent and the Brand Hub panel both read the merged book. |
+| Design system | `data/al.json` → `npm run tokens:al` → `src/app/al-tokens.css` | Real Alfa Laval UI tokens (color, radius, space, stroke, font). Drives the screen look only. |
 | Catalogue | `src/Backend/Domain/CatalogueMatching.js` + `ProductCatalogueRepository.js` | Loads `data/products.json` (375 product pages) and finds which product names appear in a text. |
 | Collect | `src/Backend/Repositories/PageRepository.js` | Loads `data/sources.json`, plus `data/reddit-live.json` when present. Each record is one found page: speaker, channel, country, site, text, colors, logo facts. |
 | Reddit | `npm run collect:reddit` → `scripts/collect-reddit.mjs` | One-shot collect for `"Alfa Laval"`. Tries public Reddit search.json, then Pullpush archive if blocked. Writes `data/reddit-live.json`. No API keys. |
@@ -25,9 +26,9 @@ Layer rules live in `rules/backend-architecture.mdc` and `rules/frontend-archite
 | Notify | `src/Frontend/Features/Alerts/` | The bell. Kim adds people and their addresses. The header of that file is the Databricks send. |
 | Genie | `src/Backend/Services/GenieQueryService.js` + `src/Frontend/Features/Genie/` | Server answers; the panel only draws `{ text, columns, rows, note }`. |
 
-The design system is the look of the screen only (`src/app/dashboard.css`). It is not one of the checks.
+The design system is the look of the screen only. Tokens come from `data/al.json` (Alfa Laval Digital Design System) into `src/app/al-tokens.css` (`npm run tokens:al`), then `src/app/dashboard.css` consumes the aliases. It is not one of the checks.
 
-`src/app/page.js` is the shell. Styles are the Alfa Laval visual system from the public site: navy `#0B1128`, blue `#0068FF`, warm gray `#F5F3F2`, Roboto. The Brand Hub card opens the pretend brand book from `data/brand-book.json`.
+`src/app/page.js` is the shell. Styles follow `al.json`: night `#0B1128`, ocean `#0068FF`, stone paper `#EEEEEC`, semantic success/warning/critical for verdicts, Roboto as the public fallback for the proprietary Alfa Laval face. The Brand Hub card opens the brand book (voice/claims from `data/brand-book.json`, palette from `data/al.json`).
 
 ## A collected page
 

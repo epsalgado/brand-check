@@ -1,3 +1,4 @@
+import "./al-tokens.css";
 import "./dashboard.css";
 
 export const metadata = {

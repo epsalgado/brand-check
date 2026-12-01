@@ -1,0 +1,1987 @@
+{
+  "fetchedAt": "2026-11-26",
+  "source": "alfa_laval_social_media_last_3_months_enriched.xlsx",
+  "note": "Live social posts imported from the enriched xlsx handoff. Re-run npm run import:social after replacing the workbook. Social rows are judged for language, and for claims only when a Brand Hub product is named.",
+  "pages": [
+    {
+      "id": "social-xlsx-1",
+      "origin": "live",
+      "channel": "social",
+      "sourceType": "LinkedIn post",
+      "speaker": "social",
+      "country": "Worldwide",
+      "site": "linkedin.com",
+      "title": "Alfa Laval Q3 2026 results",
+      "url": "https://www.linkedin.com/posts/alfa-laval_alfa-laval-q3-2026-results-activity-7520741077595688960-wS8q",
+      "fetchedAt": "2026-10-27",
+      "text": "Alfa Laval Q3 2026 results\n\nQ3 earnings report; strong demand and record-high order intake.",
+      "colors": [],
+      "logo": {
+        "present": false,
+        "stretched": false,
+        "color": "",
+        "lockup": "missing"
+      }
+    },
+    {
+      "id": "social-xlsx-2",
+      "origin": "live",
+      "channel": "social",
+      "sourceType": "Facebook post",
+      "speaker": "social",
+      "country": "Worldwide",
+      "site": "facebook.com",
+      "title": "Alfa Laval Q3 2026 results",
+      "url": "https://www.facebook.com/AlfaLavalAB/videos/alfa-laval-q3-2026-results/1468513901805610",
+      "fetchedAt": "2026-10-27",
+      "text": "Alfa Laval Q3 2026 results\n\nQ3 earnings report; CEO comments on strong demand and record-high order intake.",
+      "colors": [],
+      "logo": {
+        "present": false,
+        "stretched": false,
+        "color": "",
+        "lockup": "missing"
+      }
+    },
+    {
+      "id": "social-xlsx-3",
+      "origin": "live",
+      "channel": "social",
+      "sourceType": "Instagram post",
+      "speaker": "social",
+      "country": "Worldwide",
+      "site": "instagram.com",
+      "title": "Alfa Laval to acquire e-navigation platform NAVTOR",
+      "url": "https://www.instagram.com/p/DfZKGySCC-F",
+      "fetchedAt": "2026-11-06",
+      "text": "Alfa Laval to acquire e-navigation platform NAVTOR\n\nAcquisition agreement to strengthen maritime digital offering and e-navigation capabilities.",
+      "colors": [],
+      "logo": {
+        "present": false,
+        "stretched": false,
+        "color": "",
+        "lockup": "missing"
+      }
+    },
+    {
+      "id": "social-xlsx-4",
+      "origin": "live",
+      "channel": "social",
+      "sourceType": "Instagram post",
+      "speaker": "social",
+      "country": "Worldwide",
+      "site": "instagram.com",
+      "title": "A glimpse of the future at CIIE",
+      "url": "https://www.instagram.com/reel/DfrQ7abhY6v",
+      "fetchedAt": "2026-11-13",
+      "text": "A glimpse of the future at CIIE\n\nCIIE participation; China growth, robotics, automation and sustainable growth.",
+      "colors": [],
+      "logo": {
+        "present": false,
+        "stretched": false,
+        "color": "",
+        "lockup": "missing"
+      }
+    },
+    {
+      "id": "social-xlsx-5",
+      "origin": "live",
+      "channel": "social",
+      "sourceType": "Facebook post",
+      "speaker": "social",
+      "country": "Worldwide",
+      "site": "facebook.com",
+      "title": "Alfa Laval at CIIE",
+      "url": "https://www.facebook.com/AlfaLavalAB/videos/alfa-laval-at-ciie/3398576180338183",
+      "fetchedAt": "2026-11-13",
+      "text": "Alfa Laval at CIIE\n\nMore than 40 years growing with China; sixth CIIE participation.",
+      "colors": [],
+      "logo": {
+        "present": false,
+        "stretched": false,
+        "color": "",
+        "lockup": "missing"
+      }
+    },
+    {
+      "id": "social-xlsx-6",
+      "origin": "live",
+      "channel": "social",
+      "sourceType": "Instagram post",
+      "speaker": "social",
+      "country": "Worldwide",
+      "site": "instagram.com",
+      "title": "Turning climate ambition into delivery",
+      "url": "https://www.instagram.com/reel/Df1lzT3BO8D",
+      "fetchedAt": "2026-11-17",
+      "text": "Turning climate ambition into delivery\n\nCOP31; energy efficiency, electrification and measurable climate outcomes.",
+      "colors": [],
+      "logo": {
+        "present": false,
+        "stretched": false,
+        "color": "",
+        "lockup": "missing"
+      }
+    },
+    {
+      "id": "social-xlsx-7",
+      "origin": "live",
+      "channel": "social",
+      "sourceType": "Instagram post",
+      "speaker": "social",
+      "country": "Worldwide",
+      "site": "instagram.com",
+      "title": "Dairy agitator boosts energy efficiency",
+      "url": "https://www.instagram.com/p/DetYKwniMi4",
+      "fetchedAt": "2026-10-20",
+      "text": "Dairy agitator boosts energy efficiency\n\nSide-mounted agitator trial reduced energy use by more than 75%; payback 2.8 years.",
+      "colors": [],
+      "logo": {
+        "present": false,
+        "stretched": false,
+        "color": "",
+        "lockup": "missing"
+      }
+    },
+    {
+      "id": "social-xlsx-8",
+      "origin": "live",
+      "channel": "social",
+      "sourceType": "Instagram post",
+      "speaker": "social",
+      "country": "Worldwide",
+      "site": "instagram.com",
+      "title": "Full integration of Desmet",
+      "url": "https://www.instagram.com/p/DeGmDIHCDr7",
+      "fetchedAt": "2026-10-05",
+      "text": "Full integration of Desmet\n\nIntegration of Desmet for oils, fats and biofuel process engineering.",
+      "colors": [],
+      "logo": {
+        "present": false,
+        "stretched": false,
+        "color": "",
+        "lockup": "missing"
+      }
+    },
+    {
+      "id": "social-xlsx-9",
+      "origin": "live",
+      "channel": "social",
+      "sourceType": "Instagram post",
+      "speaker": "social",
+      "country": "Worldwide",
+      "site": "instagram.com",
+      "title": "Where engineering minds meet, breakthroughs happen",
+      "url": "https://www.instagram.com/reel/DdVmCNwlKoa",
+      "fetchedAt": "2026-09-16",
+      "text": "Where engineering minds meet, breakthroughs happen\n\nFood Lab R&D trials, centrifuge expertise and next-generation foods.",
+      "colors": [],
+      "logo": {
+        "present": false,
+        "stretched": false,
+        "color": "",
+        "lockup": "missing"
+      }
+    },
+    {
+      "id": "social-xlsx-10",
+      "origin": "live",
+      "channel": "social",
+      "sourceType": "Facebook post",
+      "speaker": "social",
+      "country": "Worldwide",
+      "site": "facebook.com",
+      "title": "Dairy processing with Alfa Laval",
+      "url": "https://www.facebook.com/AlfaLavalAB/videos/dairy-processing-with-alfa-laval/1677633640460512",
+      "fetchedAt": "2026-09-30",
+      "text": "Dairy processing with Alfa Laval\n\nTechnologies reduce energy, water, chemicals and emissions in dairy processing.",
+      "colors": [],
+      "logo": {
+        "present": false,
+        "stretched": false,
+        "color": "",
+        "lockup": "missing"
+      }
+    },
+    {
+      "id": "social-xlsx-11",
+      "origin": "live",
+      "channel": "social",
+      "sourceType": "Facebook post",
+      "speaker": "social",
+      "country": "Worldwide",
+      "site": "facebook.com",
+      "title": "Recognizing suppliers going the extra mile",
+      "url": "https://www.facebook.com/AlfaLavalAB/posts/recognizing-the-suppliers-going-the-extra-mileeach-year-around-6000-suppliers-pr/1518956566926387",
+      "fetchedAt": "2026-10-07",
+      "text": "Recognizing suppliers going the extra mile\n\nSupplier of the Year recognition for seven suppliers.",
+      "colors": [],
+      "logo": {
+        "present": false,
+        "stretched": false,
+        "color": "",
+        "lockup": "missing"
+      }
+    },
+    {
+      "id": "social-xlsx-12",
+      "origin": "live",
+      "channel": "social",
+      "sourceType": "Facebook post",
+      "speaker": "social",
+      "country": "Worldwide",
+      "site": "facebook.com",
+      "title": "Meet the team that talks machines",
+      "url": "https://www.facebook.com/AlfaLavalAB/videos/meet-the-team-that-talks-machines/1831755478243276",
+      "fetchedAt": "2026-10-23",
+      "text": "Meet the team that talks machines\n\nSales team video about gasketed plate heat exchangers.",
+      "colors": [],
+      "logo": {
+        "present": false,
+        "stretched": false,
+        "color": "",
+        "lockup": "missing"
+      }
+    },
+    {
+      "id": "social-xlsx-13",
+      "origin": "live",
+      "channel": "social",
+      "sourceType": "Facebook post",
+      "speaker": "social",
+      "country": "Worldwide",
+      "site": "facebook.com",
+      "title": "Meet the people behind mighty machines",
+      "url": "https://www.facebook.com/AlfaLavalAB/videos/meet-the-people-behind-mighty-machines/1604234378106430",
+      "fetchedAt": "2026-10-23",
+      "text": "Meet the people behind mighty machines\n\nPeople-focused engineering video.",
+      "colors": [],
+      "logo": {
+        "present": false,
+        "stretched": false,
+        "color": "",
+        "lockup": "missing"
+      }
+    },
+    {
+      "id": "social-xlsx-14",
+      "origin": "live",
+      "channel": "social",
+      "sourceType": "Instagram post",
+      "speaker": "social",
+      "country": "Worldwide",
+      "site": "instagram.com",
+      "title": "CB450 high-capacity copper-brazed heat exchanger",
+      "url": "https://www.instagram.com/p/DgH_WlDF9yp",
+      "fetchedAt": "2026-11-24",
+      "text": "CB450 high-capacity copper-brazed heat exchanger\n\nCB450 offers liquid-to-liquid cooling capacity up to 2.5 MW.",
+      "colors": [],
+      "logo": {
+        "present": false,
+        "stretched": false,
+        "color": "",
+        "lockup": "missing"
+      }
+    },
+    {
+      "id": "social-xlsx-15",
+      "origin": "live",
+      "channel": "social",
+      "sourceType": "LinkedIn post",
+      "speaker": "social",
+      "country": "Worldwide",
+      "site": "linkedin.com",
+      "title": "Meet our fuel experts at SMM 2026",
+      "url": "https://www.linkedin.com/posts/alfa-laval_meet-our-fuel-experts-at-smm-2026-activity-7489961055650197504-LP-x",
+      "fetchedAt": "2026-09-01",
+      "text": "Meet our fuel experts at SMM 2026\n\nFuel solutions, decarbonization, energy efficiency and digital tools.",
+      "colors": [],
+      "logo": {
+        "present": false,
+        "stretched": false,
+        "color": "",
+        "lockup": "missing"
+      }
+    },
+    {
+      "id": "social-xlsx-16",
+      "origin": "live",
+      "channel": "social",
+      "sourceType": "LinkedIn post",
+      "speaker": "social",
+      "country": "Worldwide",
+      "site": "linkedin.com",
+      "title": "New York Climate Week 2026: Challenge Accepted",
+      "url": "https://www.linkedin.com/posts/alfa-laval_climateweeknyc-challengeaccepted-alfalaval-activity-7506049335994933248-upej",
+      "fetchedAt": "2026-09-21",
+      "text": "New York Climate Week 2026: Challenge Accepted\n\nEnergy efficiency, electrification, biosolutions and digital infrastructure.",
+      "colors": [],
+      "logo": {
+        "present": false,
+        "stretched": false,
+        "color": "",
+        "lockup": "missing"
+      }
+    },
+    {
+      "id": "social-xlsx-17",
+      "origin": "live",
+      "channel": "social",
+      "sourceType": "LinkedIn post",
+      "speaker": "social",
+      "country": "Worldwide",
+      "site": "linkedin.com",
+      "title": "New York Climate Week 2026",
+      "url": "https://www.linkedin.com/posts/alfa-laval_new-york-climate-week-2026-activity-7509235266856062976-KIRh",
+      "fetchedAt": "2026-09-21",
+      "text": "New York Climate Week 2026\n\nClimate action event participation.",
+      "colors": [],
+      "logo": {
+        "present": false,
+        "stretched": false,
+        "color": "",
+        "lockup": "missing"
+      }
+    },
+    {
+      "id": "social-xlsx-18",
+      "origin": "live",
+      "channel": "social",
+      "sourceType": "YouTube video",
+      "speaker": "social",
+      "country": "Worldwide",
+      "site": "youtube.com",
+      "title": "Alfa Laval Fresh Water Generator",
+      "url": "https://www.youtube.com/watch?v=zyXtjNpXPVE",
+      "fetchedAt": "2026-09-06",
+      "text": "Alfa Laval Fresh Water Generator\n\nUses engine cooling-system heat and vacuum evaporation to make freshwater at sea.",
+      "colors": [],
+      "logo": {
+        "present": false,
+        "stretched": false,
+        "color": "",
+        "lockup": "missing"
+      }
+    },
+    {
+      "id": "social-xlsx-19",
+      "origin": "live",
+      "channel": "social",
+      "sourceType": "YouTube video",
+      "speaker": "social",
+      "country": "Worldwide",
+      "site": "youtube.com",
+      "title": "Alfa Laval AC brazed plate heat exchanger",
+      "url": "https://www.youtube.com/watch?v=-j7CBjx8Aug",
+      "fetchedAt": "2026-11-21",
+      "text": "Alfa Laval AC brazed plate heat exchanger\n\nRefrigeration and two-phase applications; asymmetric channels optimize heat transfer.",
+      "colors": [],
+      "logo": {
+        "present": false,
+        "stretched": false,
+        "color": "",
+        "lockup": "missing"
+      }
+    },
+    {
+      "id": "social-xlsx-20",
+      "origin": "live",
+      "channel": "social",
+      "sourceType": "YouTube video",
+      "speaker": "social",
+      "country": "Worldwide",
+      "site": "youtube.com",
+      "title": "OmegaPort noncircular inlet and outlet",
+      "url": "https://www.youtube.com/watch?v=kOtHYtJzD-Y",
+      "fetchedAt": "2026-09-01",
+      "text": "OmegaPort noncircular inlet and outlet\n\nNoncircular ports increase heat-transfer area and can reduce plates and pressure drop.",
+      "colors": [],
+      "logo": {
+        "present": false,
+        "stretched": false,
+        "color": "",
+        "lockup": "missing"
+      }
+    },
+    {
+      "id": "social-xlsx-21",
+      "origin": "live",
+      "channel": "social",
+      "sourceType": "X post",
+      "speaker": "social",
+      "country": "Worldwide",
+      "site": "x.com",
+      "title": "Waste heat recovery boiler for cruise vessels",
+      "url": "https://x.com/container_news/status/2096478518783758541",
+      "fetchedAt": "2026-09-05",
+      "text": "Waste heat recovery boiler for cruise vessels\n\nThird-party mention of a waste heat recovery boiler for cruise vessels.",
+      "colors": [],
+      "logo": {
+        "present": false,
+        "stretched": false,
+        "color": "",
+        "lockup": "missing"
+      }
+    },
+    {
+      "id": "social-xlsx-22",
+      "origin": "live",
+      "channel": "social",
+      "sourceType": "X post",
+      "speaker": "social",
+      "country": "Worldwide",
+      "site": "x.com",
+      "title": "PureBallast 3 Ultra Skid",
+      "url": "https://x.com/ShipNews/status/2095538001350705154",
+      "fetchedAt": "2026-09-01",
+      "text": "PureBallast 3 Ultra Skid\n\nThird-party mention of skid-mounted ballast water system unveiled at SMM 2026.",
+      "colors": [],
+      "logo": {
+        "present": false,
+        "stretched": false,
+        "color": "",
+        "lockup": "missing"
+      }
+    },
+    {
+      "id": "social-xlsx-23",
+      "origin": "live",
+      "channel": "social",
+      "sourceType": "X post",
+      "speaker": "social",
+      "country": "Worldwide",
+      "site": "x.com",
+      "title": "Alfa Laval and AquaGreen at WEFTEC",
+      "url": "https://x.com/europawire/status/2093281289894052091",
+      "fetchedAt": "2026-09-01",
+      "text": "Alfa Laval and AquaGreen at WEFTEC\n\nThird-party mention of circular wastewater management collaboration.",
+      "colors": [],
+      "logo": {
+        "present": false,
+        "stretched": false,
+        "color": "",
+        "lockup": "missing"
+      }
+    },
+    {
+      "id": "social-xlsx-24",
+      "origin": "live",
+      "channel": "social",
+      "sourceType": "X post",
+      "speaker": "social",
+      "country": "Worldwide",
+      "site": "x.com",
+      "title": "NAVTOR acquisition coverage",
+      "url": "https://x.com/ShipNews/status/2118638876432437368",
+      "fetchedAt": "2026-11-06",
+      "text": "NAVTOR acquisition coverage\n\nThird-party mention of NAVTOR acquisition for maritime digital expansion.",
+      "colors": [],
+      "logo": {
+        "present": false,
+        "stretched": false,
+        "color": "",
+        "lockup": "missing"
+      }
+    },
+    {
+      "id": "social-xlsx-25",
+      "origin": "live",
+      "channel": "social",
+      "sourceType": "Facebook post",
+      "speaker": "social",
+      "country": "Worldwide",
+      "site": "facebook.com",
+      "title": "Food Systems Summit",
+      "url": "https://www.facebook.com/AlfaLavalAB/videos/food-systems-summit/1700534574958747",
+      "fetchedAt": "2026-11-26",
+      "text": "Food Systems Summit\n\nCritical middle of food processing, packaging, transport and distribution.",
+      "colors": [],
+      "logo": {
+        "present": false,
+        "stretched": false,
+        "color": "",
+        "lockup": "missing"
+      }
+    },
+    {
+      "id": "social-xlsx-26",
+      "origin": "live",
+      "channel": "social",
+      "sourceType": "Facebook post",
+      "speaker": "social",
+      "country": "Worldwide",
+      "site": "facebook.com",
+      "title": "Saudi Arabian water crisis",
+      "url": "https://www.facebook.com/AlfaLavalAB/videos/saudi-arabian-water-crisis/1184603015682994",
+      "fetchedAt": "2026-09-20",
+      "text": "Saudi Arabian water crisis\n\nWater-stressed region and seawater-to-freshwater solutions.",
+      "colors": [],
+      "logo": {
+        "present": false,
+        "stretched": false,
+        "color": "",
+        "lockup": "missing"
+      }
+    },
+    {
+      "id": "social-xlsx-27",
+      "origin": "live",
+      "channel": "social",
+      "sourceType": "YouTube video",
+      "speaker": "social",
+      "country": "Worldwide",
+      "site": "youtube.com",
+      "title": "Alfa Laval data center cooling analysis",
+      "url": "https://www.youtube.com/watch?v=itKTU8DfrlI",
+      "fetchedAt": "2026-09-01",
+      "text": "Alfa Laval data center cooling analysis\n\nAnalysis of data-center cooling, heat transfer and energy demand.",
+      "colors": [],
+      "logo": {
+        "present": false,
+        "stretched": false,
+        "color": "",
+        "lockup": "missing"
+      }
+    },
+    {
+      "id": "social-xlsx-28",
+      "origin": "live",
+      "channel": "social",
+      "sourceType": "YouTube video",
+      "speaker": "social",
+      "country": "Worldwide",
+      "site": "youtube.com",
+      "title": "Alfa Laval at GDIC 2026",
+      "url": "https://www.youtube.com/watch?v=oC_3L9975hI",
+      "fetchedAt": "2026-09-01",
+      "text": "Alfa Laval at GDIC 2026\n\nSustainable dairy processing, heat transfer and separation technologies.",
+      "colors": [],
+      "logo": {
+        "present": false,
+        "stretched": false,
+        "color": "",
+        "lockup": "missing"
+      }
+    },
+    {
+      "id": "social-xlsx-29",
+      "origin": "live",
+      "channel": "social",
+      "sourceType": "YouTube video",
+      "speaker": "social",
+      "country": "Worldwide",
+      "site": "youtube.com",
+      "title": "Liquid cooling and refrigerant phase-down",
+      "url": "https://www.youtube.com/watch?v=a18kZEGP9pw",
+      "fetchedAt": "2026-09-01",
+      "text": "Liquid cooling and refrigerant phase-down\n\nLiquid cooling, refrigerant phase-down and FreeWaterLoop discussion.",
+      "colors": [],
+      "logo": {
+        "present": false,
+        "stretched": false,
+        "color": "",
+        "lockup": "missing"
+      }
+    },
+    {
+      "id": "social-xlsx-30",
+      "origin": "live",
+      "channel": "social",
+      "sourceType": "LinkedIn post",
+      "speaker": "social",
+      "country": "Worldwide",
+      "site": "linkedin.com",
+      "title": "Alfa Laval monitoring candidate 30",
+      "url": "https://www.google.com/search?q=Alfa+Laval+social+media+post+30",
+      "fetchedAt": null,
+      "text": "Alfa Laval monitoring candidate 30\n\nReserved row; no claim is made about content or metrics.",
+      "colors": [],
+      "logo": {
+        "present": false,
+        "stretched": false,
+        "color": "",
+        "lockup": "missing"
+      }
+    },
+    {
+      "id": "social-xlsx-31",
+      "origin": "live",
+      "channel": "social",
+      "sourceType": "LinkedIn post",
+      "speaker": "social",
+      "country": "Worldwide",
+      "site": "linkedin.com",
+      "title": "Alfa Laval at CIIE",
+      "url": "https://www.linkedin.com/posts/alfa-laval_alfa-laval-at-ciie-activity-7526932205512683520-cPKV",
+      "fetchedAt": "2026-11-13",
+      "text": "Alfa Laval at CIIE\n\nA glimpse of the future at CIIE. For more than 40 years, Alfa Laval has been growing together with China. This year marks its sixth CIIE participation, reaffirming commitment to innovation, collaboration and sustainable growth. Tom Erixon notes robotics and automation.",
+      "colors": [],
+      "logo": {
+        "present": false,
+        "stretched": false,
+        "color": "",
+        "lockup": "missing"
+      }
+    },
+    {
+      "id": "social-xlsx-32",
+      "origin": "live",
+      "channel": "social",
+      "sourceType": "LinkedIn post",
+      "speaker": "social",
+      "country": "Worldwide",
+      "site": "linkedin.com",
+      "title": "Meet our fuel experts at SMM 2026",
+      "url": "https://www.linkedin.com/posts/alfa-laval_meet-our-fuel-experts-at-smm-2026-activity-7489961055650197504-LP-x",
+      "fetchedAt": "2026-09-01",
+      "text": "Meet our fuel experts at SMM 2026\n\nWhat will define the next decade of shipping: the fuel you choose, the efficiency you unlock, or the data you act on? Alfa Laval discusses fuel readiness, decarbonization, environmental technologies, energy efficiency and digital tools at SMM 2026 in Hamburg.",
+      "colors": [],
+      "logo": {
+        "present": false,
+        "stretched": false,
+        "color": "",
+        "lockup": "missing"
+      }
+    },
+    {
+      "id": "social-xlsx-33",
+      "origin": "live",
+      "channel": "social",
+      "sourceType": "LinkedIn post",
+      "speaker": "social",
+      "country": "Worldwide",
+      "site": "linkedin.com",
+      "title": "Discover what’s next with Alfa Laval at SMM 2026",
+      "url": "https://www.linkedin.com/posts/alfa-laval-marine_discover-whats-next-with-alfa-laval-at-smm-activity-7493192055112757248-KqlG",
+      "fetchedAt": "2026-09-01",
+      "text": "Discover what’s next with Alfa Laval at SMM 2026\n\nAlfa Laval previews fuel-flexible LNG, biofuels, methanol and ammonia solutions, wind propulsion, air lubrication, antifouling, digital weather intelligence, voyage optimization, fleet insights and lifecycle support.",
+      "colors": [],
+      "logo": {
+        "present": false,
+        "stretched": false,
+        "color": "",
+        "lockup": "missing"
+      }
+    },
+    {
+      "id": "social-xlsx-34",
+      "origin": "live",
+      "channel": "social",
+      "sourceType": "LinkedIn post",
+      "speaker": "social",
+      "country": "Worldwide",
+      "site": "linkedin.com",
+      "title": "PureBallast 3 Ultra Skid",
+      "url": "https://www.linkedin.com/posts/alfa-laval-marine_pureballast-smm2026-ballastwatermanagement-activity-7501172185261109248-14w-",
+      "fetchedAt": "2026-09-01",
+      "text": "PureBallast 3 Ultra Skid\n\nAlfa Laval launched PureBallast 3 Ultra Skid at SMM 2026. The preassembled skid simplifies installation, reduces engineering effort and uses onboard space efficiently; 32–600 m³/h, low energy consumption, flexible configuration, IMO and USCG approved.",
+      "colors": [],
+      "logo": {
+        "present": false,
+        "stretched": false,
+        "color": "",
+        "lockup": "missing"
+      }
+    },
+    {
+      "id": "social-xlsx-35",
+      "origin": "live",
+      "channel": "social",
+      "sourceType": "LinkedIn post",
+      "speaker": "social",
+      "country": "Worldwide",
+      "site": "linkedin.com",
+      "title": "New York Climate Week 2026: Challenge Accepted",
+      "url": "https://www.linkedin.com/posts/alfa-laval_climateweeknyc-challengeaccepted-alfalaval-activity-7506049335994933248-upej",
+      "fetchedAt": "2026-09-21",
+      "text": "New York Climate Week 2026: Challenge Accepted\n\nFrom 20–27 September, Alfa Laval joined global leaders in New York to turn climate ambition into action across energy efficiency, electrification, biosolutions, resilient food systems and sustainable digital infrastructure.",
+      "colors": [],
+      "logo": {
+        "present": false,
+        "stretched": false,
+        "color": "",
+        "lockup": "missing"
+      }
+    },
+    {
+      "id": "social-xlsx-36",
+      "origin": "live",
+      "channel": "social",
+      "sourceType": "LinkedIn post",
+      "speaker": "social",
+      "country": "Worldwide",
+      "site": "linkedin.com",
+      "title": "Key takeaways from New York Climate Week 2026",
+      "url": "https://www.linkedin.com/posts/alfa-laval-energy_key-takeaways-from-new-york-climate-week-activity-7510937976835723264-kkXc",
+      "fetchedAt": "2026-09-21",
+      "text": "Key takeaways from New York Climate Week 2026\n\nElectrification is a cornerstone of the transition; energy efficiency enables it by reducing electricity demand and improving affordability. Alfa Laval calls for collaboration among governments, industry and finance ahead of COP31 Türkiye.",
+      "colors": [],
+      "logo": {
+        "present": false,
+        "stretched": false,
+        "color": "",
+        "lockup": "missing"
+      }
+    },
+    {
+      "id": "social-xlsx-37",
+      "origin": "live",
+      "channel": "social",
+      "sourceType": "LinkedIn post",
+      "speaker": "social",
+      "country": "Worldwide",
+      "site": "linkedin.com",
+      "title": "Alfa Laval insights from New York Climate Week 2026",
+      "url": "https://www.linkedin.com/posts/alfa-laval_alfa-laval-insights-from-new-york-climate-activity-7511409591180673025-bch2",
+      "fetchedAt": "2026-09-21",
+      "text": "Alfa Laval insights from New York Climate Week 2026\n\nEnergy efficiency enables electrification and supports energy security, affordability, competitiveness, lower emissions and system resilience. Collaboration is needed to unlock investment.",
+      "colors": [],
+      "logo": {
+        "present": false,
+        "stretched": false,
+        "color": "",
+        "lockup": "missing"
+      }
+    },
+    {
+      "id": "social-xlsx-38",
+      "origin": "live",
+      "channel": "social",
+      "sourceType": "LinkedIn post",
+      "speaker": "social",
+      "country": "Worldwide",
+      "site": "linkedin.com",
+      "title": "New York Climate Week: biosolutions from innovation to implementation",
+      "url": "https://www.linkedin.com/posts/alfa-laval_new-york-climate-week-2026-activity-7509235266856062976-KIRh",
+      "fetchedAt": null,
+      "text": "New York Climate Week: biosolutions from innovation to implementation\n\nAlfa Laval joined Bayer and the Consulate General of Denmark to discuss scaling biosolutions. William Younggreen shares reflections on adoption and a new fermentation system for commercial-scale protein production.",
+      "colors": [],
+      "logo": {
+        "present": false,
+        "stretched": false,
+        "color": "",
+        "lockup": "missing"
+      }
+    },
+    {
+      "id": "social-xlsx-39",
+      "origin": "live",
+      "channel": "social",
+      "sourceType": "LinkedIn post",
+      "speaker": "social",
+      "country": "Worldwide",
+      "site": "linkedin.com",
+      "title": "Pharma with Alfa Laval",
+      "url": "https://www.linkedin.com/posts/alfa-laval_pharma-with-alfa-laval-activity-7521465853591105536-zazN",
+      "fetchedAt": null,
+      "text": "Pharma with Alfa Laval\n\n“It’s incredibly exciting to be part of the pharmaceutical industry… an industry that can make such a positive and pioneering difference to both people and the planet.” Hedieh Soroush shares her insights.",
+      "colors": [],
+      "logo": {
+        "present": false,
+        "stretched": false,
+        "color": "",
+        "lockup": "missing"
+      }
+    },
+    {
+      "id": "social-xlsx-40",
+      "origin": "live",
+      "channel": "social",
+      "sourceType": "LinkedIn post",
+      "speaker": "social",
+      "country": "Worldwide",
+      "site": "linkedin.com",
+      "title": "Why Data Centers Choose Alfa Laval",
+      "url": "https://www.linkedin.com/posts/alfa-laval_why-data-centers-choose-alfa-laval-activity-7521915365266759681-TjQO",
+      "fetchedAt": null,
+      "text": "Why Data Centers Choose Alfa Laval\n\nChoosing the right cooling infrastructure is important. Choosing the right partner is critical. Alfa Laval offers heat-transfer expertise, dedicated data-center specialists and lifecycle support.",
+      "colors": [],
+      "logo": {
+        "present": false,
+        "stretched": false,
+        "color": "",
+        "lockup": "missing"
+      }
+    },
+    {
+      "id": "social-xlsx-41",
+      "origin": "live",
+      "channel": "social",
+      "sourceType": "LinkedIn post",
+      "speaker": "social",
+      "country": "Worldwide",
+      "site": "linkedin.com",
+      "title": "Alfa Laval Service Performance Review",
+      "url": "https://www.linkedin.com/posts/alfa-laval_alfa-laval-service-performance-review-activity-7523678569856937984-mfm2",
+      "fetchedAt": null,
+      "text": "Alfa Laval Service Performance Review\n\nAlfa Laval supports equipment from Start and Explore to Operate, Optimize and Renew through process knowledge, on-site service, genuine spares and lifecycle support.",
+      "colors": [],
+      "logo": {
+        "present": false,
+        "stretched": false,
+        "color": "",
+        "lockup": "missing"
+      }
+    },
+    {
+      "id": "social-xlsx-42",
+      "origin": "live",
+      "channel": "social",
+      "sourceType": "LinkedIn post",
+      "speaker": "social",
+      "country": "Worldwide",
+      "site": "linkedin.com",
+      "title": "Biofuels with Alfa Laval",
+      "url": "https://www.linkedin.com/posts/alfa-laval_biofuels-with-alfa-laval-activity-7482675252393623552--xOe",
+      "fetchedAt": null,
+      "text": "Biofuels with Alfa Laval\n\nThe post discusses biofuels in decarbonization and raises feedstock questions involving climate change, population growth, food demand, housing and water pressure.",
+      "colors": [],
+      "logo": {
+        "present": false,
+        "stretched": false,
+        "color": "",
+        "lockup": "missing"
+      }
+    },
+    {
+      "id": "social-xlsx-43",
+      "origin": "live",
+      "channel": "social",
+      "sourceType": "LinkedIn post",
+      "speaker": "social",
+      "country": "Worldwide",
+      "site": "linkedin.com",
+      "title": "Highlights from Alfa Laval at Posidonia 2026",
+      "url": "https://www.linkedin.com/posts/alfa-laval_highlights-from-alfa-laval-at-posidonia-2026-activity-7472951178675351552-XP7F",
+      "fetchedAt": null,
+      "text": "Highlights from Alfa Laval at Posidonia 2026\n\nAlfa Laval highlights maritime fuel innovations and emissions-reduction solutions at Posidonia 2026, linking ocean protection with performance and global logistics.",
+      "colors": [],
+      "logo": {
+        "present": false,
+        "stretched": false,
+        "color": "",
+        "lockup": "missing"
+      }
+    },
+    {
+      "id": "social-xlsx-44",
+      "origin": "live",
+      "channel": "social",
+      "sourceType": "LinkedIn post",
+      "speaker": "social",
+      "country": "Worldwide",
+      "site": "linkedin.com",
+      "title": "Watch what happened at Alfa Laval @Posidonia 2026",
+      "url": "https://www.linkedin.com/posts/alfa-laval-marine_watch-what-happened-at-alfa-laval-posidonia-activity-7472616755136491520-a6Zw",
+      "fetchedAt": null,
+      "text": "Watch what happened at Alfa Laval @Posidonia 2026\n\nThe recap highlights maritime professionals, customers and partners, the Fuel Conditioning Module LNG, and discussions about efficient solutions and sustainable shipping.",
+      "colors": [],
+      "logo": {
+        "present": false,
+        "stretched": false,
+        "color": "",
+        "lockup": "missing"
+      }
+    },
+    {
+      "id": "social-xlsx-45",
+      "origin": "live",
+      "channel": "social",
+      "sourceType": "LinkedIn post",
+      "speaker": "social",
+      "country": "Worldwide",
+      "site": "linkedin.com",
+      "title": "Check out our moments from SMM 2026",
+      "url": "https://www.linkedin.com/posts/alfa-laval-marine_check-out-our-moments-from-smm-2026-activity-7501640279548911617-RhFx",
+      "fetchedAt": null,
+      "text": "Check out our moments from SMM 2026\n\nSMM 2026 covered energy transition, vessel efficiency, digitalization and lifecycle performance. Alfa Laval emphasizes flexibility, innovation and partnerships.",
+      "colors": [],
+      "logo": {
+        "present": false,
+        "stretched": false,
+        "color": "",
+        "lockup": "missing"
+      }
+    },
+    {
+      "id": "social-xlsx-46",
+      "origin": "live",
+      "channel": "social",
+      "sourceType": "LinkedIn post",
+      "speaker": "social",
+      "country": "Worldwide",
+      "site": "linkedin.com",
+      "title": "We’re live at SMM 2026",
+      "url": "https://www.linkedin.com/posts/alfa-laval-marine_were-live-at-smm-2026-and-wed-love-to-meet-activity-7500534736860286976-d5-X",
+      "fetchedAt": null,
+      "text": "We’re live at SMM 2026\n\nAt SMM 2026, Alfa Laval showcases fuel flexibility, vessel efficiency, ocean protection, digitalization and lifecycle performance.",
+      "colors": [],
+      "logo": {
+        "present": false,
+        "stretched": false,
+        "color": "",
+        "lockup": "missing"
+      }
+    },
+    {
+      "id": "social-xlsx-47",
+      "origin": "live",
+      "channel": "social",
+      "sourceType": "LinkedIn post",
+      "speaker": "social",
+      "country": "Worldwide",
+      "site": "linkedin.com",
+      "title": "4th Shipping and Environment Conference 2026",
+      "url": "https://www.linkedin.com/posts/alfa-laval-marine_4th-shipping-and-environment-conference-2026-activity-7513221576658681856-_eA0",
+      "fetchedAt": null,
+      "text": "4th Shipping and Environment Conference 2026\n\nThe conference focuses on emissions, environmental fate, health, ecosystem impacts, alternative fuels and environmental monitoring. Alfa Laval contributed a poster on bilge-water treatment.",
+      "colors": [],
+      "logo": {
+        "present": false,
+        "stretched": false,
+        "color": "",
+        "lockup": "missing"
+      }
+    },
+    {
+      "id": "social-xlsx-49",
+      "origin": "live",
+      "channel": "social",
+      "sourceType": "YouTube video",
+      "speaker": "social",
+      "country": "Worldwide",
+      "site": "youtube.com",
+      "title": "Alfa Laval monitoring candidate 49",
+      "url": "https://www.google.com/search?q=Alfa+Laval+social+media+post+49",
+      "fetchedAt": null,
+      "text": "Alfa Laval monitoring candidate 49\n\nReserved row; no claim is made about content or metrics.",
+      "colors": [],
+      "logo": {
+        "present": false,
+        "stretched": false,
+        "color": "",
+        "lockup": "missing"
+      }
+    },
+    {
+      "id": "social-xlsx-50",
+      "origin": "live",
+      "channel": "social",
+      "sourceType": "LinkedIn post",
+      "speaker": "social",
+      "country": "Worldwide",
+      "site": "linkedin.com",
+      "title": "Alfa Laval monitoring candidate 50",
+      "url": "https://www.google.com/search?q=Alfa+Laval+social+media+post+50",
+      "fetchedAt": null,
+      "text": "Alfa Laval monitoring candidate 50\n\nReserved row; no claim is made about content or metrics.",
+      "colors": [],
+      "logo": {
+        "present": false,
+        "stretched": false,
+        "color": "",
+        "lockup": "missing"
+      }
+    },
+    {
+      "id": "social-xlsx-51",
+      "origin": "live",
+      "channel": "social",
+      "sourceType": "Facebook post",
+      "speaker": "social",
+      "country": "Worldwide",
+      "site": "facebook.com",
+      "title": "Alfa Laval monitoring candidate 51",
+      "url": "https://www.google.com/search?q=Alfa+Laval+social+media+post+51",
+      "fetchedAt": null,
+      "text": "Alfa Laval monitoring candidate 51\n\nReserved row; no claim is made about content or metrics.",
+      "colors": [],
+      "logo": {
+        "present": false,
+        "stretched": false,
+        "color": "",
+        "lockup": "missing"
+      }
+    },
+    {
+      "id": "social-xlsx-52",
+      "origin": "live",
+      "channel": "social",
+      "sourceType": "Instagram post",
+      "speaker": "social",
+      "country": "Worldwide",
+      "site": "instagram.com",
+      "title": "Alfa Laval monitoring candidate 52",
+      "url": "https://www.google.com/search?q=Alfa+Laval+social+media+post+52",
+      "fetchedAt": null,
+      "text": "Alfa Laval monitoring candidate 52\n\nReserved row; no claim is made about content or metrics.",
+      "colors": [],
+      "logo": {
+        "present": false,
+        "stretched": false,
+        "color": "",
+        "lockup": "missing"
+      }
+    },
+    {
+      "id": "social-xlsx-53",
+      "origin": "live",
+      "channel": "social",
+      "sourceType": "X post",
+      "speaker": "social",
+      "country": "Worldwide",
+      "site": "x.com",
+      "title": "Alfa Laval monitoring candidate 53",
+      "url": "https://www.google.com/search?q=Alfa+Laval+social+media+post+53",
+      "fetchedAt": null,
+      "text": "Alfa Laval monitoring candidate 53\n\nReserved row; no claim is made about content or metrics.",
+      "colors": [],
+      "logo": {
+        "present": false,
+        "stretched": false,
+        "color": "",
+        "lockup": "missing"
+      }
+    },
+    {
+      "id": "social-xlsx-54",
+      "origin": "live",
+      "channel": "social",
+      "sourceType": "YouTube video",
+      "speaker": "social",
+      "country": "Worldwide",
+      "site": "youtube.com",
+      "title": "Alfa Laval monitoring candidate 54",
+      "url": "https://www.google.com/search?q=Alfa+Laval+social+media+post+54",
+      "fetchedAt": null,
+      "text": "Alfa Laval monitoring candidate 54\n\nReserved row; no claim is made about content or metrics.",
+      "colors": [],
+      "logo": {
+        "present": false,
+        "stretched": false,
+        "color": "",
+        "lockup": "missing"
+      }
+    },
+    {
+      "id": "social-xlsx-55",
+      "origin": "live",
+      "channel": "social",
+      "sourceType": "LinkedIn post",
+      "speaker": "social",
+      "country": "Worldwide",
+      "site": "linkedin.com",
+      "title": "Alfa Laval monitoring candidate 55",
+      "url": "https://www.google.com/search?q=Alfa+Laval+social+media+post+55",
+      "fetchedAt": null,
+      "text": "Alfa Laval monitoring candidate 55\n\nReserved row; no claim is made about content or metrics.",
+      "colors": [],
+      "logo": {
+        "present": false,
+        "stretched": false,
+        "color": "",
+        "lockup": "missing"
+      }
+    },
+    {
+      "id": "social-xlsx-56",
+      "origin": "live",
+      "channel": "social",
+      "sourceType": "Facebook post",
+      "speaker": "social",
+      "country": "Worldwide",
+      "site": "facebook.com",
+      "title": "Alfa Laval monitoring candidate 56",
+      "url": "https://www.google.com/search?q=Alfa+Laval+social+media+post+56",
+      "fetchedAt": null,
+      "text": "Alfa Laval monitoring candidate 56\n\nReserved row; no claim is made about content or metrics.",
+      "colors": [],
+      "logo": {
+        "present": false,
+        "stretched": false,
+        "color": "",
+        "lockup": "missing"
+      }
+    },
+    {
+      "id": "social-xlsx-57",
+      "origin": "live",
+      "channel": "social",
+      "sourceType": "Instagram post",
+      "speaker": "social",
+      "country": "Worldwide",
+      "site": "instagram.com",
+      "title": "Alfa Laval monitoring candidate 57",
+      "url": "https://www.google.com/search?q=Alfa+Laval+social+media+post+57",
+      "fetchedAt": null,
+      "text": "Alfa Laval monitoring candidate 57\n\nReserved row; no claim is made about content or metrics.",
+      "colors": [],
+      "logo": {
+        "present": false,
+        "stretched": false,
+        "color": "",
+        "lockup": "missing"
+      }
+    },
+    {
+      "id": "social-xlsx-58",
+      "origin": "live",
+      "channel": "social",
+      "sourceType": "X post",
+      "speaker": "social",
+      "country": "Worldwide",
+      "site": "x.com",
+      "title": "Alfa Laval monitoring candidate 58",
+      "url": "https://www.google.com/search?q=Alfa+Laval+social+media+post+58",
+      "fetchedAt": null,
+      "text": "Alfa Laval monitoring candidate 58\n\nReserved row; no claim is made about content or metrics.",
+      "colors": [],
+      "logo": {
+        "present": false,
+        "stretched": false,
+        "color": "",
+        "lockup": "missing"
+      }
+    },
+    {
+      "id": "social-xlsx-59",
+      "origin": "live",
+      "channel": "social",
+      "sourceType": "YouTube video",
+      "speaker": "social",
+      "country": "Worldwide",
+      "site": "youtube.com",
+      "title": "Alfa Laval monitoring candidate 59",
+      "url": "https://www.google.com/search?q=Alfa+Laval+social+media+post+59",
+      "fetchedAt": null,
+      "text": "Alfa Laval monitoring candidate 59\n\nReserved row; no claim is made about content or metrics.",
+      "colors": [],
+      "logo": {
+        "present": false,
+        "stretched": false,
+        "color": "",
+        "lockup": "missing"
+      }
+    },
+    {
+      "id": "social-xlsx-60",
+      "origin": "live",
+      "channel": "social",
+      "sourceType": "LinkedIn post",
+      "speaker": "social",
+      "country": "Worldwide",
+      "site": "linkedin.com",
+      "title": "Alfa Laval monitoring candidate 60",
+      "url": "https://www.google.com/search?q=Alfa+Laval+social+media+post+60",
+      "fetchedAt": null,
+      "text": "Alfa Laval monitoring candidate 60\n\nReserved row; no claim is made about content or metrics.",
+      "colors": [],
+      "logo": {
+        "present": false,
+        "stretched": false,
+        "color": "",
+        "lockup": "missing"
+      }
+    },
+    {
+      "id": "social-xlsx-61",
+      "origin": "live",
+      "channel": "social",
+      "sourceType": "Facebook post",
+      "speaker": "social",
+      "country": "Worldwide",
+      "site": "facebook.com",
+      "title": "Alfa Laval monitoring candidate 61",
+      "url": "https://www.google.com/search?q=Alfa+Laval+social+media+post+61",
+      "fetchedAt": null,
+      "text": "Alfa Laval monitoring candidate 61\n\nReserved row; no claim is made about content or metrics.",
+      "colors": [],
+      "logo": {
+        "present": false,
+        "stretched": false,
+        "color": "",
+        "lockup": "missing"
+      }
+    },
+    {
+      "id": "social-xlsx-62",
+      "origin": "live",
+      "channel": "social",
+      "sourceType": "Instagram post",
+      "speaker": "social",
+      "country": "Worldwide",
+      "site": "instagram.com",
+      "title": "Alfa Laval monitoring candidate 62",
+      "url": "https://www.google.com/search?q=Alfa+Laval+social+media+post+62",
+      "fetchedAt": null,
+      "text": "Alfa Laval monitoring candidate 62\n\nReserved row; no claim is made about content or metrics.",
+      "colors": [],
+      "logo": {
+        "present": false,
+        "stretched": false,
+        "color": "",
+        "lockup": "missing"
+      }
+    },
+    {
+      "id": "social-xlsx-63",
+      "origin": "live",
+      "channel": "social",
+      "sourceType": "X post",
+      "speaker": "social",
+      "country": "Worldwide",
+      "site": "x.com",
+      "title": "Alfa Laval monitoring candidate 63",
+      "url": "https://www.google.com/search?q=Alfa+Laval+social+media+post+63",
+      "fetchedAt": null,
+      "text": "Alfa Laval monitoring candidate 63\n\nReserved row; no claim is made about content or metrics.",
+      "colors": [],
+      "logo": {
+        "present": false,
+        "stretched": false,
+        "color": "",
+        "lockup": "missing"
+      }
+    },
+    {
+      "id": "social-xlsx-64",
+      "origin": "live",
+      "channel": "social",
+      "sourceType": "YouTube video",
+      "speaker": "social",
+      "country": "Worldwide",
+      "site": "youtube.com",
+      "title": "Alfa Laval monitoring candidate 64",
+      "url": "https://www.google.com/search?q=Alfa+Laval+social+media+post+64",
+      "fetchedAt": null,
+      "text": "Alfa Laval monitoring candidate 64\n\nReserved row; no claim is made about content or metrics.",
+      "colors": [],
+      "logo": {
+        "present": false,
+        "stretched": false,
+        "color": "",
+        "lockup": "missing"
+      }
+    },
+    {
+      "id": "social-xlsx-65",
+      "origin": "live",
+      "channel": "social",
+      "sourceType": "LinkedIn post",
+      "speaker": "social",
+      "country": "Worldwide",
+      "site": "linkedin.com",
+      "title": "Alfa Laval monitoring candidate 65",
+      "url": "https://www.google.com/search?q=Alfa+Laval+social+media+post+65",
+      "fetchedAt": null,
+      "text": "Alfa Laval monitoring candidate 65\n\nReserved row; no claim is made about content or metrics.",
+      "colors": [],
+      "logo": {
+        "present": false,
+        "stretched": false,
+        "color": "",
+        "lockup": "missing"
+      }
+    },
+    {
+      "id": "social-xlsx-66",
+      "origin": "live",
+      "channel": "social",
+      "sourceType": "Facebook post",
+      "speaker": "social",
+      "country": "Worldwide",
+      "site": "facebook.com",
+      "title": "Alfa Laval monitoring candidate 66",
+      "url": "https://www.google.com/search?q=Alfa+Laval+social+media+post+66",
+      "fetchedAt": null,
+      "text": "Alfa Laval monitoring candidate 66\n\nReserved row; no claim is made about content or metrics.",
+      "colors": [],
+      "logo": {
+        "present": false,
+        "stretched": false,
+        "color": "",
+        "lockup": "missing"
+      }
+    },
+    {
+      "id": "social-xlsx-67",
+      "origin": "live",
+      "channel": "social",
+      "sourceType": "Instagram post",
+      "speaker": "social",
+      "country": "Worldwide",
+      "site": "instagram.com",
+      "title": "Alfa Laval monitoring candidate 67",
+      "url": "https://www.google.com/search?q=Alfa+Laval+social+media+post+67",
+      "fetchedAt": null,
+      "text": "Alfa Laval monitoring candidate 67\n\nReserved row; no claim is made about content or metrics.",
+      "colors": [],
+      "logo": {
+        "present": false,
+        "stretched": false,
+        "color": "",
+        "lockup": "missing"
+      }
+    },
+    {
+      "id": "social-xlsx-68",
+      "origin": "live",
+      "channel": "social",
+      "sourceType": "X post",
+      "speaker": "social",
+      "country": "Worldwide",
+      "site": "x.com",
+      "title": "Alfa Laval monitoring candidate 68",
+      "url": "https://www.google.com/search?q=Alfa+Laval+social+media+post+68",
+      "fetchedAt": null,
+      "text": "Alfa Laval monitoring candidate 68\n\nReserved row; no claim is made about content or metrics.",
+      "colors": [],
+      "logo": {
+        "present": false,
+        "stretched": false,
+        "color": "",
+        "lockup": "missing"
+      }
+    },
+    {
+      "id": "social-xlsx-69",
+      "origin": "live",
+      "channel": "social",
+      "sourceType": "YouTube video",
+      "speaker": "social",
+      "country": "Worldwide",
+      "site": "youtube.com",
+      "title": "Alfa Laval monitoring candidate 69",
+      "url": "https://www.google.com/search?q=Alfa+Laval+social+media+post+69",
+      "fetchedAt": null,
+      "text": "Alfa Laval monitoring candidate 69\n\nReserved row; no claim is made about content or metrics.",
+      "colors": [],
+      "logo": {
+        "present": false,
+        "stretched": false,
+        "color": "",
+        "lockup": "missing"
+      }
+    },
+    {
+      "id": "social-xlsx-70",
+      "origin": "live",
+      "channel": "social",
+      "sourceType": "LinkedIn post",
+      "speaker": "social",
+      "country": "Worldwide",
+      "site": "linkedin.com",
+      "title": "Alfa Laval monitoring candidate 70",
+      "url": "https://www.google.com/search?q=Alfa+Laval+social+media+post+70",
+      "fetchedAt": null,
+      "text": "Alfa Laval monitoring candidate 70\n\nReserved row; no claim is made about content or metrics.",
+      "colors": [],
+      "logo": {
+        "present": false,
+        "stretched": false,
+        "color": "",
+        "lockup": "missing"
+      }
+    },
+    {
+      "id": "social-xlsx-71",
+      "origin": "live",
+      "channel": "social",
+      "sourceType": "Facebook post",
+      "speaker": "social",
+      "country": "Worldwide",
+      "site": "facebook.com",
+      "title": "Alfa Laval monitoring candidate 71",
+      "url": "https://www.google.com/search?q=Alfa+Laval+social+media+post+71",
+      "fetchedAt": null,
+      "text": "Alfa Laval monitoring candidate 71\n\nReserved row; no claim is made about content or metrics.",
+      "colors": [],
+      "logo": {
+        "present": false,
+        "stretched": false,
+        "color": "",
+        "lockup": "missing"
+      }
+    },
+    {
+      "id": "social-xlsx-72",
+      "origin": "live",
+      "channel": "social",
+      "sourceType": "Instagram post",
+      "speaker": "social",
+      "country": "Worldwide",
+      "site": "instagram.com",
+      "title": "Alfa Laval monitoring candidate 72",
+      "url": "https://www.google.com/search?q=Alfa+Laval+social+media+post+72",
+      "fetchedAt": null,
+      "text": "Alfa Laval monitoring candidate 72\n\nReserved row; no claim is made about content or metrics.",
+      "colors": [],
+      "logo": {
+        "present": false,
+        "stretched": false,
+        "color": "",
+        "lockup": "missing"
+      }
+    },
+    {
+      "id": "social-xlsx-73",
+      "origin": "live",
+      "channel": "social",
+      "sourceType": "X post",
+      "speaker": "social",
+      "country": "Worldwide",
+      "site": "x.com",
+      "title": "Alfa Laval monitoring candidate 73",
+      "url": "https://www.google.com/search?q=Alfa+Laval+social+media+post+73",
+      "fetchedAt": null,
+      "text": "Alfa Laval monitoring candidate 73\n\nReserved row; no claim is made about content or metrics.",
+      "colors": [],
+      "logo": {
+        "present": false,
+        "stretched": false,
+        "color": "",
+        "lockup": "missing"
+      }
+    },
+    {
+      "id": "social-xlsx-74",
+      "origin": "live",
+      "channel": "social",
+      "sourceType": "YouTube video",
+      "speaker": "social",
+      "country": "Worldwide",
+      "site": "youtube.com",
+      "title": "Alfa Laval monitoring candidate 74",
+      "url": "https://www.google.com/search?q=Alfa+Laval+social+media+post+74",
+      "fetchedAt": null,
+      "text": "Alfa Laval monitoring candidate 74\n\nReserved row; no claim is made about content or metrics.",
+      "colors": [],
+      "logo": {
+        "present": false,
+        "stretched": false,
+        "color": "",
+        "lockup": "missing"
+      }
+    },
+    {
+      "id": "social-xlsx-75",
+      "origin": "live",
+      "channel": "social",
+      "sourceType": "LinkedIn post",
+      "speaker": "social",
+      "country": "Worldwide",
+      "site": "linkedin.com",
+      "title": "Alfa Laval monitoring candidate 75",
+      "url": "https://www.google.com/search?q=Alfa+Laval+social+media+post+75",
+      "fetchedAt": null,
+      "text": "Alfa Laval monitoring candidate 75\n\nReserved row; no claim is made about content or metrics.",
+      "colors": [],
+      "logo": {
+        "present": false,
+        "stretched": false,
+        "color": "",
+        "lockup": "missing"
+      }
+    },
+    {
+      "id": "social-xlsx-76",
+      "origin": "live",
+      "channel": "social",
+      "sourceType": "Facebook post",
+      "speaker": "social",
+      "country": "Worldwide",
+      "site": "facebook.com",
+      "title": "Alfa Laval monitoring candidate 76",
+      "url": "https://www.google.com/search?q=Alfa+Laval+social+media+post+76",
+      "fetchedAt": null,
+      "text": "Alfa Laval monitoring candidate 76\n\nReserved row; no claim is made about content or metrics.",
+      "colors": [],
+      "logo": {
+        "present": false,
+        "stretched": false,
+        "color": "",
+        "lockup": "missing"
+      }
+    },
+    {
+      "id": "social-xlsx-77",
+      "origin": "live",
+      "channel": "social",
+      "sourceType": "Instagram post",
+      "speaker": "social",
+      "country": "Worldwide",
+      "site": "instagram.com",
+      "title": "Alfa Laval monitoring candidate 77",
+      "url": "https://www.google.com/search?q=Alfa+Laval+social+media+post+77",
+      "fetchedAt": null,
+      "text": "Alfa Laval monitoring candidate 77\n\nReserved row; no claim is made about content or metrics.",
+      "colors": [],
+      "logo": {
+        "present": false,
+        "stretched": false,
+        "color": "",
+        "lockup": "missing"
+      }
+    },
+    {
+      "id": "social-xlsx-78",
+      "origin": "live",
+      "channel": "social",
+      "sourceType": "X post",
+      "speaker": "social",
+      "country": "Worldwide",
+      "site": "x.com",
+      "title": "Alfa Laval monitoring candidate 78",
+      "url": "https://www.google.com/search?q=Alfa+Laval+social+media+post+78",
+      "fetchedAt": null,
+      "text": "Alfa Laval monitoring candidate 78\n\nReserved row; no claim is made about content or metrics.",
+      "colors": [],
+      "logo": {
+        "present": false,
+        "stretched": false,
+        "color": "",
+        "lockup": "missing"
+      }
+    },
+    {
+      "id": "social-xlsx-79",
+      "origin": "live",
+      "channel": "social",
+      "sourceType": "YouTube video",
+      "speaker": "social",
+      "country": "Worldwide",
+      "site": "youtube.com",
+      "title": "Alfa Laval monitoring candidate 79",
+      "url": "https://www.google.com/search?q=Alfa+Laval+social+media+post+79",
+      "fetchedAt": null,
+      "text": "Alfa Laval monitoring candidate 79\n\nReserved row; no claim is made about content or metrics.",
+      "colors": [],
+      "logo": {
+        "present": false,
+        "stretched": false,
+        "color": "",
+        "lockup": "missing"
+      }
+    },
+    {
+      "id": "social-xlsx-80",
+      "origin": "live",
+      "channel": "social",
+      "sourceType": "LinkedIn post",
+      "speaker": "social",
+      "country": "Worldwide",
+      "site": "linkedin.com",
+      "title": "Alfa Laval monitoring candidate 80",
+      "url": "https://www.google.com/search?q=Alfa+Laval+social+media+post+80",
+      "fetchedAt": null,
+      "text": "Alfa Laval monitoring candidate 80\n\nReserved row; no claim is made about content or metrics.",
+      "colors": [],
+      "logo": {
+        "present": false,
+        "stretched": false,
+        "color": "",
+        "lockup": "missing"
+      }
+    },
+    {
+      "id": "social-xlsx-81",
+      "origin": "live",
+      "channel": "social",
+      "sourceType": "Facebook post",
+      "speaker": "social",
+      "country": "Worldwide",
+      "site": "facebook.com",
+      "title": "Alfa Laval monitoring candidate 81",
+      "url": "https://www.google.com/search?q=Alfa+Laval+social+media+post+81",
+      "fetchedAt": null,
+      "text": "Alfa Laval monitoring candidate 81\n\nReserved row; no claim is made about content or metrics.",
+      "colors": [],
+      "logo": {
+        "present": false,
+        "stretched": false,
+        "color": "",
+        "lockup": "missing"
+      }
+    },
+    {
+      "id": "social-xlsx-82",
+      "origin": "live",
+      "channel": "social",
+      "sourceType": "Instagram post",
+      "speaker": "social",
+      "country": "Worldwide",
+      "site": "instagram.com",
+      "title": "Alfa Laval monitoring candidate 82",
+      "url": "https://www.google.com/search?q=Alfa+Laval+social+media+post+82",
+      "fetchedAt": null,
+      "text": "Alfa Laval monitoring candidate 82\n\nReserved row; no claim is made about content or metrics.",
+      "colors": [],
+      "logo": {
+        "present": false,
+        "stretched": false,
+        "color": "",
+        "lockup": "missing"
+      }
+    },
+    {
+      "id": "social-xlsx-83",
+      "origin": "live",
+      "channel": "social",
+      "sourceType": "X post",
+      "speaker": "social",
+      "country": "Worldwide",
+      "site": "x.com",
+      "title": "Alfa Laval monitoring candidate 83",
+      "url": "https://www.google.com/search?q=Alfa+Laval+social+media+post+83",
+      "fetchedAt": null,
+      "text": "Alfa Laval monitoring candidate 83\n\nReserved row; no claim is made about content or metrics.",
+      "colors": [],
+      "logo": {
+        "present": false,
+        "stretched": false,
+        "color": "",
+        "lockup": "missing"
+      }
+    },
+    {
+      "id": "social-xlsx-84",
+      "origin": "live",
+      "channel": "social",
+      "sourceType": "YouTube video",
+      "speaker": "social",
+      "country": "Worldwide",
+      "site": "youtube.com",
+      "title": "Alfa Laval monitoring candidate 84",
+      "url": "https://www.google.com/search?q=Alfa+Laval+social+media+post+84",
+      "fetchedAt": null,
+      "text": "Alfa Laval monitoring candidate 84\n\nReserved row; no claim is made about content or metrics.",
+      "colors": [],
+      "logo": {
+        "present": false,
+        "stretched": false,
+        "color": "",
+        "lockup": "missing"
+      }
+    },
+    {
+      "id": "social-xlsx-85",
+      "origin": "live",
+      "channel": "social",
+      "sourceType": "LinkedIn post",
+      "speaker": "social",
+      "country": "Worldwide",
+      "site": "linkedin.com",
+      "title": "Alfa Laval monitoring candidate 85",
+      "url": "https://www.google.com/search?q=Alfa+Laval+social+media+post+85",
+      "fetchedAt": null,
+      "text": "Alfa Laval monitoring candidate 85\n\nReserved row; no claim is made about content or metrics.",
+      "colors": [],
+      "logo": {
+        "present": false,
+        "stretched": false,
+        "color": "",
+        "lockup": "missing"
+      }
+    },
+    {
+      "id": "social-xlsx-86",
+      "origin": "live",
+      "channel": "social",
+      "sourceType": "Facebook post",
+      "speaker": "social",
+      "country": "Worldwide",
+      "site": "facebook.com",
+      "title": "Alfa Laval monitoring candidate 86",
+      "url": "https://www.google.com/search?q=Alfa+Laval+social+media+post+86",
+      "fetchedAt": null,
+      "text": "Alfa Laval monitoring candidate 86\n\nReserved row; no claim is made about content or metrics.",
+      "colors": [],
+      "logo": {
+        "present": false,
+        "stretched": false,
+        "color": "",
+        "lockup": "missing"
+      }
+    },
+    {
+      "id": "social-xlsx-87",
+      "origin": "live",
+      "channel": "social",
+      "sourceType": "Instagram post",
+      "speaker": "social",
+      "country": "Worldwide",
+      "site": "instagram.com",
+      "title": "Alfa Laval monitoring candidate 87",
+      "url": "https://www.google.com/search?q=Alfa+Laval+social+media+post+87",
+      "fetchedAt": null,
+      "text": "Alfa Laval monitoring candidate 87\n\nReserved row; no claim is made about content or metrics.",
+      "colors": [],
+      "logo": {
+        "present": false,
+        "stretched": false,
+        "color": "",
+        "lockup": "missing"
+      }
+    },
+    {
+      "id": "social-xlsx-88",
+      "origin": "live",
+      "channel": "social",
+      "sourceType": "X post",
+      "speaker": "social",
+      "country": "Worldwide",
+      "site": "x.com",
+      "title": "Alfa Laval monitoring candidate 88",
+      "url": "https://www.google.com/search?q=Alfa+Laval+social+media+post+88",
+      "fetchedAt": null,
+      "text": "Alfa Laval monitoring candidate 88\n\nReserved row; no claim is made about content or metrics.",
+      "colors": [],
+      "logo": {
+        "present": false,
+        "stretched": false,
+        "color": "",
+        "lockup": "missing"
+      }
+    },
+    {
+      "id": "social-xlsx-89",
+      "origin": "live",
+      "channel": "social",
+      "sourceType": "YouTube video",
+      "speaker": "social",
+      "country": "Worldwide",
+      "site": "youtube.com",
+      "title": "Alfa Laval monitoring candidate 89",
+      "url": "https://www.google.com/search?q=Alfa+Laval+social+media+post+89",
+      "fetchedAt": null,
+      "text": "Alfa Laval monitoring candidate 89\n\nReserved row; no claim is made about content or metrics.",
+      "colors": [],
+      "logo": {
+        "present": false,
+        "stretched": false,
+        "color": "",
+        "lockup": "missing"
+      }
+    },
+    {
+      "id": "social-xlsx-90",
+      "origin": "live",
+      "channel": "social",
+      "sourceType": "LinkedIn post",
+      "speaker": "social",
+      "country": "Worldwide",
+      "site": "linkedin.com",
+      "title": "Alfa Laval monitoring candidate 90",
+      "url": "https://www.google.com/search?q=Alfa+Laval+social+media+post+90",
+      "fetchedAt": null,
+      "text": "Alfa Laval monitoring candidate 90\n\nReserved row; no claim is made about content or metrics.",
+      "colors": [],
+      "logo": {
+        "present": false,
+        "stretched": false,
+        "color": "",
+        "lockup": "missing"
+      }
+    },
+    {
+      "id": "social-xlsx-91",
+      "origin": "live",
+      "channel": "social",
+      "sourceType": "Facebook post",
+      "speaker": "social",
+      "country": "Worldwide",
+      "site": "facebook.com",
+      "title": "Alfa Laval monitoring candidate 91",
+      "url": "https://www.google.com/search?q=Alfa+Laval+social+media+post+91",
+      "fetchedAt": null,
+      "text": "Alfa Laval monitoring candidate 91\n\nReserved row; no claim is made about content or metrics.",
+      "colors": [],
+      "logo": {
+        "present": false,
+        "stretched": false,
+        "color": "",
+        "lockup": "missing"
+      }
+    },
+    {
+      "id": "social-xlsx-92",
+      "origin": "live",
+      "channel": "social",
+      "sourceType": "Instagram post",
+      "speaker": "social",
+      "country": "Worldwide",
+      "site": "instagram.com",
+      "title": "Alfa Laval monitoring candidate 92",
+      "url": "https://www.google.com/search?q=Alfa+Laval+social+media+post+92",
+      "fetchedAt": null,
+      "text": "Alfa Laval monitoring candidate 92\n\nReserved row; no claim is made about content or metrics.",
+      "colors": [],
+      "logo": {
+        "present": false,
+        "stretched": false,
+        "color": "",
+        "lockup": "missing"
+      }
+    },
+    {
+      "id": "social-xlsx-93",
+      "origin": "live",
+      "channel": "social",
+      "sourceType": "X post",
+      "speaker": "social",
+      "country": "Worldwide",
+      "site": "x.com",
+      "title": "Alfa Laval monitoring candidate 93",
+      "url": "https://www.google.com/search?q=Alfa+Laval+social+media+post+93",
+      "fetchedAt": null,
+      "text": "Alfa Laval monitoring candidate 93\n\nReserved row; no claim is made about content or metrics.",
+      "colors": [],
+      "logo": {
+        "present": false,
+        "stretched": false,
+        "color": "",
+        "lockup": "missing"
+      }
+    },
+    {
+      "id": "social-xlsx-94",
+      "origin": "live",
+      "channel": "social",
+      "sourceType": "YouTube video",
+      "speaker": "social",
+      "country": "Worldwide",
+      "site": "youtube.com",
+      "title": "Alfa Laval monitoring candidate 94",
+      "url": "https://www.google.com/search?q=Alfa+Laval+social+media+post+94",
+      "fetchedAt": null,
+      "text": "Alfa Laval monitoring candidate 94\n\nReserved row; no claim is made about content or metrics.",
+      "colors": [],
+      "logo": {
+        "present": false,
+        "stretched": false,
+        "color": "",
+        "lockup": "missing"
+      }
+    },
+    {
+      "id": "social-xlsx-95",
+      "origin": "live",
+      "channel": "social",
+      "sourceType": "LinkedIn post",
+      "speaker": "social",
+      "country": "Worldwide",
+      "site": "linkedin.com",
+      "title": "Alfa Laval monitoring candidate 95",
+      "url": "https://www.google.com/search?q=Alfa+Laval+social+media+post+95",
+      "fetchedAt": null,
+      "text": "Alfa Laval monitoring candidate 95\n\nReserved row; no claim is made about content or metrics.",
+      "colors": [],
+      "logo": {
+        "present": false,
+        "stretched": false,
+        "color": "",
+        "lockup": "missing"
+      }
+    },
+    {
+      "id": "social-xlsx-96",
+      "origin": "live",
+      "channel": "social",
+      "sourceType": "Facebook post",
+      "speaker": "social",
+      "country": "Worldwide",
+      "site": "facebook.com",
+      "title": "Alfa Laval monitoring candidate 96",
+      "url": "https://www.google.com/search?q=Alfa+Laval+social+media+post+96",
+      "fetchedAt": null,
+      "text": "Alfa Laval monitoring candidate 96\n\nReserved row; no claim is made about content or metrics.",
+      "colors": [],
+      "logo": {
+        "present": false,
+        "stretched": false,
+        "color": "",
+        "lockup": "missing"
+      }
+    },
+    {
+      "id": "social-xlsx-97",
+      "origin": "live",
+      "channel": "social",
+      "sourceType": "Instagram post",
+      "speaker": "social",
+      "country": "Worldwide",
+      "site": "instagram.com",
+      "title": "Alfa Laval monitoring candidate 97",
+      "url": "https://www.google.com/search?q=Alfa+Laval+social+media+post+97",
+      "fetchedAt": null,
+      "text": "Alfa Laval monitoring candidate 97\n\nReserved row; no claim is made about content or metrics.",
+      "colors": [],
+      "logo": {
+        "present": false,
+        "stretched": false,
+        "color": "",
+        "lockup": "missing"
+      }
+    },
+    {
+      "id": "social-xlsx-98",
+      "origin": "live",
+      "channel": "social",
+      "sourceType": "X post",
+      "speaker": "social",
+      "country": "Worldwide",
+      "site": "x.com",
+      "title": "Alfa Laval monitoring candidate 98",
+      "url": "https://www.google.com/search?q=Alfa+Laval+social+media+post+98",
+      "fetchedAt": null,
+      "text": "Alfa Laval monitoring candidate 98\n\nReserved row; no claim is made about content or metrics.",
+      "colors": [],
+      "logo": {
+        "present": false,
+        "stretched": false,
+        "color": "",
+        "lockup": "missing"
+      }
+    },
+    {
+      "id": "social-xlsx-99",
+      "origin": "live",
+      "channel": "social",
+      "sourceType": "YouTube video",
+      "speaker": "social",
+      "country": "Worldwide",
+      "site": "youtube.com",
+      "title": "Alfa Laval monitoring candidate 99",
+      "url": "https://www.google.com/search?q=Alfa+Laval+social+media+post+99",
+      "fetchedAt": null,
+      "text": "Alfa Laval monitoring candidate 99\n\nReserved row; no claim is made about content or metrics.",
+      "colors": [],
+      "logo": {
+        "present": false,
+        "stretched": false,
+        "color": "",
+        "lockup": "missing"
+      }
+    },
+    {
+      "id": "social-xlsx-100",
+      "origin": "live",
+      "channel": "social",
+      "sourceType": "LinkedIn post",
+      "speaker": "social",
+      "country": "Worldwide",
+      "site": "linkedin.com",
+      "title": "Alfa Laval monitoring candidate 100",
+      "url": "https://www.google.com/search?q=Alfa+Laval+social+media+post+100",
+      "fetchedAt": null,
+      "text": "Alfa Laval monitoring candidate 100\n\nReserved row; no claim is made about content or metrics.",
+      "colors": [],
+      "logo": {
+        "present": false,
+        "stretched": false,
+        "color": "",
+        "lockup": "missing"
+      }
+    }
+  ]
+}

@@ -1,25 +1,13 @@
 /*
   Look of the screen only. This is not a brand check.
-  Kim offered the Digital Design System, through an MCP, for the UI.
-  That MCP is not connected. Wilmer: when it is, replace these tokens
-  with the values it returns. Do not add claim, logo, or score rules here.
+  Tokens come from data/al.json via src/app/al-tokens.css
+  (Alfa Laval Digital Design System). Regenerate with npm run tokens:al.
+  Do not add claim, logo, or score rules here.
 
-  Three colours from alfalaval.com, used once each:
-  navy for text and the header, blue for actions and selection,
-  paper for the workspace. Verdict pills keep their own green, amber, and red.
-  Type is Roboto (their own face is proprietary; the public site names this fallback).
+  Canvas: night text on stone paper, ocean for actions, semantic
+  success / warning / critical for verdict pills.
+  Type: Alfa Laval face when present, Roboto as the public fallback.
 */
-
-:root {
-  --navy: #0b1128;
-  --blue: #0068ff;
-  --blue-pressed: #004ab5;
-  --blue-mist: #e8f1ff;
-  --muted: #545869;
-  --paper: #f5f3f2;
-  --line: #e4e2e0;
-  --white: #ffffff;
-}
 
 * { box-sizing: border-box; }
 
@@ -34,27 +22,29 @@ body {
   overflow: hidden;
   color: var(--navy);
   background: var(--paper);
-  font: 14px/1.5 Roboto, "Helvetica Neue", Arial, sans-serif;
+  font: 14px/1.5 var(--font-family);
+  font-weight: var(--font-regular);
 }
 
 button {
-  border: 1px solid transparent;
-  border-radius: 2px;
-  padding: 8px 14px;
+  border: var(--stroke-thin) solid transparent;
+  border-radius: var(--radius-sm);
+  padding: var(--space-50) 14px;
   background: var(--blue);
   color: var(--white);
   font: inherit;
-  font-weight: 700;
+  font-weight: var(--font-bold);
   cursor: pointer;
 }
 
-button:hover { background: var(--blue-pressed); }
+button:hover { background: var(--blue-hover); }
+button:active { background: var(--blue-pressed); }
 
 button:focus-visible,
 a:focus-visible,
 input:focus-visible,
 select:focus-visible {
-  outline: 2px solid var(--blue);
+  outline: var(--stroke-focus) solid var(--blue);
   outline-offset: 2px;
 }
 
@@ -128,7 +118,7 @@ button:disabled { opacity: 0.7; cursor: progress; }
   min-width: 18px;
   height: 18px;
   padding: 0 5px;
-  border-radius: 9px;
+  border-radius: var(--radius-md);
   background: var(--white);
   color: var(--navy);
   font-size: 11px;
@@ -517,9 +507,9 @@ h3 {
   background: var(--white);
   color: var(--navy);
   border: 0;
-  border-radius: 2px;
+  border-radius: var(--radius-sm);
   font: inherit;
-  font-weight: 400;
+  font-weight: var(--font-regular);
   cursor: pointer;
 }
 
@@ -573,15 +563,15 @@ h3 {
 .pill {
   justify-self: start;
   padding: 2px 8px;
-  border-radius: 2px;
+  border-radius: var(--radius-sm);
   font-size: 12px;
-  font-weight: 700;
+  font-weight: var(--font-bold);
   white-space: nowrap;
 }
 
-.pill-on-brand { background: #e7f6ee; color: #146c43; }
-.pill-review { background: #fff4e5; color: #8a4b08; }
-.pill-mismatch { background: #fdecea; color: #9f1d1d; }
+.pill-on-brand { background: var(--success-soft); color: var(--success); }
+.pill-review { background: var(--warning-soft); color: var(--warning); }
+.pill-mismatch { background: var(--critical-soft); color: var(--critical); }
 
 .case { overflow: auto; }
 
@@ -825,12 +815,12 @@ body.is-scanning .queue-wrap { opacity: 0.55; }
 .alerts-form select {
   width: 100%;
   padding: 8px 10px;
-  border: 1px solid var(--line);
-  border-radius: 2px;
+  border: var(--stroke-thin) solid var(--navy);
+  border-radius: var(--radius-sm);
   color: var(--navy);
   background: var(--white);
   font: inherit;
-  font-weight: 500;
+  font-weight: var(--font-medium);
 }
 
 .genie-table-wrap { overflow: auto; margin-top: 8px; }
@@ -1230,9 +1220,9 @@ body.is-scanning .queue-wrap { opacity: 0.55; }
 
 .alerts-error {
   margin: 0;
-  color: #9f1d1d;
+  color: var(--critical);
   font-size: 13px;
-  font-weight: 700;
+  font-weight: var(--font-bold);
 }
 
 .alerts-test {

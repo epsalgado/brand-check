@@ -1,6 +1,7 @@
 /**
  * Brand book panel. Draws hub.book from the scan payload.
- * Rules live in data/brand-book.json; this feature only shows them.
+ * Voice/claims from brand-book.json; palette from data/al.json via the hub.
+ * This feature only shows them.
  */
 
 import { escapeHtml as esc } from "@/Frontend/Components/escapeHtml";

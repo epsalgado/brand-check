@@ -32,16 +32,26 @@ def products_rows(products_path: Path) -> list[dict]:
     return rows
 
 
-def pages_rows(sources_path: Path, reddit_path: Path | None) -> list[dict]:
+def extend_pages(pages: list, feed_path: Path | None) -> None:
+    if not feed_path or not feed_path.is_file():
+        return
+    feed = json.loads(feed_path.read_text(encoding="utf-8"))
+    # live feeds may be a list or an object with pages
+    if isinstance(feed, list):
+        pages.extend(feed)
+    elif isinstance(feed, dict):
+        pages.extend(feed.get("pages", []))
+
+
+def pages_rows(
+    sources_path: Path,
+    reddit_path: Path | None,
+    social_path: Path | None = None,
+) -> list[dict]:
     data = json.loads(sources_path.read_text(encoding="utf-8"))
     pages = list(data.get("pages", []))
-    if reddit_path and reddit_path.is_file():
-        reddit = json.loads(reddit_path.read_text(encoding="utf-8"))
-        # reddit-live may be a list or an object with pages
-        if isinstance(reddit, list):
-            pages.extend(reddit)
-        elif isinstance(reddit, dict):
-            pages.extend(reddit.get("pages", []))
+    extend_pages(pages, reddit_path)
+    extend_pages(pages, social_path)
 
     rows = []
     for page in pages:
@@ -111,9 +121,10 @@ def main() -> None:
     data = args.repo_root / "data"
     write_jsonl(args.out_dir / "hub_products.jsonl", products_rows(data / "products.json"))
     reddit = data / "reddit-live.json" if args.include_reddit else None
+    social = data / "social-live.json"
     write_jsonl(
         args.out_dir / "pages.jsonl",
-        pages_rows(data / "sources.json", reddit),
+        pages_rows(data / "sources.json", reddit, social if social.is_file() else None),
     )
     write_jsonl(
         args.out_dir / "guidelines.jsonl",
